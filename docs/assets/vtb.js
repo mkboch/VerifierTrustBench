@@ -133,7 +133,7 @@
 
   // ONE definition of the subtraction direction, used by every interface
   // contrast. A contrast whose direction is not stated is not interpretable.
-  const ARMDIR = "(list \u2212 verdict)";
+  const ARMDIR = "(verdict \u2212 list)";
 
   /* ---------------- sections ---------------- */
   const S = {};
@@ -452,7 +452,7 @@
         });
         card.appendChild(table(hdr, trows,
           "Arm contrast " + ARMDIR + ", percentage points. A POSITIVE value " +
-          "means the list arm scored higher."));
+          "means the VERDICT arm scored higher."));
         card.appendChild(downloadBtn(`vtb_${key}_endpoints.csv`, hdr, trows));
       }
       if (e.combined) {

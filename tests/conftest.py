@@ -24,6 +24,7 @@ SCRIPT_GATES = [
     "test_generated_docs.py",
     "test_corpus_identifier_leak.py",
     "test_corrections.py",
+    "test_contrast_direction.py",
 ]
 
 collect_ignore = list(SCRIPT_GATES)

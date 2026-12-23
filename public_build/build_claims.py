@@ -168,7 +168,7 @@ _boundary = abs(_lo) < 1e-9
 _c101 = (
     f"Corrected Experiment F finds no established discrimination advantage for "
     f"either response interface on the PRIMARY endpoint. Discrimination is "
-    f"measured by Youden's J: the list-minus-verdict dJ is "
+    f"measured by Youden's J: the verdict-minus-list dJ is "
     f"{_fa['dJ']:+.2f} pp with a 95% interval of "
     f"[{_lo:+.2f}, {_hi:+.2f}] pp, which does not exclude zero"
     + (" - the lower bound sits numerically ON zero, so this is a boundary "

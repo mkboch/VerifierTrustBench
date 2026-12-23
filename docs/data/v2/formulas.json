@@ -86,9 +86,9 @@
   "interface_dJ": {
    "denominator": "eligible relations present in both arms",
    "endpoint": "alleged or localized, as labelled on the figure",
-   "formula": "dJ = J(list arm) - J(verdict arm), in percentage points",
+   "formula": "dJ = J(verdict arm) - J(list arm), in percentage points; a POSITIVE value means the VERDICT arm discriminated better",
    "id": "interface_dJ",
-   "name": "Interface effect (list minus verdict)",
+   "name": "Interface effect (verdict minus list)",
    "numerator": "n/a",
    "reproducibility_level": "L1_displayed",
    "source_file": "experiments.json / reasoning.json"

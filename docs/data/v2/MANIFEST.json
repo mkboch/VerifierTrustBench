@@ -20,8 +20,8 @@
    "sha256": "a9ec6f76386bf83a4dcb779e21e192af6ad03edbb9edd50928d28d0ab191bb26"
   },
   "formulas.json": {
-   "bytes": 8602,
-   "sha256": "c1c5a0bcb22faf96a9f47b503b88206bec298751604b7ae8fe7581e7c511b4a9"
+   "bytes": 8663,
+   "sha256": "b43310413bc352dd8b945ccd9b85f6ba403d76df3a094257ab59fa2781bd8f15"
   },
   "independence.json": {
    "bytes": 3699,
@@ -41,7 +41,7 @@
   },
   "reproducibility.json": {
    "bytes": 5953,
-   "sha256": "6f44937eb7a9533d13083ae8afabfc17f09ff96da023bfc778fc5a339df2d697"
+   "sha256": "e330f864a28ad717654f6aa43506f56fbe4159be38364b63fe130c8f162da1f6"
   },
   "sufficient.json": {
    "bytes": 85099,

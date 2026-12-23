@@ -110,7 +110,7 @@ The checker-grounded 'grounded' endpoint was defined after Experiment F outcomes
 
 ### `C-101`
 
-Corrected Experiment F finds no established discrimination advantage for either response interface on the PRIMARY endpoint. Discrimination is measured by Youden's J: the list-minus-verdict dJ is +4.79 pp with a 95% interval of [-0.00, +9.54] pp, which does not exclude zero - the lower bound sits numerically ON zero, so this is a boundary case and is reported as inconclusive rather than as a positive result. The component rates dTPR and dFPR, and the secondary localized endpoint, are reported separately and are not the basis of this conclusion.
+Corrected Experiment F finds no established discrimination advantage for either response interface on the PRIMARY endpoint. Discrimination is measured by Youden's J: the verdict-minus-list dJ is +4.79 pp with a 95% interval of [-0.00, +9.54] pp, which does not exclude zero - the lower bound sits numerically ON zero, so this is a boundary case and is reported as inconclusive rather than as a positive result. The component rates dTPR and dFPR, and the secondary localized endpoint, are reported separately and are not the basis of this conclusion.
 
 *Evidence:* experiments.json: experiment_F.endpoints.alleged.dJ_ci
 

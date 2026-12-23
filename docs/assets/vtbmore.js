@@ -174,8 +174,8 @@
 
     root.appendChild(h("h2", { text: "Difference-in-differences" }));
     root.appendChild(h("p", { text:
-      "The interface effect is \u0394J = (list arm's Youden's J) \u2212 " +
-      "(verdict arm's), in percentage points. The difference-in-differences is " +
+      "The interface effect is \u0394J = (verdict arm's Youden's J) \u2212 " +
+      "(list arm's), in percentage points. The difference-in-differences is " +
       "(\u0394J with reasoning on) \u2212 (\u0394J with reasoning off), and " +
       "asks whether enabling reasoning changed that effect. Both frames and " +
       "both endpoints are shown; none is selected after the fact." }));
@@ -193,13 +193,13 @@
     });
     root.appendChild(figure(C.contrasts({ rows,
       ariaLabel: "Reasoning difference-in-differences with 95% intervals" }),
-      "Difference-in-differences on \u0394J, where \u0394J is (list \u2212 " +
-      "verdict) and the DiD is (reasoning on \u2212 reasoning off). A POSITIVE " +
-      "value means enabling reasoning widened the list arm's advantage. Every " +
-      "interval crosses zero: enabling reasoning did not establish a change in " +
-      "the interface effect.",
-      table(["Frame \u00b7 endpoint", "\u0394J (list \u2212 verdict), reasoning off",
-             "\u0394J (list \u2212 verdict), reasoning on",
+      "Difference-in-differences on \u0394J, where \u0394J is (verdict \u2212 " +
+      "list) and the DiD is (reasoning on \u2212 reasoning off). A POSITIVE " +
+      "value means enabling reasoning widened the VERDICT arm's advantage. " +
+      "Every interval crosses zero: enabling reasoning did not establish a " +
+      "change in the interface effect.",
+      table(["Frame \u00b7 endpoint", "\u0394J (verdict \u2212 list), reasoning off",
+             "\u0394J (verdict \u2212 list), reasoning on",
              "DiD (on \u2212 off)",
              "95% CI low", "95% CI high", "n common", "Separated"],
         frames.flatMap(([fk, fl]) => {
@@ -226,7 +226,7 @@
     root.appendChild(h("p", { text:
       `${ms.n_complete} of ${ms.n_relations} relations are complete; ` +
       `${ms.n_missing_cells} cells are missing. ${ms.note}` }));
-    const mhdr = ["Endpoint", "Complete-case \u0394J (list \u2212 verdict)",
+    const mhdr = ["Endpoint", "Complete-case \u0394J (verdict \u2212 list)",
                   "Worst-case bound",
                   "Best-case bound", "Sign robust"];
     const mrows = Object.keys(ms.bounds).sort().map(ep => { const v = ms.bounds[ep];

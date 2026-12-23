@@ -78,7 +78,7 @@ Refusals, truncations and billed failures are reported even when zero, and abste
 | Cohen's kappa between two judges | `L4_restricted` | units both judges scored and both found valid |
 | Detection rate (E0) | `L1_public` | E0 responses from this verifier that the scorer could map |
 | False-alarm rate (E1) | `L1_public` | E1 responses from this verifier that the scorer could map |
-| Interface effect (list minus verdict) | `L1_displayed` | eligible relations present in both arms |
+| Interface effect (verdict minus list) | `L1_displayed` | eligible relations present in both arms |
 | Reasoning difference-in-differences | `L1_displayed` | relations common to both runs |
 | AI-judge identification rate (E0) | `L1_public` | E0 units with a schema-valid, non-abstaining judgment |
 | Paired contrast between two models | `L1_public` | 21 manuscript clusters |

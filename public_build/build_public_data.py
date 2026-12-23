@@ -1145,8 +1145,9 @@ def build_formulas():
           "L1_public", "sufficient.json",
           "Both arms are measured on the same manuscripts. Resampling them "
           "independently would give a wider, incorrect interval."),
-        F("interface_dJ", "Interface effect (list minus verdict)",
-          "dJ = J(list arm) - J(verdict arm), in percentage points",
+        F("interface_dJ", "Interface effect (verdict minus list)",
+          "dJ = J(verdict arm) - J(list arm), in percentage points; a POSITIVE "
+          "value means the VERDICT arm discriminated better",
           "n/a", "eligible relations present in both arms",
           "alleged or localized, as labelled on the figure",
           "L1_displayed", "experiments.json / reasoning.json"),

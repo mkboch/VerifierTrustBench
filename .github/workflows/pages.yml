@@ -68,6 +68,8 @@ jobs:
         run: python3 -I tests/test_sufficient_recompute.py
       - name: The browser engine must reproduce every published value exactly
         run: node tests/test_browser_recompute.js
+      - name: Arm-contrast direction matches the component rates
+        run: python3 -I tests/test_contrast_direction.py
       - name: Generated documentation must match the data
         run: python3 -I tests/test_generated_docs.py
       - name: The reproduction scripts must refuse to spend without a cap

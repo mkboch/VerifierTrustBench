@@ -39,6 +39,8 @@ jobs:
         run: python3 -I tests/test_sufficient_recompute.py
       - name: Generated documentation must match the data
         run: python3 -I tests/test_generated_docs.py
+      - name: Arm-contrast direction matches the component rates
+        run: python3 -I tests/test_contrast_direction.py
       - name: Level-2 and level-3 reproduction scripts
         run: python3 -I tests/test_reproduction_scripts.py
       - name: JavaScript / Python numerical agreement
