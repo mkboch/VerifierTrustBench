@@ -1,0 +1,64 @@
+# Python
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+*.egg-info/
+
+# environments
+.venv/
+venv/
+env/
+.conda/
+
+# never commit research artifacts into this repository
+runs/
+results/
+sources/
+logs/
+*.jsonl
+# ...except the SYNTHETIC fixtures, which contain no model output at all and
+# exist so the pipeline can be exercised without the restricted corpus. The
+# release audit verifies every record declares itself synthetic before any
+# .jsonl is allowed to ship.
+!reproducibility/frontier/fixtures/*.jsonl
+*.ckpt
+*.safetensors
+*.pt
+*.bin
+
+# never commit generated figures or manuscript output
+figures/
+overleaf/
+*.pdf
+*.png
+*.jpg
+*.svg
+
+# secrets
+.env
+*.pem
+*.key
+
+# os
+.DS_Store
+reproduction_output/
+.pytest_repro_out/
+.pytest_hist_out/
+
+# docs/deployed_revision.json IS committed, as an explicit null placeholder.
+# It used to be ignored, which meant a fresh clone 404ed on it and logged a
+# console error on every page load. The Pages workflow overwrites it at deploy
+# time, so the served copy always carries the real commit.
+
+# Internal audit deliverables. These are written for the maintainer and are
+# kept in private storage, not published with the release.
+FINAL_REPOSITORY_AUDIT.md
+FINAL_PLAYGROUND_AUDIT.md
+PUBLIC_RELEASE_PRIVACY_AUDIT.md
+PUBLIC_HISTORY_REMEDIATION_PLAN.md
+RELEASE_READINESS.md
+FINAL_RELEASE_AUDIT.md
+CHANGED_FILE_INVENTORY.md
+CHANGED_FILES.txt

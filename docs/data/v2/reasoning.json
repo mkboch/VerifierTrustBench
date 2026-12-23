@@ -1,0 +1,286 @@
+{
+ "configuration_sensitivity": {
+  "decision_flips": 57,
+  "decision_total": 233,
+  "exact_text_identical": 5,
+  "flip_rate": 0.2446351931330472,
+  "normalised_text_identical": 6,
+  "reasoning_text_identical": 12,
+  "scope": "Measured ACROSS A SERVING-CONFIGURATION CHANGE, not across a re-run of one fixed configuration. It is a configuration sensitivity figure. It was previously carried as a run-to-run reproducibility floor; that reading is withdrawn. For the fixed-configuration figure see the repeatability experiment, which observed zero decision changes."
+ },
+ "defects_are_synthetic": "Every E0 defect is a perturbation THIS STUDY injected into a sound published manuscript. No number in this file asserts that any real paper contains an error.",
+ "difference_in_differences": {
+  "amended_frame": {
+   "alleged": {
+    "ci95": [
+     -21.05263157894737,
+     13.333333333333337
+    ],
+    "dJ_reasoning_off": 12.068965517241379,
+    "dJ_reasoning_on": 8.620689655172415,
+    "did": -3.4482758620689644,
+    "n_common": 58,
+    "separated_at_95": false
+   },
+   "localized": {
+    "ci95": [
+     -17.543859649122805,
+     22.413793103448278
+    ],
+    "dJ_reasoning_off": 8.620689655172413,
+    "dJ_reasoning_on": 12.068965517241374,
+    "did": 3.448275862068961,
+    "n_common": 58,
+    "separated_at_95": false
+   }
+  },
+  "original_frame": {
+   "alleged": {
+    "ci95": [
+     -16.071428571428577,
+     26.923076923076927
+    ],
+    "dJ_reasoning_off": 12.962962962962962,
+    "dJ_reasoning_on": 18.518518518518523,
+    "did": 5.555555555555561,
+    "n_common": 54,
+    "separated_at_95": false
+   },
+   "localized": {
+    "ci95": [
+     -4.255319148936179,
+     26.31578947368421
+    ],
+    "dJ_reasoning_off": 9.25925925925926,
+    "dJ_reasoning_on": 20.370370370370374,
+    "did": 11.111111111111114,
+    "n_common": 54,
+    "separated_at_95": false
+   }
+  },
+  "verdict": "INCONCLUSIVE. Every difference-in-differences interval includes zero, in both frames and on both endpoints. Enabling reasoning did not establish a change in the interface effect. This is a null result and is reported as one."
+ },
+ "missingness": {
+  "bounds": {
+   "alleged": {
+    "best_case_bound": 21.66666666666667,
+    "complete_case_dJ": 18.518518518518523,
+    "sign_robust": true,
+    "worst_case_bound": 11.666666666666675
+   },
+   "localized": {
+    "best_case_bound": 25.0,
+    "complete_case_dJ": 20.370370370370374,
+    "sign_robust": true,
+    "worst_case_bound": 15.000000000000002
+   }
+  },
+  "n_complete": 54,
+  "n_missing_cells": 6,
+  "n_relations": 60,
+  "note": "Which cells are missing is a restricted fact; only counts and the resulting bounds are published."
+ },
+ "reasoning_off_baseline": {
+  "dropped_unscoreable": 0,
+  "endpoints": {
+   "alleged": {
+    "dBA": 5.8333333333333295,
+    "dBA_ci": [
+     1.5151515151515138,
+     10.769230769230765
+    ],
+    "dBA_excludes_zero": true,
+    "dFPR": -15.000000000000002,
+    "dFPR_ci": [
+     -27.118644067796605,
+     -1.7543859649122806
+    ],
+    "dJ": 11.666666666666666,
+    "dJ_ci": [
+     3.0303030303030303,
+     21.53846153846154
+    ],
+    "dJ_excludes_zero": true,
+    "dTPR": -3.3333333333333353,
+    "dTPR_ci": [
+     -16.39344262295082,
+     8.92857142857143
+    ],
+    "list_e0": 13,
+    "list_e1": 14,
+    "n": 60,
+    "verdict_e0": 11,
+    "verdict_e1": 5
+   },
+   "localized": {
+    "dBA": 4.166666666666674,
+    "dBA_ci": [
+     1.5151515151515138,
+     7.627118644067804
+    ],
+    "dBA_excludes_zero": true,
+    "dFPR": -11.666666666666666,
+    "dFPR_ci": [
+     -20.0,
+     -3.225806451612903
+    ],
+    "dJ": 8.333333333333334,
+    "dJ_ci": [
+     3.0303030303030303,
+     15.254237288135593
+    ],
+    "dJ_excludes_zero": true,
+    "dTPR": -3.3333333333333326,
+    "dTPR_ci": [
+     -12.280701754385964,
+     5.454545454545457
+    ],
+    "list_e0": 10,
+    "list_e1": 9,
+    "n": 60,
+    "verdict_e0": 8,
+    "verdict_e1": 2
+   }
+  },
+  "n_clusters": 21,
+  "n_eligible_cells": 60,
+  "n_responses": 240
+ },
+ "reasoning_on_amended_frame": {
+  "dropped_unscoreable": 2,
+  "endpoints": {
+   "alleged": {
+    "dBA": 4.31034482758621,
+    "dBA_ci": [
+     -5.4545454545454675,
+     13.88888888888889
+    ],
+    "dBA_excludes_zero": false,
+    "dFPR": -39.655172413793096,
+    "dFPR_ci": [
+     -53.703703703703695,
+     -25.0
+    ],
+    "dJ": 8.620689655172415,
+    "dJ_ci": [
+     -10.909090909090919,
+     27.777777777777786
+    ],
+    "dJ_excludes_zero": false,
+    "dTPR": -31.034482758620683,
+    "dTPR_ci": [
+     -45.0,
+     -16.949152542372886
+    ],
+    "list_e0": 38,
+    "list_e1": 31,
+    "n": 58,
+    "verdict_e0": 20,
+    "verdict_e1": 8
+   },
+   "localized": {
+    "dBA": 6.034482758620685,
+    "dBA_ci": [
+     -4.629629629629628,
+     15.78947368421052
+    ],
+    "dBA_excludes_zero": false,
+    "dFPR": -31.034482758620683,
+    "dFPR_ci": [
+     -46.666666666666664,
+     -14.285714285714285
+    ],
+    "dJ": 12.068965517241374,
+    "dJ_ci": [
+     -9.25925925925926,
+     31.578947368421044
+    ],
+    "dJ_excludes_zero": false,
+    "dTPR": -18.965517241379317,
+    "dTPR_ci": [
+     -32.72727272727272,
+     -5.35714285714286
+    ],
+    "list_e0": 28,
+    "list_e1": 22,
+    "n": 58,
+    "verdict_e0": 17,
+    "verdict_e1": 4
+   }
+  },
+  "n_clusters": 21,
+  "n_eligible_cells": 58,
+  "n_responses": 240
+ },
+ "reasoning_on_original_frame": {
+  "dropped_unscoreable": 6,
+  "endpoints": {
+   "alleged": {
+    "dBA": 9.259259259259256,
+    "dBA_ci": [
+     -0.92592592592593,
+     19.444444444444446
+    ],
+    "dBA_excludes_zero": false,
+    "dFPR": -50.0,
+    "dFPR_ci": [
+     -65.38461538461539,
+     -35.08771929824561
+    ],
+    "dJ": 18.518518518518523,
+    "dJ_ci": [
+     -1.8518518518518545,
+     38.88888888888889
+    ],
+    "dJ_excludes_zero": false,
+    "dTPR": -31.481481481481477,
+    "dTPR_ci": [
+     -47.05882352941176,
+     -17.307692307692307
+    ],
+    "list_e0": 36,
+    "list_e1": 30,
+    "n": 54,
+    "verdict_e0": 19,
+    "verdict_e1": 3
+   },
+   "localized": {
+    "dBA": 10.185185185185187,
+    "dBA_ci": [
+     3.0000000000000027,
+     17.272727272727273
+    ],
+    "dBA_excludes_zero": true,
+    "dFPR": -37.03703703703704,
+    "dFPR_ci": [
+     -47.16981132075472,
+     -26.785714285714285
+    ],
+    "dJ": 20.370370370370374,
+    "dJ_ci": [
+     6.000000000000005,
+     34.54545454545455
+    ],
+    "dJ_excludes_zero": true,
+    "dTPR": -16.666666666666664,
+    "dTPR_ci": [
+     -31.372549019607842,
+     -3.3898305084745726
+    ],
+    "list_e0": 26,
+    "list_e1": 20,
+    "n": 54,
+    "verdict_e0": 17,
+    "verdict_e1": 0
+   }
+  },
+  "n_clusters": 21,
+  "n_eligible_cells": 54,
+  "n_responses": 240
+ },
+ "single_model_caveat": "ONE verifier was run with reasoning enabled. Nothing here generalises to the other four, and the comparison is not a controlled manipulation of reasoning alone.",
+ "subject_model": "qwen3_8",
+ "subject_model_label": "Qwen3-8B",
+ "units": "All dTPR / dFPR / dJ / dBA values are percentage points.",
+ "what_this_measures": "Whether turning on the verifier's reasoning mode changes the list-vs-verdict interface effect, measured as a difference-in-differences in Youden's J on the same relations."
+}

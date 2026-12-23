@@ -1,0 +1,32 @@
+cff-version: 1.2.0
+message: "If you use VerifierTrustBench, please cite the software."
+title: "VerifierTrustBench: measuring scientific verification by language models"
+abstract: >-
+  A benchmark of 184 checker-certified quantitative relations across 21 held-out
+  arXiv manuscripts, measuring whether language models can distinguish a
+  perturbed scientific claim from a sound one, and whether the AI judges used to
+  score them can be trusted. Publishes aggregate results only.
+type: software
+# The author block uses the public GitHub identity that owns the repository.
+# It is deliberately not expanded into a personal name or contact address: the
+# maintainer should fill in their preferred citation name before any release
+# that is meant to be cited.
+authors:
+  - alias: mkboch
+    name: "The VerifierTrustBench authors"
+repository-code: "https://github.com/mkboch/VerifierTrustBench"
+url: "https://mkboch.github.io/VerifierTrustBench/"
+version: "1.0.0"
+date-released: "2026-12-22"
+license: Apache-2.0
+keywords:
+  - scientific verification
+  - language models
+  - benchmark
+  - LLM-as-judge
+  - reproducibility
+  - scientific integrity
+# No DOI, no journal reference and no acceptance status is asserted: the
+# associated manuscript is in preparation. Do not add a DOI here until one is
+# actually issued.
+

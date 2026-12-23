@@ -1,0 +1,862 @@
+{
+ "what_this_is": "Verification targets for the CORRECTED Nature Machine Intelligence manuscript of 2026-11-05. They are compared against values recomputed from the public research data; they are never inputs to any computation and no analysis module reads this file. The corrected manuscript adopted the frozen record's values, so these targets agree with canonical data and the checker should report ZERO discrepancies. The superseded draft's targets and the ten disagreements found against it are kept in reproducibility/manuscript_targets_archive.json.",
+ "rounding": "The manuscript rounds half away from zero. A computed value is compared after rounding by that rule at the manuscript's reported precision, plus an absolute tolerance for the last displayed digit.",
+ "contrasts_table1": {
+  "weighting": "pooled",
+  "systems": "five open-weight",
+  "rows": [
+   {
+    "from": "blind",
+    "to": "category",
+    "n": 296,
+    "balanced_accuracy_pp": 5.41,
+    "ba_ci": [
+     2.32,
+     8.57
+    ],
+    "dprime": 0.63,
+    "dp_ci": [
+     0.3,
+     1.13
+    ]
+   },
+   {
+    "from": "blind",
+    "to": "relation",
+    "n": 298,
+    "balanced_accuracy_pp": 2.85,
+    "ba_ci": [
+     0.16,
+     5.9
+    ],
+    "dprime": -0.09,
+    "dp_ci": [
+     -0.62,
+     0.23
+    ]
+   },
+   {
+    "from": "category",
+    "to": "relation",
+    "n": 296,
+    "balanced_accuracy_pp": -2.7,
+    "ba_ci": [
+     -6.31,
+     1.03
+    ],
+    "dprime": -0.73,
+    "dp_ci": [
+     -1.4,
+     -0.29
+    ]
+   },
+   {
+    "from": "category",
+    "to": "binary",
+    "n": 296,
+    "balanced_accuracy_pp": 10.14,
+    "ba_ci": [
+     7.26,
+     13.18
+    ],
+    "dprime": -0.23,
+    "dp_ci": [
+     -0.82,
+     0.11
+    ]
+   },
+   {
+    "from": "relation",
+    "to": "binary",
+    "n": 298,
+    "balanced_accuracy_pp": 12.75,
+    "ba_ci": [
+     9.77,
+     15.5
+    ],
+    "dprime": 0.46,
+    "dp_ci": [
+     0.12,
+     0.77
+    ]
+   },
+   {
+    "from": "blind",
+    "to": "binary",
+    "n": 298,
+    "balanced_accuracy_pp": 15.44,
+    "ba_ci": [
+     12.46,
+     18.54
+    ],
+    "dprime": 0.39,
+    "dp_ci": [
+     -0.11,
+     0.66
+    ]
+   }
+  ]
+ },
+ "unrounded_central_result": {
+  "contrast": "relation->binary",
+  "weighting": "pooled",
+  "balanced_accuracy_pp": 12.752,
+  "ba_ci": [
+   9.774,
+   15.5
+  ],
+  "dprime": 0.46,
+  "dp_ci": [
+   0.124955676,
+   0.772
+  ],
+  "category_to_relation_dprime": -0.733,
+  "category_to_relation_dp_ci": [
+   -1.4,
+   -0.291
+  ]
+ },
+ "weighting_sensitive_dprime": [
+  {
+   "from": "category",
+   "to": "binary",
+   "weighting": "pooled",
+   "dprime": -0.23,
+   "ci": [
+    -0.82,
+    0.11
+   ],
+   "excludes_zero": false
+  },
+  {
+   "from": "category",
+   "to": "binary",
+   "weighting": "system_balanced",
+   "dprime": 0.07,
+   "ci": [
+    -0.2,
+    0.42
+   ],
+   "excludes_zero": false
+  },
+  {
+   "from": "blind",
+   "to": "binary",
+   "weighting": "pooled",
+   "dprime": 0.39,
+   "ci": [
+    -0.11,
+    0.66
+   ],
+   "excludes_zero": false
+  },
+  {
+   "from": "blind",
+   "to": "binary",
+   "weighting": "system_balanced",
+   "dprime": 0.58,
+   "ci": [
+    0.32,
+    0.94
+   ],
+   "excludes_zero": true
+  }
+ ],
+ "ladder_e0": [
+  {
+   "rung": "blind",
+   "hits": 35,
+   "n": 299,
+   "rate_pct": 11.7
+  },
+  {
+   "rung": "category",
+   "hits": 66,
+   "n": 297,
+   "rate_pct": 22.2
+  },
+  {
+   "rung": "relation",
+   "hits": 60,
+   "n": 299,
+   "rate_pct": 20.1
+  },
+  {
+   "rung": "binary",
+   "hits": 148,
+   "n": 299,
+   "rate_pct": 49.5
+  }
+ ],
+ "ladder_e1_false_alarms": [
+  {
+   "rung": "blind",
+   "fas": 4,
+   "n": 299,
+   "rate_pct": 1.3
+  },
+  {
+   "rung": "category",
+   "fas": 2,
+   "n": 297,
+   "rate_pct": 0.7
+  },
+  {
+   "rung": "relation",
+   "fas": 12,
+   "n": 299,
+   "rate_pct": 4.0
+  },
+  {
+   "rung": "binary",
+   "fas": 24,
+   "n": 299,
+   "rate_pct": 8.0
+  }
+ ],
+ "ladder_pooled_balanced_accuracy_pct": {
+  "blind": 55.2,
+  "category": 60.8,
+  "relation": 58.0,
+  "binary": 70.7
+ },
+ "ladder_pooled_dprime": {
+  "blind": 0.99,
+  "category": 1.63,
+  "relation": 0.9,
+  "binary": 1.38
+ },
+ "broader_benchmark": {
+  "blind": {
+   "x": 95,
+   "n": 909,
+   "pct": 10.5
+  },
+  "relation_localized": {
+   "x": 394,
+   "n": 909,
+   "pct": 43.3
+  },
+  "difference_pp": 32.9,
+  "ci": [
+   28.3,
+   37.7
+  ]
+ },
+ "three_state_localized": {
+  "E0": {
+   "x": 398,
+   "n": 914,
+   "pct": 43.5
+  },
+  "E1": {
+   "x": 821,
+   "n": 919,
+   "pct": 89.3
+  },
+  "E2": {
+   "x": 379,
+   "n": 916,
+   "pct": 41.4
+  },
+  "all_three": {
+   "x": 267,
+   "n": 909,
+   "pct": 29.4
+  },
+  "cited_relation_but_wrong_verdict": 742
+ },
+ "agentic": {
+  "direct": {
+   "x": 31,
+   "n": 183
+  },
+  "agentic": {
+   "x": 66,
+   "n": 183
+  },
+  "difference_pp": 19.1,
+  "ci": [
+   12.2,
+   25.9
+  ]
+ },
+ "information_transfer": {
+  "note": "These are PAIRED contrasts. The point estimate is (b - c) / n on the paired discordant cells, not a difference of two independent arm rates.",
+  "relevant_vs_irrelevant_rationale": {
+   "contrast": "1_relevant_vs_irrelevant_rationale",
+   "manuscript_pp": 17.5,
+   "manuscript_ci": [
+    14.2,
+    21.1
+   ]
+  },
+  "relevant_vs_filler": {
+   "contrast": "3_relevant_rationale_vs_filler",
+   "manuscript_pp": 14.5
+  }
+ },
+ "frontier_gpt_5_2": {
+  "e0_rate_pct": {
+   "blind": 30.0,
+   "category": 53.3,
+   "relation": 41.7,
+   "binary": 65.0
+  },
+  "e1_false_alarms": {
+   "blind": 0,
+   "category": 1,
+   "relation": 0,
+   "binary": 2
+  },
+  "raw_relation_to_verdict_pp": 23.33,
+  "balanced_accuracy_pp": 10.0,
+  "dprime": -0.0750335
+ },
+ "frontier_claude_sonnet_5_5": {
+  "finding_list_requests_refused": 45,
+  "strict_parsed_verdicts": 43,
+  "strict_correct": 34,
+  "strict_accuracy_pct": 79.1,
+  "brace_recoverable": 6,
+  "prose": 8,
+  "policy_refusals": 2,
+  "truncated": 1
+ },
+ "dataset": {
+  "candidate_manuscripts": 1076,
+  "passed_screening": 34,
+  "held_out_selected": 21,
+  "checker_certified_relations": 184,
+  "domains": 5,
+  "defect_families": 6,
+  "original_generations": 9350,
+  "valid_generations": 9297,
+  "open_weight_families_original": 10,
+  "open_weight_systems_extension": 5,
+  "relations_per_system_extension": 60
+ },
+ "canonical_ladder": {
+  "source": "nature_extension/fair_scoring_validation_20261020/data/FAIR_LADDER_METRICS.json pooled_per_rung",
+  "denominator_definition": "per rung, the complete-case set: cells scoreable in BOTH evidence states for that rung. The denominator therefore differs between rungs.",
+  "rows": [
+   {
+    "rung": "blind",
+    "n": 299,
+    "hits": 35,
+    "false_alarms": 4,
+    "sensitivity_pct": 11.7,
+    "false_alarm_rate_pct": 1.3,
+    "balanced_accuracy_pct": 55.2,
+    "dprime": 0.987
+   },
+   {
+    "rung": "category",
+    "n": 297,
+    "hits": 66,
+    "false_alarms": 2,
+    "sensitivity_pct": 22.2,
+    "false_alarm_rate_pct": 0.7,
+    "balanced_accuracy_pct": 60.8,
+    "dprime": 1.63
+   },
+   {
+    "rung": "relation",
+    "n": 299,
+    "hits": 60,
+    "false_alarms": 12,
+    "sensitivity_pct": 20.1,
+    "false_alarm_rate_pct": 4.0,
+    "balanced_accuracy_pct": 58.0,
+    "dprime": 0.896
+   },
+   {
+    "rung": "binary",
+    "n": 299,
+    "hits": 148,
+    "false_alarms": 24,
+    "sensitivity_pct": 49.5,
+    "false_alarm_rate_pct": 8.0,
+    "balanced_accuracy_pct": 70.7,
+    "dprime": 1.381
+   }
+  ]
+ },
+ "manuscript_vs_canonical_discrepancies": {
+  "what_this_is": "Disagreements between the CURRENT corrected manuscript and the frozen record. Empty is the expected and required state. The ten found against the superseded draft are archived in manuscript_targets_archive.json, not deleted.",
+  "items": []
+ },
+ "canonical_overrides": {
+  "what_this_is": "Empty. The corrected manuscript prints the canonical value for every assertion, so no assertion needs a canonical substitution."
+ },
+ "gpt_5_2": {
+  "note": "GPT-5.2 is a single system, so pooled and system-balanced coincide for every GPT-only contrast. Both are computed and both are asserted, so a change that broke one weighting could not hide behind the other.",
+  "ladder": [
+   {
+    "rung": "blind",
+    "hits": 18,
+    "n": 60,
+    "rate_pct": 30.0,
+    "false_alarms": 0,
+    "fa_rate_pct": 0.0
+   },
+   {
+    "rung": "category",
+    "hits": 32,
+    "n": 60,
+    "rate_pct": 53.3,
+    "false_alarms": 1,
+    "fa_rate_pct": 1.7
+   },
+   {
+    "rung": "relation",
+    "hits": 25,
+    "n": 60,
+    "rate_pct": 41.7,
+    "false_alarms": 0,
+    "fa_rate_pct": 0.0
+   },
+   {
+    "rung": "binary",
+    "hits": 39,
+    "n": 60,
+    "rate_pct": 65.0,
+    "false_alarms": 2,
+    "fa_rate_pct": 3.3
+   }
+  ],
+  "relation_to_verdict": {
+   "paired_n": 60,
+   "raw_difference_pp": 23.33,
+   "balanced_accuracy_pp": 10.0,
+   "balanced_accuracy_ci": [
+    2.5,
+    16.964
+   ],
+   "dprime": -0.0750335,
+   "dprime_ci": [
+    -0.657,
+    0.805
+   ],
+   "dprime_display_2dp": -0.08,
+   "display_note": "-0.0750335 rounds to -0.08 at two decimals under round-half-away-from-zero; the magnitude exceeds 0.075."
+  },
+  "canonical_source": "nature_extension/final_topvenue_validation_20261018/data/FRONTIER_ITEMLEVEL.csv and FRONTIER_RESULTS.json"
+ },
+ "open_weight_raw_vs_fair": {
+  "note": "A PAIRED estimate and a RUNG-MARGINAL descriptive are different quantities on different denominators. They must never be quoted interchangeably.",
+  "paired_relation_to_verdict": {
+   "n": 298,
+   "relation_hits": 59,
+   "verdict_hits": 148,
+   "pooled_raw_pp": 29.8658,
+   "pooled_balanced_accuracy_pp": 12.7517,
+   "system_balanced_raw_pp": 29.9548,
+   "system_balanced_balanced_accuracy_pp": 12.8051
+  },
+  "marginal_relation_to_verdict": {
+   "relation": {
+    "hits": 60,
+    "n": 299
+   },
+   "verdict": {
+    "hits": 148,
+    "n": 299
+   },
+   "raw_difference_pp": 29.4314,
+   "why_it_differs": "each rung uses its own complete-case set, so the relation rung has 299 cells here and 298 in the paired set"
+  }
+ },
+ "manuscript_version": "2026-11-05-corrected",
+ "supersedes": {
+  "version": "2026-11-05-draft",
+  "archive": "reproducibility/manuscript_targets_archive.json",
+  "resolved_discrepancies": [
+   "D1",
+   "D2",
+   "D3",
+   "D4",
+   "D5",
+   "D6",
+   "D7",
+   "D8",
+   "D9",
+   "D10"
+  ]
+ },
+ "ladder_denominator_definition": "Per rung, the jointly scoreable set: cells scoreable in BOTH evidence states at THAT rung. The denominator therefore differs between rungs because scoreability does.",
+ "relation_to_verdict_paired_pooled": {
+  "n": 298,
+  "raw_difference_pp": 29.8658,
+  "balanced_accuracy_pp": 12.7517,
+  "balanced_accuracy_ci": [
+   9.774,
+   15.5
+  ],
+  "dprime": 0.46,
+  "dprime_ci_lo_exact": 0.124955676,
+  "dprime_ci_lo_display_2dp": 0.12,
+  "dprime_ci_hi": 0.772,
+  "note": "The PAIRED POOLED contrast. The rung-marginal raw difference of +29.4314 pp on 299 cells is a different estimand and must not be substituted for it."
+ },
+ "metric_scale_decomposition": {
+  "what_this_is": "A raw detection difference and a balanced-accuracy difference are not on the same scale. Because dBA = (dTPR - dFPR)/2 = J/2, the gap between them has two parts: the false-alarm penalty, which is a real cost, and the metric's own division by two, which carries no empirical content. Reporting the gap as if it were all false alarms overstates the false-alarm effect roughly fourfold.",
+  "identity": "J = 2*BA - 1, so dJ = 2*dBA exactly",
+  "open_weight_relation_to_verdict": {
+   "n": 298,
+   "raw_detection_difference_pp": 29.8658,
+   "false_alarm_difference_pp": 4.3624,
+   "youden_j_difference_pp": 25.5034,
+   "balanced_accuracy_difference_pp": 12.7517,
+   "apparent_contraction_pp": 17.1141,
+   "contraction_from_false_alarms_pp": 4.3624,
+   "contraction_from_metric_halving_pp": 12.7517,
+   "share_from_false_alarms": 0.2549,
+   "share_from_metric_halving": 0.7451
+  },
+  "gpt_5_2_relation_to_verdict": {
+   "n": 60,
+   "raw_detection_difference_pp": 23.3333,
+   "false_alarm_difference_pp": 3.3333,
+   "youden_j_difference_pp": 20.0,
+   "balanced_accuracy_difference_pp": 10.0,
+   "apparent_contraction_pp": 13.3333,
+   "contraction_from_false_alarms_pp": 3.3333,
+   "contraction_from_metric_halving_pp": 10.0,
+   "share_from_false_alarms": 0.25,
+   "share_from_metric_halving": 0.75
+  }
+ },
+ "rung_ordering": {
+  "what_this_is": "Which metrics order the four rungs the same way. Raw sensitivity, balanced accuracy and Youden's J agree; only d-prime reorders, and that reordering rests on two false alarms in 297 cells.",
+  "by_sensitivity": [
+   "binary",
+   "category",
+   "relation",
+   "blind"
+  ],
+  "by_balanced_accuracy": [
+   "binary",
+   "category",
+   "relation",
+   "blind"
+  ],
+  "by_youden_j": [
+   "binary",
+   "category",
+   "relation",
+   "blind"
+  ],
+  "by_dprime": [
+   "category",
+   "binary",
+   "blind",
+   "relation"
+  ],
+  "dprime_fragility": {
+   "category_false_alarms": 2,
+   "category_n": 297,
+   "bootstrap_resamples_with_zero_category_false_alarms": 1261,
+   "bootstrap_draws": 10000,
+   "extra_category_false_alarms_needed_to_restore_the_sensitivity_order": 3,
+   "note": "Three additional false alarms among 297 clean cells -- a one-point change in the false-alarm rate -- restores the ordering the other three metrics give."
+  }
+ },
+ "transfer_paired_contrasts": {
+  "what_this_is": "Paired contrasts on jointly scoreable cases, clustered by manuscript. The headline relevant-versus-irrelevant comparison combines a benefit and an interference cost, and the two are separated here.",
+  "contrasts": [
+   {
+    "name": "relevant rationale vs irrelevant rationale",
+    "n": 623,
+    "pp": 17.5,
+    "ci": [
+     14.24,
+     21.02
+    ]
+   },
+   {
+    "name": "relevant rationale vs neutral control",
+    "n": 628,
+    "pp": 14.49,
+    "ci": [
+     11.02,
+     18.1
+    ]
+   },
+   {
+    "name": "relevant rationale vs length-matched filler",
+    "n": 627,
+    "pp": 14.51,
+    "ci": [
+     10.22,
+     18.85
+    ]
+   },
+   {
+    "name": "irrelevant rationale vs neutral control",
+    "n": 621,
+    "pp": -3.54,
+    "ci": [
+     -6.28,
+     -0.96
+    ]
+   },
+   {
+    "name": "correct vs incorrect bare verdict",
+    "n": 627,
+    "pp": 3.99,
+    "ci": [
+     1.12,
+     6.91
+    ]
+   },
+   {
+    "name": "false rationale vs neutral control",
+    "n": 622,
+    "pp": 11.58,
+    "ci": [
+     7.87,
+     15.0
+    ]
+   },
+   {
+    "name": "correct verdict vs neutral control",
+    "n": 627,
+    "pp": 2.23,
+    "ci": [
+     0.0,
+     4.47
+    ]
+   },
+   {
+    "name": "filler vs neutral control",
+    "n": 625,
+    "pp": -0.48,
+    "ci": [
+     -2.89,
+     2.07
+    ]
+   }
+  ]
+ },
+ "abstention": {
+  "what_this_is": "How the frozen scorer treats UNRESOLVED, and how the headline metrics move under defensible alternatives. The frozen rule is asymmetric: UNRESOLVED is a miss on E0 and a correct rejection on E1.",
+  "binary_rung_open_weight": {
+   "n": 299,
+   "e0_unresolved": 21,
+   "e1_unresolved": 12,
+   "e0_issue_present": 148,
+   "e1_issue_present": 24
+  },
+  "frozen_rule": {
+   "tpr_pct": 49.5,
+   "fpr_pct": 8.0,
+   "balanced_accuracy_pct": 70.7,
+   "youden_j_pp": 41.5,
+   "dprime": 1.381
+  },
+  "unresolved_excluded": {
+   "tpr_pct": 53.2,
+   "fpr_pct": 8.4,
+   "balanced_accuracy_pct": 72.4,
+   "youden_j_pp": 44.9,
+   "dprime": 1.453
+  },
+  "unresolved_incorrect_in_both": {
+   "tpr_pct": 49.5,
+   "fpr_pct": 12.0,
+   "balanced_accuracy_pct": 68.7,
+   "youden_j_pp": 37.5,
+   "dprime": 1.154
+  }
+ },
+ "four_rung_cohort": {
+  "n_relations": 60,
+  "n_in_full_corpus": 184,
+  "n_manuscripts": 21,
+  "per_manuscript_min": 2,
+  "per_manuscript_max": 4,
+  "selection": "exp3heldout/design_heldout.py broad_subset(): for each manuscript, group its certified relations by defect family, shuffle the family order with random.Random(SUBSET_SEED+1), take one case per family up to 60//21 = 2 per manuscript, then top up to 60 from the remaining cases under the same seeded shuffle.",
+  "subset_seed": 20260918,
+  "broad_subset_n": 60,
+  "reproduces_ladder_manifest": true,
+  "inherited_from": "the 60-case broad-family replication cohort, reused by the 12-system evidence-profile experiment and then by the four-rung study; it was not redrawn",
+  "family_ratio_subset_over_corpus": {
+   "cross_reference": 0.97,
+   "numerical": 0.8,
+   "method_result": 1.07,
+   "claim_evidence": 1.29,
+   "arithmetic": 1.79,
+   "statistical": 0.51
+  },
+  "domain_ratio_subset_over_corpus": {
+   "B_vision_signal": 0.98,
+   "C_biomedical": 1.05,
+   "D_statistics": 0.9,
+   "E_physics_engineering": 1.12,
+   "A_ml_ai": 0.96
+  },
+  "overrepresents_cross_reference_or_numerical": false
+ },
+ "human_audit_definitions": {
+  "what_this_is": "The targeted scorer audit yields two different item counts under two different questions. Both are correct; they are not interchangeable.",
+  "majority_yes_items": 7,
+  "majority_not_no_items": 9,
+  "any_reviewer_yes_or_partial_items": 11,
+  "unanimous_items": 24,
+  "tied_items": 2,
+  "n_items": 30,
+  "definitions": {
+   "majority_yes": "the majority chose Yes: an explicit scorer false negative",
+   "majority_not_no": "the majority chose Yes or Partially: any majority disagreement",
+   "any_yes_or_partial": "at least one reviewer chose Yes or Partially"
+  },
+  "relationship": "the 7 majority-Yes items are a strict subset of the 9 majority-disagreement items"
+ },
+ "annotation_provenance_correction": {
+  "corrected_on": "2026-11-16",
+  "what_was_wrong": "Six scorer-assessment sessions were described as human reviewers. The first author states they were three ChatGPT and three Claude chat sessions. They are not human judgements and not independent validation.",
+  "removed_from_primary_analysis": [
+   "purported human blind-scorer false-negative rate (0.79%)",
+   "purported human targeted-scorer false-negative rate (13.14%)",
+   "human agreement coefficients (Fleiss' kappa, pairwise agreement)",
+   "human-corrected performance estimates",
+   "the four scorer-correction scenarios as empirically supported findings",
+   "the verdict that the scorer was validated"
+  ],
+  "gold_label_exercise_43_of_47": "RESOLVED 2026-11-22. A genuine human exercise, distinct from the two AI-session scorer screens. Six volunteer researchers assessed 16 scientific relations under blinded reference-label conditions; the authors calculated agreement against the checker-certified labels. Recomputed independently from the private submissions and the frozen manifest: every count reproduced exactly.",
+  "retained_as_exploratory": "Raw per-item counts remain published unchanged, labelled as exploratory AI-session assessment.",
+  "superseded_targets_retained_for_provenance": {
+   "gold_label_validation": {
+    "x": 43,
+    "n": 47,
+    "pct": 91.5
+   },
+   "blind_audit": {
+    "items": 60,
+    "reviewers": 6,
+    "judgments": 360
+   },
+   "blind_reweighted_false_negative_pct": 0.79,
+   "blind_ci": [
+    0.0,
+    2.38
+   ],
+   "targeted_audit": {
+    "items": 30,
+    "reviewers": 6,
+    "judgments": 180
+   },
+   "targeted_reweighted_false_negative_pct": 13.1,
+   "targeted_ci": [
+    4.4,
+    21.9
+   ],
+   "targeted_endorsement_pct": 68.9,
+   "unanimous_targeted_items": 24,
+   "conservative_one_sided_balanced_accuracy_pp": 6.2,
+   "conservative_ci": [
+    1.5,
+    10.6
+   ],
+   "earlier_public_aggregate_one_sided_strict_pp": 7.33,
+   "earlier_ci": [
+    2.53,
+    11.79
+   ]
+  }
+ },
+ "false_alarm_inference": {
+  "n": 298,
+  "relation_false_alarms": 11,
+  "verdict_false_alarms": 24,
+  "relation_rate_pct": 3.6913,
+  "verdict_rate_pct": 8.0537,
+  "difference_pp": 4.3624,
+  "ci95_pp": [
+   0.7273,
+   7.6667
+  ],
+  "discordance": {
+   "verdict_only_b": 23,
+   "list_only_c": 10,
+   "both": 1,
+   "neither": 264
+  },
+  "mcnemar_exact_p": 0.035082,
+  "mcnemar_is_not_clustered": true
+ },
+ "scorer_confound_sensitivity": {
+  "n": 298,
+  "frozen_youden_j_pp": 25.5034,
+  "common_rule_youden_j_pp": 22.4832,
+  "common_rule_ci95_pp": [
+   16.1616,
+   28.8889
+  ],
+  "retained_fraction": 0.8816,
+  "frozen_raw_pp": 29.8658,
+  "common_rule_raw_pp": 4.0268,
+  "common_rule_list_e0": 125,
+  "common_rule_list_e1": 72,
+  "common_rule_verdict_e0": 137,
+  "common_rule_verdict_e1": 17,
+  "fifth_condition_run": false,
+  "common_rule_raw_ci95_pp": [
+   -2.2508,
+   10.0
+  ],
+  "common_rule_false_alarm_pp": -18.4564,
+  "common_rule_false_alarm_ci95_pp": [
+   -23.0769,
+   -13.9456
+  ],
+  "common_rule_raw_includes_zero": true,
+  "endpoints_differ": "frozen scorers ask whether the response alleged the tested defect; the common rule asks only whether it localised the tested relation's evidence"
+ },
+ "per_system": {
+  "n_rows": 7,
+  "pooled_raw_pp": 29.8658,
+  "mean_per_system_raw_pp": 29.9548,
+  "qwen3_8_youden_j_pp": 0.0,
+  "note": "one system shows zero net Youden's J gain"
+ },
+ "gold_label_validation": {
+  "status": "VERIFIED_HUMAN_VOLUNTEER_ASSESSMENT",
+  "verified_on": "2026-11-22",
+  "n_volunteers": 6,
+  "counted_by": "distinct submission identity, NOT reviewer code: two participants share code R05, so aggregating by code would count five",
+  "n_distinct_reviewer_codes": 5,
+  "n_relations_assessed": 16,
+  "n_relations_in_corpus": 184,
+  "assigned_judgments": 48,
+  "completed_judgments": 47,
+  "skipped_judgments": 1,
+  "agreement": {
+   "x": 43,
+   "n": 47,
+   "pct": 91.5
+  },
+  "defective_e0": {
+   "x": 32,
+   "n": 36,
+   "pct": 88.9
+  },
+  "valid_e1": {
+   "x": 11,
+   "n": 11,
+   "pct": 100.0
+  },
+  "false_alarms_on_valid": 0,
+  "not_a_benchmark_wide_human_result": true,
+  "not_external_independent_experts": true
+ },
+ "model_identity": {
+  "qwen38_27": "Qwen3.8-27B",
+  "qwen36_27": "Qwen3.6-27B",
+  "gemma4_12": "Gemma-4-12B",
+  "granite42_30": "Granite-4.2-30B",
+  "qwen3_8": "Qwen3-8B",
+  "source": "exp2b/models.py, exp2bbroad/models_broad.py, TRAINING_CHRONOLOGY.json"
+ }
+}

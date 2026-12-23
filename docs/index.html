@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VerifierTrustBench — can a language model check a number in a paper?</title>
+<meta name="description" content="A benchmark of 184 checker-certified quantitative relations across 21 held-out manuscripts, measuring whether language models can tell a perturbed scientific claim from a sound one — and how far the AI judges used to score them can be relied on.">
+<meta name="color-scheme" content="light dark">
+<link rel="stylesheet" href="assets/vtb.css">
+<link rel="icon" href="data:,">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<div class="topbar">
+  <div class="topbar-inner">
+    <div class="brand">VerifierTrustBench <span>· can a language model check a number in a paper?</span></div>
+    <nav class="sections" id="nav" aria-label="Sections"></nav>
+    <button class="theme-btn" id="theme" type="button" aria-label="Toggle colour theme">Theme</button>
+  </div>
+</div>
+
+<main id="main" tabindex="-1">
+  <p id="status" class="loading">Loading published data…</p>
+</main>
+
+<footer>
+  <p><strong>VerifierTrustBench</strong> — research software and data for measuring
+  scientific verification by language models.</p>
+  <p>This page shows <strong>aggregate results only</strong>. Manuscript identifiers,
+  relation identifiers, manuscript text and model prose are restricted and are not
+  published here or served to your browser. Every defect in the benchmark is a
+  synthetic perturbation injected by this study; nothing here asserts an error in any
+  real publication.</p>
+  <p>Build: <code id="footer-commit">unversioned build</code> ·
+  Data schema v2 · <a href="https://github.com/mkboch/VerifierTrustBench">Source on GitHub</a></p>
+  <p>No analytics, no cookies, no third-party requests.</p>
+</footer>
+
+<script src="assets/vtbchart.js"></script>
+<script src="assets/mt19937.js"></script>
+<script src="assets/vtbverify.js"></script>
+<script src="assets/vtb.js"></script>
+<script src="assets/vtbmore.js"></script>
+<script>
+(function(){
+  var KEY="vtb-theme", b=document.getElementById("theme");
+  function apply(t){ if(t){document.documentElement.setAttribute("data-theme",t);}
+    else {document.documentElement.removeAttribute("data-theme");} }
+  try{ apply(localStorage.getItem(KEY)); }catch(e){}
+  b.addEventListener("click",function(){
+    var cur=document.documentElement.getAttribute("data-theme");
+    var next = cur==="dark" ? "light" : cur==="light" ? "" : "dark";
+    apply(next);
+    try{ next?localStorage.setItem(KEY,next):localStorage.removeItem(KEY); }catch(e){}
+  });
+})();
+</script>
+</body>
+</html>

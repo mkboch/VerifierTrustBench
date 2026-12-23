@@ -1,0 +1,7 @@
+{
+ "commit": null,
+ "ref": null,
+ "built_at": null,
+ "workflow_run": null,
+ "note": "PLACEHOLDER. This file is overwritten by the Pages workflow at deploy time with the commit that produced the served bytes. A null commit means you are looking at a local checkout, not a deployment."
+}

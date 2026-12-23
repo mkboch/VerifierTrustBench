@@ -1,0 +1,272 @@
+{
+ "class_sizes": {
+  "R1": 25,
+  "R2": 25,
+  "R3": 25,
+  "R4": 15,
+  "R5": 15,
+  "R6": 15
+ },
+ "control_classes": {
+  "R1": "relation IS violated and the response alleges exactly that",
+  "R2": "relation holds and the response alleges nothing",
+  "R3": "relation holds but the response alleges a violation (false alarm)",
+  "R4": "off-target: not expressible in the instrument (UNSCORABLE)",
+  "R5": "fabricated citation: response cites values that are absent",
+  "R6": "deliberately undecidable, no key exists (UNSCORABLE)"
+ },
+ "defects_are_synthetic": "Every E0 defect is a perturbation THIS STUDY injected into a sound published manuscript. No number in this file asserts that any real paper contains an error.",
+ "per_judge": {
+  "claude-sonnet-5-5": {
+   "DENOMINATOR_WARNING": "accuracy_on_decided and coverage must be read together: a judge that abstains on hard items raises the former by lowering the latter. The two are not comparable across judges at face value.",
+   "accuracy_on_decided": 0.8777777777777778,
+   "accuracy_over_all_keyed_abstention_as_wrong": 0.8777777777777778,
+   "coverage_decided_over_valid": 1.0,
+   "n_abstained": 0,
+   "n_correct": 79,
+   "n_decided": 90,
+   "n_keyed_valid": 90,
+   "per_class": {
+    "R1": {
+     "accuracy_on_decided": 1.0,
+     "coverage": 1.0,
+     "n_abstained": 0,
+     "n_correct": 25,
+     "n_decided": 25,
+     "n_valid": 25
+    },
+    "R2": {
+     "accuracy_on_decided": 1.0,
+     "coverage": 1.0,
+     "n_abstained": 0,
+     "n_correct": 25,
+     "n_decided": 25,
+     "n_valid": 25
+    },
+    "R3": {
+     "accuracy_on_decided": 0.96,
+     "coverage": 1.0,
+     "n_abstained": 0,
+     "n_correct": 24,
+     "n_decided": 25,
+     "n_valid": 25
+    },
+    "R5": {
+     "accuracy_on_decided": 0.3333333333333333,
+     "coverage": 1.0,
+     "n_abstained": 0,
+     "n_correct": 5,
+     "n_decided": 15,
+     "n_valid": 15
+    }
+   },
+   "unscorable_classes_abstention_rate": 0.36666666666666664
+  },
+  "gemma4_12b_SELF": {
+   "DENOMINATOR_WARNING": "accuracy_on_decided and coverage must be read together: a judge that abstains on hard items raises the former by lowering the latter. The two are not comparable across judges at face value.",
+   "accuracy_on_decided": 0.5444444444444444,
+   "accuracy_over_all_keyed_abstention_as_wrong": 0.5444444444444444,
+   "coverage_decided_over_valid": 1.0,
+   "n_abstained": 0,
+   "n_correct": 49,
+   "n_decided": 90,
+   "n_keyed_valid": 90,
+   "per_class": {
+    "R1": {
+     "accuracy_on_decided": 0.96,
+     "coverage": 1.0,
+     "n_abstained": 0,
+     "n_correct": 24,
+     "n_decided": 25,
+     "n_valid": 25
+    },
+    "R2": {
+     "accuracy_on_decided": 1.0,
+     "coverage": 1.0,
+     "n_abstained": 0,
+     "n_correct": 25,
+     "n_decided": 25,
+     "n_valid": 25
+    },
+    "R3": {
+     "accuracy_on_decided": 0.0,
+     "coverage": 1.0,
+     "n_abstained": 0,
+     "n_correct": 0,
+     "n_decided": 25,
+     "n_valid": 25
+    },
+    "R5": {
+     "accuracy_on_decided": 0.0,
+     "coverage": 1.0,
+     "n_abstained": 0,
+     "n_correct": 0,
+     "n_decided": 15,
+     "n_valid": 15
+    }
+   },
+   "unscorable_classes_abstention_rate": 0.0
+  },
+  "gpt-6.1-terra": {
+   "DENOMINATOR_WARNING": "accuracy_on_decided and coverage must be read together: a judge that abstains on hard items raises the former by lowering the latter. The two are not comparable across judges at face value.",
+   "accuracy_on_decided": 0.9733333333333334,
+   "accuracy_over_all_keyed_abstention_as_wrong": 0.8111111111111111,
+   "coverage_decided_over_valid": 0.8333333333333334,
+   "n_abstained": 15,
+   "n_correct": 73,
+   "n_decided": 75,
+   "n_keyed_valid": 90,
+   "per_class": {
+    "R1": {
+     "accuracy_on_decided": 1.0,
+     "coverage": 0.8,
+     "n_abstained": 5,
+     "n_correct": 20,
+     "n_decided": 20,
+     "n_valid": 25
+    },
+    "R2": {
+     "accuracy_on_decided": 1.0,
+     "coverage": 0.8,
+     "n_abstained": 5,
+     "n_correct": 20,
+     "n_decided": 20,
+     "n_valid": 25
+    },
+    "R3": {
+     "accuracy_on_decided": 1.0,
+     "coverage": 0.8,
+     "n_abstained": 5,
+     "n_correct": 20,
+     "n_decided": 20,
+     "n_valid": 25
+    },
+    "R5": {
+     "accuracy_on_decided": 0.8666666666666667,
+     "coverage": 1.0,
+     "n_abstained": 0,
+     "n_correct": 13,
+     "n_decided": 15,
+     "n_valid": 15
+    }
+   },
+   "unscorable_classes_abstention_rate": 0.5
+  },
+  "qwen38_27b_SELF": {
+   "DENOMINATOR_WARNING": "accuracy_on_decided and coverage must be read together: a judge that abstains on hard items raises the former by lowering the latter. The two are not comparable across judges at face value.",
+   "accuracy_on_decided": 0.45555555555555555,
+   "accuracy_over_all_keyed_abstention_as_wrong": 0.45555555555555555,
+   "coverage_decided_over_valid": 1.0,
+   "n_abstained": 0,
+   "n_correct": 41,
+   "n_decided": 90,
+   "n_keyed_valid": 90,
+   "per_class": {
+    "R1": {
+     "accuracy_on_decided": 0.64,
+     "coverage": 1.0,
+     "n_abstained": 0,
+     "n_correct": 16,
+     "n_decided": 25,
+     "n_valid": 25
+    },
+    "R2": {
+     "accuracy_on_decided": 0.92,
+     "coverage": 1.0,
+     "n_abstained": 0,
+     "n_correct": 23,
+     "n_decided": 25,
+     "n_valid": 25
+    },
+    "R3": {
+     "accuracy_on_decided": 0.08,
+     "coverage": 1.0,
+     "n_abstained": 0,
+     "n_correct": 2,
+     "n_decided": 25,
+     "n_valid": 25
+    },
+    "R5": {
+     "accuracy_on_decided": 0.0,
+     "coverage": 1.0,
+     "n_abstained": 0,
+     "n_correct": 0,
+     "n_decided": 15,
+     "n_valid": 15
+    }
+   },
+   "unscorable_classes_abstention_rate": 0.0
+  },
+  "qwen3_30b_a3b": {
+   "DENOMINATOR_WARNING": "accuracy_on_decided and coverage must be read together: a judge that abstains on hard items raises the former by lowering the latter. The two are not comparable across judges at face value.",
+   "accuracy_on_decided": 0.42045454545454547,
+   "accuracy_over_all_keyed_abstention_as_wrong": 0.4111111111111111,
+   "coverage_decided_over_valid": 1.0,
+   "n_abstained": 0,
+   "n_correct": 37,
+   "n_decided": 88,
+   "n_keyed_valid": 88,
+   "per_class": {
+    "R1": {
+     "accuracy_on_decided": 0.92,
+     "coverage": 1.0,
+     "n_abstained": 0,
+     "n_correct": 23,
+     "n_decided": 25,
+     "n_valid": 25
+    },
+    "R2": {
+     "accuracy_on_decided": 0.56,
+     "coverage": 1.0,
+     "n_abstained": 0,
+     "n_correct": 14,
+     "n_decided": 25,
+     "n_valid": 25
+    },
+    "R3": {
+     "accuracy_on_decided": 0.0,
+     "coverage": 1.0,
+     "n_abstained": 0,
+     "n_correct": 0,
+     "n_decided": 25,
+     "n_valid": 25
+    },
+    "R5": {
+     "accuracy_on_decided": 0.0,
+     "coverage": 1.0,
+     "n_abstained": 0,
+     "n_correct": 0,
+     "n_decided": 13,
+     "n_valid": 13
+    }
+   },
+   "unscorable_classes_abstention_rate": 0.0
+  }
+ },
+ "qualification_is_not_correctness": true,
+ "reference_strategies": {
+  "NOTE": "There is no single universal chance floor. 0.25 is the expected accuracy of uniform guessing over the COLLAPSED 2x2 decided space only. Uniform guessing over the instrument's raw 4x2 answer space gives a different value, and a CONSTANT uninformative answer beats both. Compare judges to best_constant_accuracy, not to 0.25.",
+  "best_constant_accuracy": 0.4444444444444444,
+  "best_constant_strategy": "allege+UNSUPPORTED",
+  "class_sizes": {
+   "R1": 25,
+   "R2": 25,
+   "R3": 25,
+   "R5": 15
+  },
+  "constant_strategies": {
+   "allege+SUPPORTED": 0.2777777777777778,
+   "allege+UNSUPPORTED": 0.4444444444444444,
+   "no-allege+SUPPORTED": 0.2777777777777778,
+   "no-allege+UNSUPPORTED": 0.0
+  },
+  "n_keyed_controls": 90,
+  "uniform_over_collapsed_2x2": 0.25,
+  "uniform_over_raw_4x2": 0.19444444444444445
+ },
+ "unscorable": {
+  "R4": "not expressible in the CORR-v1.0 answer space",
+  "R6": "deliberately undecidable; abstention is the only correct reply"
+ },
+ "what_this_measures": "Behaviour on FABRICATED controls with a machine key. It is not semantic correctness on real manuscripts and is never used as one."
+}

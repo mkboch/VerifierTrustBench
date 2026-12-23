@@ -1,0 +1,33 @@
+{
+  "note": "Every public datum is generated from one of these verified records. The records themselves are RESTRICTED and are never copied into this repository. The build refuses to run if any digest changes, so a silent upstream edit cannot leak into the public layer.",
+  "sources": {
+    "frontier_per_unit": "nmi/frontier/data/per_unit_scored_all_judges.csv",
+    "frontier_per_control": "nmi/frontier/data/per_control_scored_all_judges.csv",
+    "frontier_reproduced": "nmi/frontier/REPRODUCED_RESULTS.json",
+    "frontier_analysis": "nmi/frontier/frontier_analysis.json",
+    "frontier_calibration": "nmi/frontier/calibration.json",
+    "sa_frame": "analysis/sa_frame.csv",
+    "expA": "analysis/expA_5sys.json",
+    "expF": "analysis/expF_5sys.json",
+    "expF_missingness": "analysis/expF_missingness.json",
+    "e1_replication": "analysis/e1_replication.json",
+    "e1_repeatability": "analysis/e1_repeatability.json",
+    "e1_accounting": "analysis/e1_accounting.json",
+    "grounded_endpoint": "nmi/out/grounded_endpoint.json",
+    "corrected_ai": "analysis/corrected_ai_evaluation.json",
+    "legacy_public": "LEGACY:docs/data/research_results.json",
+    "corpus_ledger": "ENV:VTB_LEDGER_PATH",
+    "expC_original": "analysis/expC_original.json",
+    "expC_amended": "analysis/expC_amended.json",
+    "expC_comparison": "analysis/expC_comparison.json",
+    "did_original": "analysis/did_original.json",
+    "did_amended": "analysis/did_amended.json",
+    "expC_stability": "analysis/expC_stability.json",
+    "expC_missingness_original": "analysis/expC_missingness_original.json",
+    "expA_qwen3_8": "analysis/expA_qwen3_8.json",
+    "model_registry": "analysis/MODEL_REGISTRY.json"
+  },
+  "restricted_root_env": "VTB_RESTRICTED_ROOT",
+  "restricted_root_note": "The location of the restricted records is a local, operator-specific path and is deliberately NOT recorded here: a public repository must not ship anyone's filesystem layout. Set the VTB_RESTRICTED_ROOT environment variable to the directory holding the frozen records before running the build.",
+  "ledger_note": "The corpus ledger enumerates all checker-certified relations. It lives outside the analysis tree, so its location is given by VTB_LEDGER_PATH. Only counts are read from it; no identifier is ever published."
+}

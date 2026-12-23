@@ -1,0 +1,267 @@
+{
+ "SYNTHETIC": true,
+ "adjacent_contrasts": [
+  {
+   "ci95": [
+    0.05,
+    0.21
+   ],
+   "diff": 0.13,
+   "higher": "m_alpha",
+   "lower": "m_beta",
+   "n_clusters": 21,
+   "separated": true
+  },
+  {
+   "ci95": [
+    0.05,
+    0.21
+   ],
+   "diff": 0.13,
+   "higher": "m_beta",
+   "lower": "m_gamma",
+   "n_clusters": 21,
+   "separated": true
+  },
+  {
+   "ci95": [
+    0.05,
+    0.21
+   ],
+   "diff": 0.13,
+   "higher": "m_gamma",
+   "lower": "m_delta",
+   "n_clusters": 21,
+   "separated": true
+  },
+  {
+   "ci95": [
+    0.05,
+    0.21
+   ],
+   "diff": 0.13,
+   "higher": "m_delta",
+   "lower": "m_epsilon",
+   "n_clusters": 21,
+   "separated": true
+  }
+ ],
+ "endpoint": "SYNTHETIC",
+ "n_adjacent_pairs": 4,
+ "n_adjacent_separated": 4,
+ "note": "Fabricated. Not a measurement.",
+ "ordering": [
+  "m_alpha",
+  "m_beta",
+  "m_gamma",
+  "m_delta",
+  "m_epsilon"
+ ],
+ "per_model": {
+  "m_alpha": {
+   "balanced_accuracy": {
+    "ci95": [
+     0.8,
+     0.88
+    ],
+    "value": 0.84
+   },
+   "detection_E0": {
+    "ci95": [
+     0.62,
+     0.78
+    ],
+    "n": 120,
+    "n_clusters": 21,
+    "value": 0.7
+   },
+   "developer": "SYNTH",
+   "false_alarm_E1": {
+    "ci95": [
+     0.0,
+     0.04
+    ],
+    "n": 120,
+    "n_clusters": 21,
+    "value": 0.02
+   },
+   "family": "SYNTH",
+   "label": "m_alpha",
+   "n_E0": 120,
+   "n_E1": 120,
+   "n_manuscripts": 21,
+   "n_responses": 240,
+   "youden_j": {
+    "ci95": [
+     0.6,
+     0.76
+    ],
+    "value": 0.68
+   }
+  },
+  "m_beta": {
+   "balanced_accuracy": {
+    "ci95": [
+     0.733,
+     0.813
+    ],
+    "value": 0.773
+   },
+   "detection_E0": {
+    "ci95": [
+     0.49,
+     0.65
+    ],
+    "n": 120,
+    "n_clusters": 21,
+    "value": 0.57
+   },
+   "developer": "SYNTH",
+   "false_alarm_E1": {
+    "ci95": [
+     0.004,
+     0.044
+    ],
+    "n": 120,
+    "n_clusters": 21,
+    "value": 0.024
+   },
+   "family": "SYNTH",
+   "label": "m_beta",
+   "n_E0": 120,
+   "n_E1": 120,
+   "n_manuscripts": 21,
+   "n_responses": 240,
+   "youden_j": {
+    "ci95": [
+     0.466,
+     0.626
+    ],
+    "value": 0.546
+   }
+  },
+  "m_delta": {
+   "balanced_accuracy": {
+    "ci95": [
+     0.599,
+     0.679
+    ],
+    "value": 0.639
+   },
+   "detection_E0": {
+    "ci95": [
+     0.23,
+     0.39
+    ],
+    "n": 120,
+    "n_clusters": 21,
+    "value": 0.31
+   },
+   "developer": "SYNTH",
+   "false_alarm_E1": {
+    "ci95": [
+     0.012,
+     0.052
+    ],
+    "n": 120,
+    "n_clusters": 21,
+    "value": 0.032
+   },
+   "family": "SYNTH",
+   "label": "m_delta",
+   "n_E0": 120,
+   "n_E1": 120,
+   "n_manuscripts": 21,
+   "n_responses": 240,
+   "youden_j": {
+    "ci95": [
+     0.198,
+     0.358
+    ],
+    "value": 0.278
+   }
+  },
+  "m_epsilon": {
+   "balanced_accuracy": {
+    "ci95": [
+     0.532,
+     0.612
+    ],
+    "value": 0.572
+   },
+   "detection_E0": {
+    "ci95": [
+     0.1,
+     0.26
+    ],
+    "n": 120,
+    "n_clusters": 21,
+    "value": 0.18
+   },
+   "developer": "SYNTH",
+   "false_alarm_E1": {
+    "ci95": [
+     0.016,
+     0.056
+    ],
+    "n": 120,
+    "n_clusters": 21,
+    "value": 0.036
+   },
+   "family": "SYNTH",
+   "label": "m_epsilon",
+   "n_E0": 120,
+   "n_E1": 120,
+   "n_manuscripts": 21,
+   "n_responses": 240,
+   "youden_j": {
+    "ci95": [
+     0.064,
+     0.224
+    ],
+    "value": 0.144
+   }
+  },
+  "m_gamma": {
+   "balanced_accuracy": {
+    "ci95": [
+     0.666,
+     0.746
+    ],
+    "value": 0.706
+   },
+   "detection_E0": {
+    "ci95": [
+     0.36,
+     0.52
+    ],
+    "n": 120,
+    "n_clusters": 21,
+    "value": 0.44
+   },
+   "developer": "SYNTH",
+   "false_alarm_E1": {
+    "ci95": [
+     0.008,
+     0.048
+    ],
+    "n": 120,
+    "n_clusters": 21,
+    "value": 0.028
+   },
+   "family": "SYNTH",
+   "label": "m_gamma",
+   "n_E0": 120,
+   "n_E1": 120,
+   "n_manuscripts": 21,
+   "n_responses": 240,
+   "youden_j": {
+    "ci95": [
+     0.332,
+     0.492
+    ],
+    "value": 0.412
+   }
+  }
+ }
+}

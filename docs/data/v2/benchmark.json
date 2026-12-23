@@ -1,0 +1,67 @@
+{
+ "defect_families": {
+  "arithmetic": {
+   "n_manuscripts": 6,
+   "n_relations": 7,
+   "n_responses": 140
+  },
+  "claim_evidence": {
+   "n_manuscripts": 8,
+   "n_relations": 8,
+   "n_responses": 160
+  },
+  "cross_reference": {
+   "n_manuscripts": 18,
+   "n_relations": 20,
+   "n_responses": 400
+  },
+  "method_result": {
+   "n_manuscripts": 8,
+   "n_relations": 8,
+   "n_responses": 160
+  },
+  "numerical": {
+   "n_manuscripts": 14,
+   "n_relations": 16,
+   "n_responses": 320
+  },
+  "statistical": {
+   "n_manuscripts": 1,
+   "n_relations": 1,
+   "n_responses": 20
+  }
+ },
+ "defect_families_scope": "Counts are over the Experiment F frame, not the whole corpus.",
+ "defects_are_synthetic": "Every E0 defect is a perturbation this study injected. No figure in this repository asserts that any real published paper contains an error.",
+ "domains": [
+  "A_ml_ai",
+  "B_vision_signal",
+  "C_biomedical",
+  "D_statistics",
+  "E_physics_engineering"
+ ],
+ "evidence_states": {
+  "E0": "A defect THIS STUDY injected into a sound published manuscript.",
+  "E1": "The manuscript relation exactly as published, unmodified.",
+  "E2": "A second, alternate injected perturbation."
+ },
+ "n_defect_families": 6,
+ "n_domains": 5,
+ "n_manuscripts": 21,
+ "n_manuscripts_total": 21,
+ "n_relations": 184,
+ "n_relations_experiment_F": 60,
+ "n_relations_total": 184,
+ "privacy": "Manuscript identifiers, relation identifiers, excerpts and model prose are restricted and appear nowhere in this repository.",
+ "relation_accounting": "184 checker-certified relations in total: 60 scored in Experiment F and the remainder held back and scored in the E1 replication.",
+ "research_question": "When a language model is asked to verify a quantitative claim in a scientific manuscript, can it tell a sound relation from one that has been perturbed, and does the way we ask change the answer?",
+ "response_arms": {
+  "L": "List arm: the verifier returns evidence lines and a structured list.",
+  "V": "Verdict arm: the verifier returns an explicit verdict statement."
+ },
+ "scoring_endpoints": {
+  "alleged": "The response alleges a problem, by the frozen decision rule.",
+  "grounded": "Localized AND the cited operands match the checker's. Defined AFTER Experiment F outcomes were known: post hoc.",
+  "localized": "The response alleges a problem AND cites the target line(s)."
+ }
+}

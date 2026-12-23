@@ -1,0 +1,123 @@
+{
+ "defects_are_synthetic": "Every E0 defect is a perturbation THIS STUDY injected into a sound published manuscript. No number in this file asserts that any real paper contains an error.",
+ "fixed_configuration_repeatability": {
+  "decision_changes_observed": 0,
+  "n_paired_positions": 2480,
+  "request_hash_identical_pct": 100.0,
+  "scope": "one fixed configuration, two executions; not a universal determinism claim"
+ },
+ "frontier_request_accounting": {
+  "claude-sonnet-5-5": {
+   "billed_failures": 0,
+   "controls": 120,
+   "corpus": 1192,
+   "refusals": 0,
+   "requests": 1312,
+   "truncations": 0
+  },
+  "gpt-6.1-terra": {
+   "billed_failures": 0,
+   "controls": 120,
+   "corpus": 1192,
+   "refusals": 0,
+   "requests": 1312,
+   "truncations": 0
+  }
+ },
+ "judge_coverage": {
+  "claude-sonnet-5-5": {
+   "E0_coverage_of_requested": 0.88107202680067,
+   "E0_decided": 526,
+   "abstained_valid": 192,
+   "abstention_rate_of_valid": 0.1610738255033557,
+   "control_requested": 120,
+   "control_valid": 120,
+   "corpus_invalid": 0,
+   "corpus_requested": 1192,
+   "corpus_valid": 1192,
+   "n_E0_valid": 597,
+   "n_E1_valid": 595,
+   "schema_validity": 1.0
+  },
+  "gemma4_12b_SELF": {
+   "E0_coverage_of_requested": 0.9882747068676717,
+   "E0_decided": 590,
+   "abstained_valid": 0,
+   "abstention_rate_of_valid": 0.0,
+   "control_requested": 120,
+   "control_valid": 120,
+   "corpus_invalid": 10,
+   "corpus_requested": 1192,
+   "corpus_valid": 1182,
+   "n_E0_valid": 590,
+   "n_E1_valid": 592,
+   "schema_validity": 0.9916107382550335
+  },
+  "gpt-6.1-terra": {
+   "E0_coverage_of_requested": 0.9346733668341709,
+   "E0_decided": 558,
+   "abstained_valid": 80,
+   "abstention_rate_of_valid": 0.06711409395973154,
+   "control_requested": 120,
+   "control_valid": 120,
+   "corpus_invalid": 0,
+   "corpus_requested": 1192,
+   "corpus_valid": 1192,
+   "n_E0_valid": 597,
+   "n_E1_valid": 595,
+   "schema_validity": 1.0
+  },
+  "qwen38_27b_SELF": {
+   "E0_coverage_of_requested": 0.983249581239531,
+   "E0_decided": 587,
+   "abstained_valid": 0,
+   "abstention_rate_of_valid": 0.0,
+   "control_requested": 120,
+   "control_valid": 120,
+   "corpus_invalid": 13,
+   "corpus_requested": 1192,
+   "corpus_valid": 1179,
+   "n_E0_valid": 587,
+   "n_E1_valid": 592,
+   "schema_validity": 0.9890939597315436
+  },
+  "qwen3_30b_a3b": {
+   "E0_coverage_of_requested": 0.9949748743718593,
+   "E0_decided": 594,
+   "abstained_valid": 0,
+   "abstention_rate_of_valid": 0.0,
+   "control_requested": 120,
+   "control_valid": 114,
+   "corpus_invalid": 6,
+   "corpus_requested": 1192,
+   "corpus_valid": 1186,
+   "n_E0_valid": 594,
+   "n_E1_valid": 592,
+   "schema_validity": 0.9949664429530202
+  }
+ },
+ "public_vs_restricted": {
+  "EXPLICIT": "This repository publishes AGGREGATES ONLY. Aggregate release does NOT enable complete raw-record reproduction, and nothing here should be read as claiming that it does.",
+  "reproducible_from_this_repository": [
+   "Every ratio, interval, ranking and contrast published here can be recomputed from the aggregate counts in docs/data/v2 using the scripts in public_build/ and tests/.",
+   "Cross-file consistency, schema validity and checksum agreement."
+  ],
+  "requires_restricted_records": [
+   "Re-deriving the aggregates from raw per-request records.",
+   "Any per-relation, per-manuscript or per-response analysis.",
+   "Re-running the verifiers or the AI judges."
+  ]
+ },
+ "statistics": {
+  "bootstrap_resamples": 4000,
+  "interval": "percentile bootstrap",
+  "resampling_unit": "manuscript cluster",
+  "seed": 20261222
+ },
+ "verification": {
+  "agreement": "The independent reproduction agrees with the primary pipeline to all printed digits on schema validity, E0 identification rate and keyed-control accuracy for all five judges.",
+  "frontier_checks": 117,
+  "independent_reproduction": "nmi/frontier/code/reproduce_frontier.py",
+  "project_checks": 210
+ }
+}

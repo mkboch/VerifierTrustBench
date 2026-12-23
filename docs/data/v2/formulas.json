@@ -1,0 +1,162 @@
+{
+ "defects_are_synthetic": "Every E0 defect is a perturbation THIS STUDY injected into a sound published manuscript. No number in this file asserts that any real paper contains an error.",
+ "levels": {
+  "L1_displayed": "Displayed as computed by the build. The underlying counts are not released at the granularity needed to rederive it here; see the level noted on the figure.",
+  "L1_public": "Recomputable from this repository alone. No GPU, no API key, no restricted material.",
+  "L2_local_gpu": "Requires rerunning local model inference on your own GPUs, plus access to the benchmark materials.",
+  "L3_frontier_api": "Requires rerunning frontier model inference with your own API credentials, plus access to the benchmark materials.",
+  "L4_restricted": "Requires the restricted per-response records. Not reproducible from any public release."
+ },
+ "n_level1_public": 10,
+ "n_statistics": 14,
+ "statistics": {
+  "abstention_rate": {
+   "denominator": "schema-valid judgments",
+   "endpoint": "CORR-v1.0 Amendment 1: abstention is support == UNCERTAIN ONLY; the uncertainty field is a confidence annotation and does not abstain",
+   "formula": "abstention = n_abstained / n_valid",
+   "id": "abstention_rate",
+   "name": "Abstention rate",
+   "numerator": "judgments with support == UNCERTAIN",
+   "reproducibility_level": "L1_public",
+   "source_file": "sufficient.json -> judge_identification_E0"
+  },
+  "balanced_accuracy": {
+   "denominator": "n/a",
+   "endpoint": "frozen deterministic checker-grounded lexical scoring",
+   "formula": "BA = (detection_E0 + (1 - false_alarm_E1)) / 2",
+   "id": "balanced_accuracy",
+   "name": "Balanced accuracy",
+   "numerator": "n/a (a mean of two rates)",
+   "reproducibility_level": "L1_public",
+   "source_file": "sufficient.json -> verifier_deterministic"
+  },
+  "calibration_accuracy": {
+   "denominator": "KEYED controls (R1, R2, R3, R5) the judge decided; R4 and R6 have no key and are excluded from both numerator and denominator",
+   "endpoint": "frozen keyed-control predicate (collapses allegation to binary)",
+   "formula": "accuracy = n_correct / n_keyed_decided",
+   "id": "calibration_accuracy",
+   "name": "Control calibration accuracy",
+   "note": "There is no universal 25% chance floor. The frozen key collapses the answer space to 2x2, so the best uninformative constant strategy scores 0.444, not 0.25.",
+   "numerator": "keyed controls answered as the frozen key specifies",
+   "reproducibility_level": "L1_public",
+   "source_file": "sufficient.json -> control_calibration"
+  },
+  "cluster_bootstrap_ci": {
+   "denominator": "21 manuscript clusters",
+   "endpoint": "n/a",
+   "formula": "percentile bootstrap: 2.5th and 97.5th percentiles of 4000 replicates, resampling MANUSCRIPT CLUSTERS with replacement",
+   "id": "cluster_bootstrap_ci",
+   "name": "95% confidence interval",
+   "note": "Relations drawn from the same manuscript are not independent, so the resampling unit is the manuscript, not the relation.",
+   "numerator": "n/a",
+   "reproducibility_level": "L1_public",
+   "source_file": "sufficient.json -> recompute"
+  },
+  "cohens_kappa": {
+   "denominator": "units both judges scored and both found valid",
+   "endpoint": "the labelled field (allegation, support, substantive_allegation)",
+   "formula": "kappa = (p_observed - p_expected) / (1 - p_expected)",
+   "id": "cohens_kappa",
+   "name": "Cohen's kappa between two judges",
+   "note": "Reported with a degeneracy status. One judge emits a single support value on every valid record, so kappa against it is exactly 0 and well defined - not undefined - while raw agreement stays high.",
+   "numerator": "n/a",
+   "reproducibility_level": "L4_restricted",
+   "source_file": "judges.json -> agreement"
+  },
+  "detection_E0": {
+   "denominator": "E0 responses from this verifier that the scorer could map",
+   "endpoint": "frozen deterministic checker-grounded lexical scoring",
+   "formula": "detection = sum(E0_detected) / sum(E0_n) over resampled clusters",
+   "id": "detection_E0",
+   "name": "Detection rate (E0)",
+   "numerator": "E0 responses the frozen deterministic scorer labelled TRUE_DETECTION",
+   "reproducibility_level": "L1_public",
+   "source_file": "sufficient.json -> verifier_deterministic"
+  },
+  "false_alarm_E1": {
+   "denominator": "E1 responses from this verifier that the scorer could map",
+   "endpoint": "frozen deterministic checker-grounded lexical scoring",
+   "formula": "false_alarm = sum(E1_false_alarm) / sum(E1_n) over resampled clusters",
+   "id": "false_alarm_E1",
+   "name": "False-alarm rate (E1)",
+   "numerator": "E1 (as-published) responses labelled FALSE_POSITIVE",
+   "reproducibility_level": "L1_public",
+   "source_file": "sufficient.json -> verifier_deterministic"
+  },
+  "interface_dJ": {
+   "denominator": "eligible relations present in both arms",
+   "endpoint": "alleged or localized, as labelled on the figure",
+   "formula": "dJ = J(list arm) - J(verdict arm), in percentage points",
+   "id": "interface_dJ",
+   "name": "Interface effect (list minus verdict)",
+   "numerator": "n/a",
+   "reproducibility_level": "L1_displayed",
+   "source_file": "experiments.json / reasoning.json"
+  },
+  "interface_did": {
+   "denominator": "relations common to both runs",
+   "endpoint": "alleged or localized, as labelled on the figure",
+   "formula": "DiD = dJ(reasoning on) - dJ(reasoning off)",
+   "id": "interface_did",
+   "name": "Reasoning difference-in-differences",
+   "numerator": "n/a",
+   "reproducibility_level": "L1_displayed",
+   "source_file": "reasoning.json -> difference_in_differences"
+  },
+  "judge_identification_E0": {
+   "denominator": "E0 units with a schema-valid, non-abstaining judgment",
+   "endpoint": "CORR-v1.0 + Amendment 1, localization definition D1, slack 0",
+   "formula": "rate = n_identified / n_decided   (abstention policy: exclude)",
+   "id": "judge_identification_E0",
+   "name": "AI-judge identification rate (E0)",
+   "note": "The denominator CHANGES with the abstention policy. Comparing two judges whose abstention rates differ on their own denominators is not a like-for-like comparison.",
+   "numerator": "E0 units where the judge made a supported allegation that localized the injected target under definition D1",
+   "reproducibility_level": "L1_public",
+   "source_file": "sufficient.json -> judge_identification_E0"
+  },
+  "paired_contrast": {
+   "denominator": "21 manuscript clusters",
+   "endpoint": "whichever endpoint is named",
+   "formula": "diff = rate(a) - rate(b), recomputed inside each replicate from ONE draw of clusters",
+   "id": "paired_contrast",
+   "name": "Paired contrast between two models",
+   "note": "Both arms are measured on the same manuscripts. Resampling them independently would give a wider, incorrect interval.",
+   "numerator": "n/a",
+   "reproducibility_level": "L1_public",
+   "source_file": "sufficient.json"
+  },
+  "repeatability": {
+   "denominator": "paired response positions across two executions of ONE fixed configuration",
+   "endpoint": "frozen decision rule",
+   "formula": "decision_changes / paired_positions",
+   "id": "repeatability",
+   "name": "Fixed-configuration repeatability",
+   "note": "Zero changes were OBSERVED under one tested configuration. That is not a claim that the pipeline is universally deterministic.",
+   "numerator": "paired positions whose decision differed between two executions",
+   "reproducibility_level": "L1_displayed",
+   "source_file": "reproducibility.json -> fixed_configuration_repeatability"
+  },
+  "schema_validity": {
+   "denominator": "responses requested from this judge",
+   "endpoint": "CORR-v1.0 bounded schema",
+   "formula": "validity = n_valid / n_requested",
+   "id": "schema_validity",
+   "name": "Schema validity",
+   "numerator": "responses that parsed against the frozen bounded schema",
+   "reproducibility_level": "L1_public",
+   "source_file": "judges.json -> per_judge"
+  },
+  "youden_j": {
+   "denominator": "n/a",
+   "endpoint": "frozen deterministic checker-grounded lexical scoring",
+   "formula": "J = detection_E0 - false_alarm_E1",
+   "id": "youden_j",
+   "name": "Youden's J",
+   "note": "Recomputed INSIDE each bootstrap replicate. Differencing two separately computed intervals would give the wrong interval.",
+   "numerator": "n/a (a difference of two rates)",
+   "reproducibility_level": "L1_public",
+   "source_file": "sufficient.json -> verifier_deterministic"
+  }
+ },
+ "what_this_is": "Every statistic this release reports, with its formula, its numerator, its denominator, the endpoint it is defined on, and what access is needed to reproduce it."
+}

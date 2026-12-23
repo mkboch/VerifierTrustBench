@@ -1,0 +1,267 @@
+{
+ "adjacent_contrasts": [
+  {
+   "ci95": [
+    0.008928571428571397,
+    0.2053571428571429
+   ],
+   "diff": 0.10833333333333328,
+   "higher": "qwen38_27",
+   "lower": "qwen36_27",
+   "n_clusters": 21,
+   "separated": true
+  },
+  {
+   "ci95": [
+    0.05847457627118646,
+    0.2704174228675136
+   ],
+   "diff": 0.16864406779661023,
+   "higher": "qwen36_27",
+   "lower": "gemma4_12",
+   "n_clusters": 21,
+   "separated": true
+  },
+  {
+   "ci95": [
+    0.07672413793103447,
+    0.27009728622631846
+   ],
+   "diff": 0.17302259887005647,
+   "higher": "gemma4_12",
+   "lower": "granite42_30",
+   "n_clusters": 21,
+   "separated": true
+  },
+  {
+   "ci95": [
+    0.1288355625491739,
+    0.27586206896551724
+   ],
+   "diff": 0.19992997198879553,
+   "higher": "granite42_30",
+   "lower": "qwen3_8",
+   "n_clusters": 21,
+   "separated": true
+  }
+ ],
+ "defects_are_synthetic": "Every E0 defect is a perturbation THIS STUDY injected into a sound published manuscript. No number in this file asserts that any real paper contains an error.",
+ "endpoint": "deterministic checker-grounded lexical scoring (frozen)",
+ "n_adjacent_pairs": 4,
+ "n_adjacent_separated": 4,
+ "note": "Detection and false-alarm here are properties of the frozen deterministic scorer, not of any AI judge.",
+ "ordering": [
+  "qwen38_27",
+  "qwen36_27",
+  "gemma4_12",
+  "granite42_30",
+  "qwen3_8"
+ ],
+ "per_model": {
+  "gemma4_12": {
+   "balanced_accuracy": {
+    "ci95": [
+     0.6369658119658119,
+     0.7434782608695653
+    ],
+    "value": 0.6864406779661016
+   },
+   "detection_E0": {
+    "ci95": [
+     0.2916666666666667,
+     0.49107142857142855
+    ],
+    "n": 118,
+    "n_clusters": 21,
+    "value": 0.3813559322033898
+   },
+   "developer": "Google",
+   "false_alarm_E1": {
+    "ci95": [
+     0.0,
+     0.025423728813559324
+    ],
+    "n": 118,
+    "n_clusters": 21,
+    "value": 0.00847457627118644
+   },
+   "family": "Gemma",
+   "label": "Gemma-4-12B",
+   "n_E0": 118,
+   "n_E1": 118,
+   "n_manuscripts": 21,
+   "n_responses": 236,
+   "youden_j": {
+    "ci95": [
+     0.27393162393162396,
+     0.48695652173913045
+    ],
+    "value": 0.3728813559322034
+   }
+  },
+  "granite42_30": {
+   "balanced_accuracy": {
+    "ci95": [
+     0.5625,
+     0.6411290322580645
+    ],
+    "value": 0.6
+   },
+   "detection_E0": {
+    "ci95": [
+     0.1349206349206349,
+     0.2857142857142857
+    ],
+    "n": 120,
+    "n_clusters": 21,
+    "value": 0.20833333333333334
+   },
+   "developer": "IBM",
+   "false_alarm_E1": {
+    "ci95": [
+     0.0,
+     0.026785714285714284
+    ],
+    "n": 120,
+    "n_clusters": 21,
+    "value": 0.008333333333333333
+   },
+   "family": "Granite",
+   "label": "Granite-4.2-30B",
+   "n_E0": 120,
+   "n_E1": 120,
+   "n_manuscripts": 21,
+   "n_responses": 240,
+   "youden_j": {
+    "ci95": [
+     0.125,
+     0.28225806451612906
+    ],
+    "value": 0.2
+   }
+  },
+  "qwen36_27": {
+   "balanced_accuracy": {
+    "ci95": [
+     0.7142857142857143,
+     0.8008474576271186
+    ],
+    "value": 0.7541666666666667
+   },
+   "detection_E0": {
+    "ci95": [
+     0.4596774193548387,
+     0.646551724137931
+    ],
+    "n": 120,
+    "n_clusters": 21,
+    "value": 0.55
+   },
+   "developer": "Alibaba",
+   "false_alarm_E1": {
+    "ci95": [
+     0.009259259259259259,
+     0.07627118644067797
+    ],
+    "n": 120,
+    "n_clusters": 21,
+    "value": 0.041666666666666664
+   },
+   "family": "Qwen",
+   "label": "Qwen3.6-27B",
+   "n_E0": 120,
+   "n_E1": 120,
+   "n_manuscripts": 21,
+   "n_responses": 240,
+   "youden_j": {
+    "ci95": [
+     0.4285714285714286,
+     0.6016949152542372
+    ],
+    "value": 0.5083333333333334
+   }
+  },
+  "qwen38_27": {
+   "balanced_accuracy": {
+    "ci95": [
+     0.7410226385636223,
+     0.8723449447748512
+    ],
+    "value": 0.8077991452991453
+   },
+   "detection_E0": {
+    "ci95": [
+     0.5431034482758621,
+     0.7758620689655172
+    ],
+    "n": 120,
+    "n_clusters": 21,
+    "value": 0.6583333333333333
+   },
+   "developer": "Alibaba",
+   "false_alarm_E1": {
+    "ci95": [
+     0.008264462809917356,
+     0.088
+    ],
+    "n": 117,
+    "n_clusters": 21,
+    "value": 0.042735042735042736
+   },
+   "family": "Qwen",
+   "label": "Qwen3.8-27B",
+   "n_E0": 120,
+   "n_E1": 117,
+   "n_manuscripts": 21,
+   "n_responses": 237,
+   "youden_j": {
+    "ci95": [
+     0.4820452771272444,
+     0.7446898895497026
+    ],
+    "value": 0.6155982905982906
+   }
+  },
+  "qwen3_8": {
+   "balanced_accuracy": {
+    "ci95": [
+     0.5,
+     0.5131578947368421
+    ],
+    "value": 0.5042016806722689
+   },
+   "detection_E0": {
+    "ci95": [
+     0.0,
+     0.02631578947368421
+    ],
+    "n": 119,
+    "n_clusters": 21,
+    "value": 0.008403361344537815
+   },
+   "developer": "Alibaba",
+   "false_alarm_E1": {
+    "ci95": [
+     0.0,
+     0.0
+    ],
+    "n": 120,
+    "n_clusters": 21,
+    "value": 0.0
+   },
+   "family": "Qwen",
+   "label": "Qwen3-8B",
+   "n_E0": 119,
+   "n_E1": 120,
+   "n_manuscripts": 21,
+   "n_responses": 239,
+   "youden_j": {
+    "ci95": [
+     0.0,
+     0.02631578947368421
+    ],
+    "value": 0.008403361344537815
+   }
+  }
+ }
+}

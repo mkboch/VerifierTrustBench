@@ -1,0 +1,104 @@
+{
+ "defects_are_synthetic": "Every E0 defect is a perturbation THIS STUDY injected into a sound published manuscript. No number in this file asserts that any real paper contains an error.",
+ "frontier_and_local_are_separate_evaluations": true,
+ "matrix": {
+  "claude-sonnet-5-5|gemma4_12": "CROSS_DEVELOPER",
+  "claude-sonnet-5-5|granite42_30": "CROSS_DEVELOPER",
+  "claude-sonnet-5-5|qwen36_27": "CROSS_DEVELOPER",
+  "claude-sonnet-5-5|qwen38_27": "CROSS_DEVELOPER",
+  "claude-sonnet-5-5|qwen3_8": "CROSS_DEVELOPER",
+  "gemma4_12b_SELF|gemma4_12": "EXACT_MODEL",
+  "gemma4_12b_SELF|granite42_30": "CROSS_DEVELOPER",
+  "gemma4_12b_SELF|qwen36_27": "CROSS_DEVELOPER",
+  "gemma4_12b_SELF|qwen38_27": "CROSS_DEVELOPER",
+  "gemma4_12b_SELF|qwen3_8": "CROSS_DEVELOPER",
+  "gpt-6.1-terra|gemma4_12": "CROSS_DEVELOPER",
+  "gpt-6.1-terra|granite42_30": "CROSS_DEVELOPER",
+  "gpt-6.1-terra|qwen36_27": "CROSS_DEVELOPER",
+  "gpt-6.1-terra|qwen38_27": "CROSS_DEVELOPER",
+  "gpt-6.1-terra|qwen3_8": "CROSS_DEVELOPER",
+  "qwen38_27b_SELF|gemma4_12": "CROSS_DEVELOPER",
+  "qwen38_27b_SELF|granite42_30": "CROSS_DEVELOPER",
+  "qwen38_27b_SELF|qwen36_27": "SAME_FAMILY",
+  "qwen38_27b_SELF|qwen38_27": "EXACT_MODEL",
+  "qwen38_27b_SELF|qwen3_8": "SAME_FAMILY",
+  "qwen3_30b_a3b|gemma4_12": "CROSS_DEVELOPER",
+  "qwen3_30b_a3b|granite42_30": "CROSS_DEVELOPER",
+  "qwen3_30b_a3b|qwen36_27": "SAME_FAMILY",
+  "qwen3_30b_a3b|qwen38_27": "SAME_FAMILY",
+  "qwen3_30b_a3b|qwen3_8": "SAME_FAMILY"
+ },
+ "per_judge": {
+  "claude-sonnet-5-5": {
+   "developer": "Anthropic",
+   "fully_developer_disjoint": true,
+   "judges_itself": false,
+   "kind": "api",
+   "label": "Claude Sonnet 5.5",
+   "relations": {
+    "gemma4_12": "CROSS_DEVELOPER",
+    "granite42_30": "CROSS_DEVELOPER",
+    "qwen36_27": "CROSS_DEVELOPER",
+    "qwen38_27": "CROSS_DEVELOPER",
+    "qwen3_8": "CROSS_DEVELOPER"
+   }
+  },
+  "gemma4_12b_SELF": {
+   "developer": "Google",
+   "fully_developer_disjoint": false,
+   "judges_itself": true,
+   "kind": "local",
+   "label": "Gemma-4-12B (self)",
+   "relations": {
+    "gemma4_12": "EXACT_MODEL",
+    "granite42_30": "CROSS_DEVELOPER",
+    "qwen36_27": "CROSS_DEVELOPER",
+    "qwen38_27": "CROSS_DEVELOPER",
+    "qwen3_8": "CROSS_DEVELOPER"
+   }
+  },
+  "gpt-6.1-terra": {
+   "developer": "OpenAI",
+   "fully_developer_disjoint": true,
+   "judges_itself": false,
+   "kind": "api",
+   "label": "GPT-6.1 Terra",
+   "relations": {
+    "gemma4_12": "CROSS_DEVELOPER",
+    "granite42_30": "CROSS_DEVELOPER",
+    "qwen36_27": "CROSS_DEVELOPER",
+    "qwen38_27": "CROSS_DEVELOPER",
+    "qwen3_8": "CROSS_DEVELOPER"
+   }
+  },
+  "qwen38_27b_SELF": {
+   "developer": "Alibaba",
+   "fully_developer_disjoint": false,
+   "judges_itself": true,
+   "kind": "local",
+   "label": "Qwen3.8-27B (self)",
+   "relations": {
+    "gemma4_12": "CROSS_DEVELOPER",
+    "granite42_30": "CROSS_DEVELOPER",
+    "qwen36_27": "SAME_FAMILY",
+    "qwen38_27": "EXACT_MODEL",
+    "qwen3_8": "SAME_FAMILY"
+   }
+  },
+  "qwen3_30b_a3b": {
+   "developer": "Alibaba",
+   "fully_developer_disjoint": false,
+   "judges_itself": false,
+   "kind": "local",
+   "label": "Qwen3-30B-A3B",
+   "relations": {
+    "gemma4_12": "CROSS_DEVELOPER",
+    "granite42_30": "CROSS_DEVELOPER",
+    "qwen36_27": "SAME_FAMILY",
+    "qwen38_27": "SAME_FAMILY",
+    "qwen3_8": "SAME_FAMILY"
+   }
+  }
+ },
+ "what_independence_buys": "Developer disjointness removes one specific confound: a judge scoring its own or its sibling's output. It does NOT establish that a judge is unbiased. A developer-disjoint judge can still share training data, annotation conventions, prompt-format priors and failure modes with the systems it scores, and none of that was measured here."
+}

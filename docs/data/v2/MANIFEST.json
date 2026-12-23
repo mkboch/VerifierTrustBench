@@ -1,0 +1,164 @@
+{
+ "defects_are_synthetic": "Every E0 defect is a perturbation THIS STUDY injected into a sound published manuscript. No number in this file asserts that any real paper contains an error.",
+ "determinism": {
+  "bootstrap": 4000,
+  "note": "The entire layer, this manifest included, is byte-deterministic for fixed sources.",
+  "seed": 20261222
+ },
+ "generated_by": "public_build/build_public_data.py",
+ "outputs": {
+  "benchmark.json": {
+   "bytes": 2355,
+   "sha256": "b2690a934d541da830a2d3d72af16b81a847177aa4adbe8df24dd1470b340c4c"
+  },
+  "calibration.json": {
+   "bytes": 7975,
+   "sha256": "700f086c7804c781bb74da3f5eb843be957bab74b3ba417c70b26a95f9173ae1"
+  },
+  "experiments.json": {
+   "bytes": 52884,
+   "sha256": "d8e9433b0920482ccbc0f1982998cb6b8edcb0966b8d64c760668d3254725e9c"
+  },
+  "formulas.json": {
+   "bytes": 8602,
+   "sha256": "c1c5a0bcb22faf96a9f47b503b88206bec298751604b7ae8fe7581e7c511b4a9"
+  },
+  "independence.json": {
+   "bytes": 3699,
+   "sha256": "fe196b6d53e2972f21512745fee41ae66f2bfe04e0c96d6cfc5f8bdd8de80e3d"
+  },
+  "judges.json": {
+   "bytes": 36332,
+   "sha256": "3557996289626312083d07f727ffaf7008636151bb45862fbaecc4a9fcbe56c2"
+  },
+  "models.json": {
+   "bytes": 9031,
+   "sha256": "c1b0a396ada353d19f451553f0cf7eefbe73040e769fd0dbf193c949dad01da9"
+  },
+  "reasoning.json": {
+   "bytes": 7156,
+   "sha256": "e1d5d127f1235e913229691764cfbf361a19857c5c279dc03d46bd565050412d"
+  },
+  "reproducibility.json": {
+   "bytes": 3895,
+   "sha256": "ae357661bb03cddccbc5d27e443fd0c2de75fa53582a6659a264c377c73de608"
+  },
+  "sufficient.json": {
+   "bytes": 82311,
+   "sha256": "3d48412743e585191cc60886c570904df4ddd17e5e85b3704a35f16966da2f7a"
+  },
+  "verifiers.json": {
+   "bytes": 5036,
+   "sha256": "1d35885f933939946a9cc8b3500babfda407f955f5d93badc13c43be9fed05b1"
+  }
+ },
+ "privacy": "aggregates only; no per-unit rows, identifiers or pseudonyms",
+ "schema_version": 2,
+ "sources_restricted": {
+  "corpus_ledger": {
+   "bytes": 593200,
+   "path": "ENV:VTB_LEDGER_PATH",
+   "sha256": "90eba2d934822f8dbe3a407d196c280e4d429837896b2a743cac4eddb250a7cf"
+  },
+  "did_amended": {
+   "bytes": 491,
+   "path": "analysis/did_amended.json",
+   "sha256": "03c1b5e54f32f9cdf3e68705525cdc005644017262a880808664333a43597778"
+  },
+  "did_original": {
+   "bytes": 489,
+   "path": "analysis/did_original.json",
+   "sha256": "883d7dc064fd3cba364a7e0487f59ce18d750ae0acf0a96c7db14a089f758666"
+  },
+  "e1_accounting": {
+   "bytes": 13924,
+   "path": "analysis/e1_accounting.json",
+   "sha256": "42164fa7d00906756591b4842730da67355cd332b2e9191b330f00a49ecea048"
+  },
+  "e1_repeatability": {
+   "bytes": 8467,
+   "path": "analysis/e1_repeatability.json",
+   "sha256": "ef1dbe81739f7063046287ea407af29ad6151d8973b5c9ef13c2f960c2e1ab3d"
+  },
+  "e1_replication": {
+   "bytes": 43033,
+   "path": "analysis/e1_replication.json",
+   "sha256": "c57d994b8b16c0a8e9013e03de5697ceee18a6eb11bab0df9a01dc62136ec4ef"
+  },
+  "expA": {
+   "bytes": 3054,
+   "path": "analysis/expA_5sys.json",
+   "sha256": "88b747eb408f523cac9f3c655f3fb2a4076ef0bab18a9fa204c3e40cc2b404b0"
+  },
+  "expA_qwen3_8": {
+   "bytes": 1915,
+   "path": "analysis/expA_qwen3_8.json",
+   "sha256": "4cf820a5f537ac8ddf5370b9349eb5ea9f87b04a2d0884f2580edf4a11dec841"
+  },
+  "expC_amended": {
+   "bytes": 1960,
+   "path": "analysis/expC_amended.json",
+   "sha256": "1770a889bdd6fcc569383cd0443d6e460cc0eaf9f918668e15fba2e5cb3b3910"
+  },
+  "expC_missingness_original": {
+   "bytes": 759,
+   "path": "analysis/expC_missingness_original.json",
+   "sha256": "66a88ad016bf66cd138cf2ba2d288d9596284e2e5d391013e06f0be64a0dfd2f"
+  },
+  "expC_original": {
+   "bytes": 1946,
+   "path": "analysis/expC_original.json",
+   "sha256": "9d0c1007a8fe4f2f41293de41c2301fe9d890071108d1d24c8eb80b54a17c7e9"
+  },
+  "expC_stability": {
+   "bytes": 3083,
+   "path": "analysis/expC_stability.json",
+   "sha256": "e06b52b194bada509cd63c1259e9d5bfb6e251dfee6c8ef67d542f20452d9f34"
+  },
+  "expF": {
+   "bytes": 9215,
+   "path": "analysis/expF_5sys.json",
+   "sha256": "03a59122363b0b6f62f645dcb9d2c375214528f8a3ad0aa60843d472632ba67e"
+  },
+  "expF_missingness": {
+   "bytes": 931,
+   "path": "analysis/expF_missingness.json",
+   "sha256": "e480a3820a6c58cffd885e394a638fb4ef162bcfbc1b1da37d9316f4ca80a78f"
+  },
+  "frontier_analysis": {
+   "bytes": 72602,
+   "path": "nmi/frontier/frontier_analysis.json",
+   "sha256": "59ac102721122d37e310732fe9270ded46f3ca26e2947fc135cf35bae1c644be"
+  },
+  "frontier_per_control": {
+   "bytes": 109561,
+   "path": "nmi/frontier/data/per_control_scored_all_judges.csv",
+   "sha256": "7063ee8eba2c33bdcaa5b4b0e1ea1740838a965076ab5de0a40a23e8837c8f6f"
+  },
+  "frontier_per_unit": {
+   "bytes": 1701594,
+   "path": "nmi/frontier/data/per_unit_scored_all_judges.csv",
+   "sha256": "5195116c1a59df996a275ea5d34d1389a62507482518ed3ec1d8bd0ec48a5064"
+  },
+  "frontier_reproduced": {
+   "bytes": 209209,
+   "path": "nmi/frontier/REPRODUCED_RESULTS.json",
+   "sha256": "5701d94001b5f1227a6d211a81877e13f025adcb89bbaae745cf12798e1a08c0"
+  },
+  "grounded_endpoint": {
+   "bytes": 6966,
+   "path": "nmi/out/grounded_endpoint.json",
+   "sha256": "53e48aa4bdb6231d4e4fd578440d24a268b319b6c25afcd8b562e72cc8c07f47"
+  },
+  "model_registry": {
+   "bytes": 9355,
+   "path": "analysis/MODEL_REGISTRY.json",
+   "sha256": "c83c033e103ca4f1e405cb4eb2b114e4197bca674bd8820f8cb2b0fc92813fb6"
+  },
+  "sa_frame": {
+   "bytes": 214536,
+   "path": "analysis/sa_frame.csv",
+   "sha256": "23cca03487c1a06a8515eb3edc16b735c5dd599e1ab6bc4857ab39218d3fae7a"
+  }
+ }
+}

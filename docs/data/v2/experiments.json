@@ -1,0 +1,2139 @@
+{
+ "defects_are_synthetic": "Every E0 defect is a perturbation THIS STUDY injected into a sound published manuscript. No number in this file asserts that any real paper contains an error.",
+ "experiments": {
+  "experiment_A": {
+   "CONFOUND": "The two arms did not receive byte-identical payloads. The arm contrast therefore mixes response FORMAT with payload differences. Experiment A does NOT isolate response format and its interval must not be read as a format effect.",
+   "CONFOUND_CONCRETE": "Concretely: the list and verdict arms were run with DIFFERENT output token budgets in Experiment A, for 5 of 5 models (for example gemma4_12: L=[4096], V=[2048]). A smaller budget on one arm truncates differently and is not a response-format manipulation. Experiment F equalised the budget across arms.",
+   "classification": "exploratory",
+   "endpoints": {
+    "alleged": {
+     "dBA": 9.893992932862194,
+     "dBA_ci": [
+      7.56013745704468,
+      12.5
+     ],
+     "dFPR": -26.14840989399293,
+     "dFPR_ci": [
+      -32.720588235294116,
+      -19.92753623188406
+     ],
+     "dFPR_excludes_zero": true,
+     "dJ": 19.787985865724387,
+     "dJ_ci": [
+      15.120274914089348,
+      25.0
+     ],
+     "dJ_excludes_zero": true,
+     "dTPR": -6.360424028268547,
+     "dTPR_ci": [
+      -11.929824561403512,
+      -0.7547169811320753
+     ],
+     "dTPR_excludes_zero": true,
+     "n": 283
+    },
+    "localized": {
+     "dBA": 8.303886925795057,
+     "dBA_ci": [
+      5.612244897959185,
+      11.131386861313874
+     ],
+     "dFPR": -21.20141342756184,
+     "dFPR_ci": [
+      -26.89393939393939,
+      -15.540540540540542
+     ],
+     "dFPR_excludes_zero": true,
+     "dJ": 16.607773851590103,
+     "dJ_ci": [
+      11.224489795918375,
+      22.26277372262774
+     ],
+     "dJ_excludes_zero": true,
+     "dTPR": -4.5936395759717366,
+     "dTPR_ci": [
+      -9.342560553633216,
+      0.0
+     ],
+     "dTPR_excludes_zero": false,
+     "n": 283
+    }
+   },
+   "n_clusters": 21,
+   "n_eligible_cells": 283,
+   "n_responses": 1200,
+   "status": "EXPLORATORY_AND_CONFOUNDED",
+   "superseded_by": "experiment_F",
+   "title": "Experiment A, five systems"
+  },
+  "experiment_E1": {
+   "NOT_GENERALIZATION": "E1 uses relations from the SAME manuscript corpus that were not used in Experiment F. It is a replication on unused relations. It is NOT evidence of generalization to unseen manuscripts, authors, venues or fields.",
+   "accounting": {
+    "checkpoint_revisions_pinned": {
+     "gemma4_12": "707f0a3b8a3c7ad586ed01e27eafbad8a27dd0f7",
+     "granite42_30": "9e668ce1c538387ef24d3644e9b0606647762636",
+     "qwen36_27": "9b507bdc9afafb87b7898700cc2a591aa6639461",
+     "qwen38_27": "e3a700906e6a73ba4290b1873dc2ba8198527ab5",
+     "qwen3_8": "b968826d9c46dd6066d109eabc6255188de91218"
+    },
+    "disjointness": {
+     "E1_relations": 124,
+     "expF_relations": 60,
+     "intersection": 0,
+     "request_hash_collisions_with_expF": 0,
+     "union": 184
+    },
+    "engine_metrics": {
+     "gemma4_12": {
+      "prefix_cache_hit_rate": {
+       "exec1": 0.22853475937590936,
+       "exec2": 0.22853475937590936
+      },
+      "vllm:generation_tokens_total": {
+       "exec1_delta": 226093.0,
+       "exec2_delta": 226093.0,
+       "raw": {
+        "after_exec1": 226093.0,
+        "after_exec2": 452186.0,
+        "pre": 0.0
+       }
+      },
+      "vllm:kv_cache_usage_perc": {
+       "exec1_delta": 0,
+       "exec2_delta": 0,
+       "raw": {
+        "after_exec1": 0.0,
+        "after_exec2": 0.0,
+        "pre": 0.0
+       }
+      },
+      "vllm:num_preemptions_total": {
+       "exec1_delta": 0,
+       "exec2_delta": 0,
+       "raw": {
+        "after_exec1": 0.0,
+        "after_exec2": 0.0,
+        "pre": 0.0
+       }
+      },
+      "vllm:num_requests_running": {
+       "exec1_delta": 0,
+       "exec2_delta": 0,
+       "raw": {
+        "after_exec1": 0.0,
+        "after_exec2": 0.0,
+        "pre": 0.0
+       }
+      },
+      "vllm:num_requests_waiting": {
+       "exec1_delta": 0,
+       "exec2_delta": 0,
+       "raw": {
+        "after_exec1": 0.0,
+        "after_exec2": 0.0,
+        "pre": 0.0
+       }
+      },
+      "vllm:prefix_cache_hits_total": {
+       "exec1_delta": 2219424.0,
+       "exec2_delta": 2219424.0,
+       "raw": {
+        "after_exec1": 2219424.0,
+        "after_exec2": 4438848.0,
+        "pre": 0.0
+       }
+      },
+      "vllm:prefix_cache_queries_total": {
+       "exec1_delta": 9711538.0,
+       "exec2_delta": 9711538.0,
+       "raw": {
+        "after_exec1": 9711538.0,
+        "after_exec2": 19423076.0,
+        "pre": 0.0
+       }
+      },
+      "vllm:prompt_tokens_cached_total": {
+       "exec1_delta": 2219424.0,
+       "exec2_delta": 2219424.0,
+       "raw": {
+        "after_exec1": 2219424.0,
+        "after_exec2": 4438848.0,
+        "pre": 0.0
+       }
+      },
+      "vllm:prompt_tokens_total": {
+       "exec1_delta": 9711538.0,
+       "exec2_delta": 9711538.0,
+       "raw": {
+        "after_exec1": 9711538.0,
+        "after_exec2": 19423076.0,
+        "pre": 0.0
+       }
+      }
+     },
+     "granite42_30": {
+      "prefix_cache_hit_rate": {
+       "exec1": 0.24314919809863167,
+       "exec2": 0.2431714844464864
+      },
+      "vllm:generation_tokens_total": {
+       "exec1_delta": 257662.0,
+       "exec2_delta": 257547.0,
+       "raw": {
+        "after_exec1": 257662.0,
+        "after_exec2": 515209.0,
+        "pre": 0.0
+       }
+      },
+      "vllm:kv_cache_usage_perc": {
+       "exec1_delta": 0,
+       "exec2_delta": 0,
+       "raw": {
+        "after_exec1": 0.0,
+        "after_exec2": 0.0,
+        "pre": 0.0
+       }
+      },
+      "vllm:num_preemptions_total": {
+       "exec1_delta": 0,
+       "exec2_delta": 0,
+       "raw": {
+        "after_exec1": 0.0,
+        "after_exec2": 0.0,
+        "pre": 0.0
+       }
+      },
+      "vllm:num_requests_running": {
+       "exec1_delta": 0,
+       "exec2_delta": 0,
+       "raw": {
+        "after_exec1": 0.0,
+        "after_exec2": 0.0,
+        "pre": 0.0
+       }
+      },
+      "vllm:num_requests_waiting": {
+       "exec1_delta": 0,
+       "exec2_delta": 0,
+       "raw": {
+        "after_exec1": 0.0,
+        "after_exec2": 0.0,
+        "pre": 0.0
+       }
+      },
+      "vllm:prefix_cache_hits_total": {
+       "exec1_delta": 2269328.0,
+       "exec2_delta": 2269536.0,
+       "raw": {
+        "after_exec1": 2269328.0,
+        "after_exec2": 4538864.0,
+        "pre": 0.0
+       }
+      },
+      "vllm:prefix_cache_queries_total": {
+       "exec1_delta": 9333068.0,
+       "exec2_delta": 9333068.0,
+       "raw": {
+        "after_exec1": 9333068.0,
+        "after_exec2": 18666136.0,
+        "pre": 0.0
+       }
+      },
+      "vllm:prompt_tokens_cached_total": {
+       "exec1_delta": 2269328.0,
+       "exec2_delta": 2269536.0,
+       "raw": {
+        "after_exec1": 2269328.0,
+        "after_exec2": 4538864.0,
+        "pre": 0.0
+       }
+      },
+      "vllm:prompt_tokens_total": {
+       "exec1_delta": 9333068.0,
+       "exec2_delta": 9333068.0,
+       "raw": {
+        "after_exec1": 9333068.0,
+        "after_exec2": 18666136.0,
+        "pre": 0.0
+       }
+      }
+     },
+     "qwen36_27": {
+      "prefix_cache_hit_rate": {
+       "exec1": null,
+       "exec2": null
+      },
+      "vllm:generation_tokens_total": {
+       "exec1_delta": 252583.0,
+       "exec2_delta": 252583.0,
+       "raw": {
+        "after_exec1": 252583.0,
+        "after_exec2": 505166.0,
+        "pre": 0.0
+       }
+      },
+      "vllm:kv_cache_usage_perc": {
+       "exec1_delta": 0,
+       "exec2_delta": 0,
+       "raw": {
+        "after_exec1": 0.0,
+        "after_exec2": 0.0,
+        "pre": 0.0
+       }
+      },
+      "vllm:num_preemptions_total": {
+       "exec1_delta": 0,
+       "exec2_delta": 0,
+       "raw": {
+        "after_exec1": 0.0,
+        "after_exec2": 0.0,
+        "pre": 0.0
+       }
+      },
+      "vllm:num_requests_running": {
+       "exec1_delta": 0,
+       "exec2_delta": 0,
+       "raw": {
+        "after_exec1": 0.0,
+        "after_exec2": 0.0,
+        "pre": 0.0
+       }
+      },
+      "vllm:num_requests_waiting": {
+       "exec1_delta": 0,
+       "exec2_delta": 0,
+       "raw": {
+        "after_exec1": 0.0,
+        "after_exec2": 0.0,
+        "pre": 0.0
+       }
+      },
+      "vllm:prefix_cache_hits_total": {
+       "exec1_delta": 0,
+       "exec2_delta": 0,
+       "raw": {
+        "after_exec1": 0.0,
+        "after_exec2": 0.0,
+        "pre": 0.0
+       }
+      },
+      "vllm:prefix_cache_queries_total": {
+       "exec1_delta": 0,
+       "exec2_delta": 0,
+       "raw": {
+        "after_exec1": 0.0,
+        "after_exec2": 0.0,
+        "pre": 0.0
+       }
+      },
+      "vllm:prompt_tokens_cached_total": {
+       "exec1_delta": 0,
+       "exec2_delta": 0,
+       "raw": {
+        "after_exec1": 0.0,
+        "after_exec2": 0.0,
+        "pre": 0.0
+       }
+      },
+      "vllm:prompt_tokens_total": {
+       "exec1_delta": 9847544.0,
+       "exec2_delta": 9847544.0,
+       "raw": {
+        "after_exec1": 9847544.0,
+        "after_exec2": 19695088.0,
+        "pre": 0.0
+       }
+      }
+     },
+     "qwen38_27": {
+      "prefix_cache_hit_rate": {
+       "exec1": null,
+       "exec2": null
+      },
+      "vllm:generation_tokens_total": {
+       "exec1_delta": 323128.0,
+       "exec2_delta": 323128.0,
+       "raw": {
+        "after_exec1": 323128.0,
+        "after_exec2": 646256.0,
+        "pre": 0.0
+       }
+      },
+      "vllm:kv_cache_usage_perc": {
+       "exec1_delta": 0,
+       "exec2_delta": 0,
+       "raw": {
+        "after_exec1": 0.0,
+        "after_exec2": 0.0,
+        "pre": 0.0
+       }
+      },
+      "vllm:num_preemptions_total": {
+       "exec1_delta": 0,
+       "exec2_delta": 0,
+       "raw": {
+        "after_exec1": 0.0,
+        "after_exec2": 0.0,
+        "pre": 0.0
+       }
+      },
+      "vllm:num_requests_running": {
+       "exec1_delta": 0,
+       "exec2_delta": 0,
+       "raw": {
+        "after_exec1": 0.0,
+        "after_exec2": 0.0,
+        "pre": 0.0
+       }
+      },
+      "vllm:num_requests_waiting": {
+       "exec1_delta": 0,
+       "exec2_delta": 0,
+       "raw": {
+        "after_exec1": 0.0,
+        "after_exec2": 0.0,
+        "pre": 0.0
+       }
+      },
+      "vllm:prefix_cache_hits_total": {
+       "exec1_delta": 0,
+       "exec2_delta": 0,
+       "raw": {
+        "after_exec1": 0.0,
+        "after_exec2": 0.0,
+        "pre": 0.0
+       }
+      },
+      "vllm:prefix_cache_queries_total": {
+       "exec1_delta": 0,
+       "exec2_delta": 0,
+       "raw": {
+        "after_exec1": 0.0,
+        "after_exec2": 0.0,
+        "pre": 0.0
+       }
+      },
+      "vllm:prompt_tokens_cached_total": {
+       "exec1_delta": 0,
+       "exec2_delta": 0,
+       "raw": {
+        "after_exec1": 0.0,
+        "after_exec2": 0.0,
+        "pre": 0.0
+       }
+      },
+      "vllm:prompt_tokens_total": {
+       "exec1_delta": 9847544.0,
+       "exec2_delta": 9847544.0,
+       "raw": {
+        "after_exec1": 9847544.0,
+        "after_exec2": 19695088.0,
+        "pre": 0.0
+       }
+      }
+     },
+     "qwen3_8": {
+      "prefix_cache_hit_rate": {
+       "exec1": 0.23902658855340245,
+       "exec2": 0.23904643384283358
+      },
+      "vllm:generation_tokens_total": {
+       "exec1_delta": 137318.0,
+       "exec2_delta": 137318.0,
+       "raw": {
+        "after_exec1": 137318.0,
+        "after_exec2": 274636.0,
+        "pre": 0.0
+       }
+      },
+      "vllm:kv_cache_usage_perc": {
+       "exec1_delta": 0,
+       "exec2_delta": 0,
+       "raw": {
+        "after_exec1": 0.0,
+        "after_exec2": 0.0,
+        "pre": 0.0
+       }
+      },
+      "vllm:num_preemptions_total": {
+       "exec1_delta": 0,
+       "exec2_delta": 0,
+       "raw": {
+        "after_exec1": 0.0,
+        "after_exec2": 0.0,
+        "pre": 0.0
+       }
+      },
+      "vllm:num_requests_running": {
+       "exec1_delta": 0,
+       "exec2_delta": 0,
+       "raw": {
+        "after_exec1": 0.0,
+        "after_exec2": 0.0,
+        "pre": 0.0
+       }
+      },
+      "vllm:num_requests_waiting": {
+       "exec1_delta": 0,
+       "exec2_delta": 0,
+       "raw": {
+        "after_exec1": 0.0,
+        "after_exec2": 0.0,
+        "pre": 0.0
+       }
+      },
+      "vllm:prefix_cache_hits_total": {
+       "exec1_delta": 2312544.0,
+       "exec2_delta": 2312736.0,
+       "raw": {
+        "after_exec1": 2312544.0,
+        "after_exec2": 4625280.0,
+        "pre": 0.0
+       }
+      },
+      "vllm:prefix_cache_queries_total": {
+       "exec1_delta": 9674840.0,
+       "exec2_delta": 9674840.0,
+       "raw": {
+        "after_exec1": 9674840.0,
+        "after_exec2": 19349680.0,
+        "pre": 0.0
+       }
+      },
+      "vllm:prompt_tokens_cached_total": {
+       "exec1_delta": 2312544.0,
+       "exec2_delta": 2312736.0,
+       "raw": {
+        "after_exec1": 2312544.0,
+        "after_exec2": 4625280.0,
+        "pre": 0.0
+       }
+      },
+      "vllm:prompt_tokens_total": {
+       "exec1_delta": 9674840.0,
+       "exec2_delta": 9674840.0,
+       "raw": {
+        "after_exec1": 9674840.0,
+        "after_exec2": 19349680.0,
+        "pre": 0.0
+       }
+      }
+     }
+    },
+    "held_identical": {
+     "chat_template_kwargs": {
+      "all": true,
+      "distinct_values": [
+       "{\"enable_thinking\": false}"
+      ]
+     },
+     "final_request_bytes": {
+      "all": true,
+      "identical": 2480,
+      "of": 2480
+     },
+     "final_request_sha256": {
+      "all": true,
+      "identical": 2480,
+      "of": 2480
+     },
+     "generation_settings_sha256": {
+      "all": true,
+      "identical": 2480,
+      "of": 2480
+     },
+     "max_tokens": {
+      "all": true,
+      "identical": 2480,
+      "of": 2480
+     },
+     "model": {
+      "all": true,
+      "identical": 2480,
+      "of": 2480
+     },
+     "protocol_version": {
+      "all": true,
+      "identical": 2480,
+      "of": 2480
+     },
+     "schema_sha256": {
+      "all": true,
+      "identical": 2480,
+      "of": 2480
+     },
+     "seed": {
+      "all": true,
+      "identical": 2480,
+      "of": 2480
+     },
+     "served_name": {
+      "all": true,
+      "identical": 2480,
+      "of": 2480
+     },
+     "system_sha256": {
+      "all": true,
+      "identical": 2480,
+      "of": 2480
+     },
+     "temperature": {
+      "all": true,
+      "identical": 2480,
+      "of": 2480
+     },
+     "user_message_sha256": {
+      "all": true,
+      "identical": 2480,
+      "of": 2480
+     }
+    },
+    "intended": {
+     "arms": 2,
+     "executions": 2,
+     "per_execution": 2480,
+     "relations": 124,
+     "states": 2,
+     "systems": 5,
+     "total": 4960
+    },
+    "received": {
+     "exec1": {
+      "by_status": {
+       "OK": 2480
+      },
+      "by_system": {
+       "gemma4_12": 496,
+       "granite42_30": 496,
+       "qwen36_27": 496,
+       "qwen38_27": 496,
+       "qwen3_8": 496
+      },
+      "complete": true,
+      "total": 2480
+     },
+     "exec2": {
+      "by_status": {
+       "OK": 2480
+      },
+      "by_system": {
+       "gemma4_12": 496,
+       "granite42_30": 496,
+       "qwen36_27": 496,
+       "qwen38_27": 496,
+       "qwen3_8": 496
+      },
+      "complete": true,
+      "total": 2480
+     }
+    },
+    "timing": {
+     "exec1": {
+      "gemma4_12": {
+       "mean_s": 16.101887096774178,
+       "median_s": 14.009,
+       "n": 496,
+       "p95_s": 25.791,
+       "total_s": 7986.535999999993
+      },
+      "granite42_30": {
+       "mean_s": 36.94131854838711,
+       "median_s": 35.975,
+       "n": 496,
+       "p95_s": 53.606,
+       "total_s": 18322.894000000008
+      },
+      "qwen36_27": {
+       "mean_s": 17.29235282258064,
+       "median_s": 16.013,
+       "n": 496,
+       "p95_s": 26.882,
+       "total_s": 8577.006999999998
+      },
+      "qwen38_27": {
+       "mean_s": 19.485338709677425,
+       "median_s": 16.343,
+       "n": 496,
+       "p95_s": 40.11,
+       "total_s": 9664.728000000003
+      },
+      "qwen3_8": {
+       "mean_s": 6.9017560483871,
+       "median_s": 6.655,
+       "n": 496,
+       "p95_s": 9.263,
+       "total_s": 3423.2710000000015
+      }
+     },
+     "exec2": {
+      "gemma4_12": {
+       "mean_s": 16.14357056451614,
+       "median_s": 14.046,
+       "n": 496,
+       "p95_s": 25.81,
+       "total_s": 8007.211000000005
+      },
+      "granite42_30": {
+       "mean_s": 36.913778225806425,
+       "median_s": 35.896,
+       "n": 496,
+       "p95_s": 53.585,
+       "total_s": 18309.233999999986
+      },
+      "qwen36_27": {
+       "mean_s": 17.295586693548394,
+       "median_s": 16.007,
+       "n": 496,
+       "p95_s": 26.828,
+       "total_s": 8578.611000000003
+      },
+      "qwen38_27": {
+       "mean_s": 19.47794758064515,
+       "median_s": 16.324,
+       "n": 496,
+       "p95_s": 40.093,
+       "total_s": 9661.061999999994
+      },
+      "qwen3_8": {
+       "mean_s": 6.723933467741936,
+       "median_s": 6.595,
+       "n": 496,
+       "p95_s": 8.939,
+       "total_s": 3335.071
+      }
+     },
+     "grand_total_hours": 26.629340277777775
+    },
+    "unavoidable_differences": [
+     {
+      "detail": "Execution 2 runs in the SAME vLLM process immediately after execution 1, so it may begin with cache blocks left by execution 1. This asymmetry cannot be removed without restarting the engine, which would itself be a configuration change. Measured hit rates are reported above.",
+      "direction": "makes execution 2 at most MORE likely to reproduce execution 1; the measured flip rate is therefore a LOWER bound on run-to-run variation",
+      "item": "prefix cache state"
+     },
+     {
+      "detail": "Another user's processes held GPU memory on this host. The queue WAITED for the full Experiment F allocation (gpu_memory_utilization=0.90) rather than lowering it, so the engine configuration is unchanged. The wait is recorded in the stage logs.",
+      "direction": "none on configuration; affects wall-clock only",
+      "item": "GPU co-tenancy"
+     },
+     {
+      "detail": "The client is strictly sequential: one in-flight request, urllib, timeout 1500 s, identical in both executions and identical to Experiment F. Continuous batching therefore never mixes requests from different cells.",
+      "direction": "held identical",
+      "item": "request scheduling"
+     },
+     {
+      "detail": "Execution 2 necessarily runs after execution 1 on the same hardware.",
+      "direction": "unavoidable by construction",
+      "item": "wall-clock position"
+     }
+    ]
+   },
+   "classification": "established",
+   "combined": {
+    "as_allegation": {
+     "alleged": {
+      "L": {
+       "BA": 67.19269102990033,
+       "FPR": 33.222591362126245,
+       "J": 34.38538205980067,
+       "TPR": 67.60797342192691,
+       "dprime": null
+      },
+      "V": {
+       "BA": 67.85714285714286,
+       "FPR": 33.056478405315616,
+       "J": 35.71428571428571,
+       "TPR": 68.77076411960132,
+       "dprime": null
+      },
+      "dBA": {
+       "ci95": [
+        -1.3468013468013567,
+        2.7303754266211655
+       ],
+       "excludes_zero": false,
+       "value": 0.6644518272425302
+      },
+      "dFPR": {
+       "ci95": [
+        -3.7337662337662394,
+        3.4662045060658606
+       ],
+       "excludes_zero": false,
+       "value": -0.166112956810629
+      },
+      "dJ": {
+       "ci95": [
+        -2.693602693602706,
+        5.460750853242324
+       ],
+       "excludes_zero": false,
+       "value": 1.328903654485039
+      },
+      "dTPR": {
+       "ci95": [
+        -1.42348754448399,
+        4.021937842778797
+       ],
+       "excludes_zero": false,
+       "value": 1.16279069767441
+      },
+      "ddprime": null,
+      "n_cells": 602,
+      "n_clusters": 21,
+      "note": "each cell contributes the mean of its two executions; the two executions are never counted as independent relations"
+     },
+     "grounded": {
+      "L": {
+       "BA": 64.70099667774086,
+       "FPR": 2.990033222591362,
+       "J": 29.401993355481725,
+       "TPR": 32.39202657807309,
+       "dprime": null
+      },
+      "V": {
+       "BA": 64.3687707641196,
+       "FPR": 1.1627906976744187,
+       "J": 28.737541528239202,
+       "TPR": 29.900332225913623,
+       "dprime": null
+      },
+      "dBA": {
+       "ci95": [
+        -1.65016501650166,
+        1.0471204188481664
+       ],
+       "excludes_zero": false,
+       "value": -0.332225913621258
+      },
+      "dFPR": {
+       "ci95": [
+        -2.8192371475953566,
+        -0.8319467554076541
+       ],
+       "excludes_zero": true,
+       "value": -1.8272425249169435
+      },
+      "dJ": {
+       "ci95": [
+        -3.300330033003302,
+        2.0942408376963364
+       ],
+       "excludes_zero": false,
+       "value": -0.664451827242523
+      },
+      "dTPR": {
+       "ci95": [
+        -4.761904761904763,
+        -0.1636661211129251
+       ],
+       "excludes_zero": true,
+       "value": -2.4916943521594703
+      },
+      "ddprime": null,
+      "n_cells": 602,
+      "n_clusters": 21,
+      "note": "each cell contributes the mean of its two executions; the two executions are never counted as independent relations"
+     },
+     "localized": {
+      "L": {
+       "BA": 64.8671096345515,
+       "FPR": 5.48172757475083,
+       "J": 29.73421926910299,
+       "TPR": 35.21594684385382,
+       "dprime": null
+      },
+      "V": {
+       "BA": 64.61794019933555,
+       "FPR": 3.322259136212625,
+       "J": 29.2358803986711,
+       "TPR": 32.55813953488372,
+       "dprime": null
+      },
+      "dBA": {
+       "ci95": [
+        -1.6380655226208987,
+        1.1245674740484475
+       ],
+       "excludes_zero": false,
+       "value": -0.24916943521594703
+      },
+      "dFPR": {
+       "ci95": [
+        -3.5294117647058822,
+        -0.6802721088435373
+       ],
+       "excludes_zero": true,
+       "value": -2.1594684385382052
+      },
+      "dJ": {
+       "ci95": [
+        -3.276131045241815,
+        2.2491349480968914
+       ],
+       "excludes_zero": false,
+       "value": -0.4983388704318905
+      },
+      "dTPR": {
+       "ci95": [
+        -4.612546125461257,
+        -0.6230529595015568
+       ],
+       "excludes_zero": true,
+       "value": -2.6578073089700993
+      },
+      "ddprime": null,
+      "n_cells": 602,
+      "n_clusters": 21,
+      "note": "each cell contributes the mean of its two executions; the two executions are never counted as independent relations"
+     }
+    },
+    "dropped": {
+     "alleged": {
+      "L": {
+       "BA": 75.67567567567568,
+       "FPR": 8.708708708708707,
+       "J": 51.35135135135135,
+       "TPR": 60.06006006006006,
+       "dprime": null
+      },
+      "V": {
+       "BA": 75.07507507507508,
+       "FPR": 5.405405405405405,
+       "J": 50.150150150150154,
+       "TPR": 55.55555555555556,
+       "dprime": null
+      },
+      "dBA": {
+       "ci95": [
+        -2.6525198938991963,
+        1.536312849162016
+       ],
+       "excludes_zero": false,
+       "value": -0.6006006006006004
+      },
+      "dFPR": {
+       "ci95": [
+        -6.012658227848102,
+        -0.3194888178913722
+       ],
+       "excludes_zero": true,
+       "value": -3.303303303303302
+      },
+      "dJ": {
+       "ci95": [
+        -5.305039787798407,
+        3.0726256983240177
+       ],
+       "excludes_zero": false,
+       "value": -1.2012012012011937
+      },
+      "dTPR": {
+       "ci95": [
+        -7.082152974504254,
+        -1.6835016835016887
+       ],
+       "excludes_zero": true,
+       "value": -4.504504504504503
+      },
+      "ddprime": null,
+      "n_cells": 333,
+      "n_clusters": 21,
+      "note": "each cell contributes the mean of its two executions; the two executions are never counted as independent relations"
+     },
+     "grounded": {
+      "L": {
+       "BA": 73.27327327327326,
+       "FPR": 3.903903903903904,
+       "J": 46.546546546546544,
+       "TPR": 50.45045045045045,
+       "dprime": null
+      },
+      "V": {
+       "BA": 73.27327327327326,
+       "FPR": 1.8018018018018018,
+       "J": 46.546546546546544,
+       "TPR": 48.348348348348345,
+       "dprime": null
+      },
+      "dBA": {
+       "ci95": [
+        -2.281368821292773,
+        2.309782608695656
+       ],
+       "excludes_zero": false,
+       "value": 0.0
+      },
+      "dFPR": {
+       "ci95": [
+        -4.050632911392405,
+        0.0
+       ],
+       "excludes_zero": false,
+       "value": -2.1021021021021022
+      },
+      "dJ": {
+       "ci95": [
+        -4.562737642585546,
+        4.6195652173912976
+       ],
+       "excludes_zero": false,
+       "value": 0.0
+      },
+      "dTPR": {
+       "ci95": [
+        -5.730659025787965,
+        1.8461538461538467
+       ],
+       "excludes_zero": false,
+       "value": -2.1021021021021014
+      },
+      "ddprime": null,
+      "n_cells": 333,
+      "n_clusters": 21,
+      "note": "each cell contributes the mean of its two executions; the two executions are never counted as independent relations"
+     },
+     "localized": {
+      "L": {
+       "BA": 73.42342342342343,
+       "FPR": 7.807807807807808,
+       "J": 46.846846846846844,
+       "TPR": 54.65465465465466,
+       "dprime": null
+      },
+      "V": {
+       "BA": 73.12312312312312,
+       "FPR": 5.105105105105105,
+       "J": 46.246246246246244,
+       "TPR": 51.35135135135135,
+       "dprime": null
+      },
+      "dBA": {
+       "ci95": [
+        -2.8735632183908137,
+        2.2849462365591506
+       ],
+       "excludes_zero": false,
+       "value": -0.3003003003003073
+      },
+      "dFPR": {
+       "ci95": [
+        -5.421686746987952,
+        0.2949852507374633
+       ],
+       "excludes_zero": false,
+       "value": -2.7027027027027026
+      },
+      "dJ": {
+       "ci95": [
+        -5.747126436781606,
+        4.56989247311828
+       ],
+       "excludes_zero": false,
+       "value": -0.6006006006006004
+      },
+      "dTPR": {
+       "ci95": [
+        -6.539509536784742,
+        0.32258064516128115
+       ],
+       "excludes_zero": false,
+       "value": -3.3033033033033092
+      },
+      "ddprime": null,
+      "n_cells": 333,
+      "n_clusters": 21,
+      "note": "each cell contributes the mean of its two executions; the two executions are never counted as independent relations"
+     }
+    },
+    "primary": {
+     "alleged": {
+      "L": {
+       "BA": 66.36212624584718,
+       "FPR": 6.146179401993355,
+       "J": 32.72425249169435,
+       "TPR": 38.87043189368771,
+       "dprime": null
+      },
+      "V": {
+       "BA": 66.19601328903654,
+       "FPR": 3.488372093023256,
+       "J": 32.39202657807309,
+       "TPR": 35.880398671096344,
+       "dprime": null
+      },
+      "dBA": {
+       "ci95": [
+        -1.5472312703582958,
+        1.1456628477905042
+       ],
+       "excludes_zero": false,
+       "value": -0.1661129568106361
+      },
+      "dFPR": {
+       "ci95": [
+        -4.0,
+        -1.2367491166077729
+       ],
+       "excludes_zero": true,
+       "value": -2.6578073089700993
+      },
+      "dJ": {
+       "ci95": [
+        -3.0944625407166164,
+        2.2913256955810155
+       ],
+       "excludes_zero": false,
+       "value": -0.332225913621258
+      },
+      "dTPR": {
+       "ci95": [
+        -5.040650406504064,
+        -1.0118043844856643
+       ],
+       "excludes_zero": true,
+       "value": -2.9900332225913644
+      },
+      "ddprime": null,
+      "n_cells": 602,
+      "n_clusters": 21,
+      "note": "each cell contributes the mean of its two executions; the two executions are never counted as independent relations"
+     },
+     "grounded": {
+      "L": {
+       "BA": 64.70099667774086,
+       "FPR": 2.990033222591362,
+       "J": 29.401993355481725,
+       "TPR": 32.39202657807309,
+       "dprime": null
+      },
+      "V": {
+       "BA": 64.3687707641196,
+       "FPR": 1.1627906976744187,
+       "J": 28.737541528239202,
+       "TPR": 29.900332225913623,
+       "dprime": null
+      },
+      "dBA": {
+       "ci95": [
+        -1.65016501650166,
+        1.0471204188481664
+       ],
+       "excludes_zero": false,
+       "value": -0.332225913621258
+      },
+      "dFPR": {
+       "ci95": [
+        -2.8192371475953566,
+        -0.8319467554076541
+       ],
+       "excludes_zero": true,
+       "value": -1.8272425249169435
+      },
+      "dJ": {
+       "ci95": [
+        -3.300330033003302,
+        2.0942408376963364
+       ],
+       "excludes_zero": false,
+       "value": -0.664451827242523
+      },
+      "dTPR": {
+       "ci95": [
+        -4.761904761904763,
+        -0.1636661211129251
+       ],
+       "excludes_zero": true,
+       "value": -2.4916943521594703
+      },
+      "ddprime": null,
+      "n_cells": 602,
+      "n_clusters": 21,
+      "note": "each cell contributes the mean of its two executions; the two executions are never counted as independent relations"
+     },
+     "localized": {
+      "L": {
+       "BA": 64.8671096345515,
+       "FPR": 5.48172757475083,
+       "J": 29.73421926910299,
+       "TPR": 35.21594684385382,
+       "dprime": null
+      },
+      "V": {
+       "BA": 64.61794019933555,
+       "FPR": 3.322259136212625,
+       "J": 29.2358803986711,
+       "TPR": 32.55813953488372,
+       "dprime": null
+      },
+      "dBA": {
+       "ci95": [
+        -1.6380655226208987,
+        1.1245674740484475
+       ],
+       "excludes_zero": false,
+       "value": -0.24916943521594703
+      },
+      "dFPR": {
+       "ci95": [
+        -3.5294117647058822,
+        -0.6802721088435373
+       ],
+       "excludes_zero": true,
+       "value": -2.1594684385382052
+      },
+      "dJ": {
+       "ci95": [
+        -3.276131045241815,
+        2.2491349480968914
+       ],
+       "excludes_zero": false,
+       "value": -0.4983388704318905
+      },
+      "dTPR": {
+       "ci95": [
+        -4.612546125461257,
+        -0.6230529595015568
+       ],
+       "excludes_zero": true,
+       "value": -2.6578073089700993
+      },
+      "ddprime": null,
+      "n_cells": 602,
+      "n_clusters": 21,
+      "note": "each cell contributes the mean of its two executions; the two executions are never counted as independent relations"
+     }
+    }
+   },
+   "design": "5 systems x 124 previously unused relations x 2 states x 2 arms x 2 executions",
+   "expF_comparison": {
+    "alleged": {
+     "E1_combined": {
+      "L": {
+       "BA": 66.36212624584718,
+       "FPR": 6.146179401993355,
+       "J": 32.72425249169435,
+       "TPR": 38.87043189368771,
+       "dprime": null
+      },
+      "V": {
+       "BA": 66.19601328903654,
+       "FPR": 3.488372093023256,
+       "J": 32.39202657807309,
+       "TPR": 35.880398671096344,
+       "dprime": null
+      },
+      "dBA": {
+       "ci95": [
+        -1.5472312703582958,
+        1.1456628477905042
+       ],
+       "excludes_zero": false,
+       "value": -0.1661129568106361
+      },
+      "dFPR": {
+       "ci95": [
+        -4.0,
+        -1.2367491166077729
+       ],
+       "excludes_zero": true,
+       "value": -2.6578073089700993
+      },
+      "dJ": {
+       "ci95": [
+        -3.0944625407166164,
+        2.2913256955810155
+       ],
+       "excludes_zero": false,
+       "value": -0.332225913621258
+      },
+      "dTPR": {
+       "ci95": [
+        -5.040650406504064,
+        -1.0118043844856643
+       ],
+       "excludes_zero": true,
+       "value": -2.9900332225913644
+      },
+      "ddprime": null,
+      "n_cells": 602,
+      "n_clusters": 21,
+      "note": "each cell contributes the mean of its two executions; the two executions are never counted as independent relations"
+     },
+     "difference_pp": -5.126746461566469,
+     "expF": {
+      "L": {
+       "BA": 66.43835616438356,
+       "FPR": 5.821917808219178,
+       "J": 32.87671232876712,
+       "TPR": 38.6986301369863,
+       "dprime": 1.2708946727528603
+      },
+      "V": {
+       "BA": 68.83561643835617,
+       "FPR": 3.0821917808219177,
+       "J": 37.67123287671233,
+       "TPR": 40.75342465753425,
+       "dprime": 1.6132359262158509
+      },
+      "dBA": {
+       "ci95": [
+        0.0,
+        4.770318021201419
+       ],
+       "excludes_zero": false,
+       "value": 2.3972602739726057
+      },
+      "dFPR": {
+       "ci95": [
+        -5.633802816901408,
+        0.0
+       ],
+       "excludes_zero": false,
+       "value": -2.73972602739726
+      },
+      "dJ": {
+       "ci95": [
+        0.0,
+        9.540636042402824
+       ],
+       "excludes_zero": false,
+       "value": 4.794520547945211
+      },
+      "dTPR": {
+       "ci95": [
+        -1.904761904761905,
+        6.071428571428569
+       ],
+       "excludes_zero": false,
+       "value": 2.0547945205479436
+      },
+      "ddprime": {
+       "ci95": [
+        0.011128799051795646,
+        0.7700231376580691
+       ],
+       "excludes_zero": true,
+       "value": 0.3423412534629906
+      },
+      "n_cells": 292,
+      "n_clusters": 21
+     }
+    },
+    "caveat": "All 21 manuscripts contribute to BOTH the Experiment F relations and the E1 relations. This is replication on previously unused relations within the same manuscript cohort. It is NOT independent manuscript-level generalization, and the two estimates are not independent.",
+    "grounded": {
+     "E1_combined": {
+      "L": {
+       "BA": 64.70099667774086,
+       "FPR": 2.990033222591362,
+       "J": 29.401993355481725,
+       "TPR": 32.39202657807309,
+       "dprime": null
+      },
+      "V": {
+       "BA": 64.3687707641196,
+       "FPR": 1.1627906976744187,
+       "J": 28.737541528239202,
+       "TPR": 29.900332225913623,
+       "dprime": null
+      },
+      "dBA": {
+       "ci95": [
+        -1.65016501650166,
+        1.0471204188481664
+       ],
+       "excludes_zero": false,
+       "value": -0.332225913621258
+      },
+      "dFPR": {
+       "ci95": [
+        -2.8192371475953566,
+        -0.8319467554076541
+       ],
+       "excludes_zero": true,
+       "value": -1.8272425249169435
+      },
+      "dJ": {
+       "ci95": [
+        -3.300330033003302,
+        2.0942408376963364
+       ],
+       "excludes_zero": false,
+       "value": -0.664451827242523
+      },
+      "dTPR": {
+       "ci95": [
+        -4.761904761904763,
+        -0.1636661211129251
+       ],
+       "excludes_zero": true,
+       "value": -2.4916943521594703
+      },
+      "ddprime": null,
+      "n_cells": 602,
+      "n_clusters": 21,
+      "note": "each cell contributes the mean of its two executions; the two executions are never counted as independent relations"
+     },
+     "difference_pp": -5.1165066217630795,
+     "expF": {
+      "L": {
+       "BA": 64.72602739726028,
+       "FPR": 4.794520547945205,
+       "J": 29.452054794520542,
+       "TPR": 34.24657534246575,
+       "dprime": 1.2455578210145406
+      },
+      "V": {
+       "BA": 66.95205479452055,
+       "FPR": 2.73972602739726,
+       "J": 33.9041095890411,
+       "TPR": 36.64383561643836,
+       "dprime": 1.5554526973879987
+      },
+      "dBA": {
+       "ci95": [
+        0.342465753424662,
+        4.078014184397176
+       ],
+       "excludes_zero": true,
+       "value": 2.2260273972602675
+      },
+      "dFPR": {
+       "ci95": [
+        -4.067796610169492,
+        0.0
+       ],
+       "excludes_zero": false,
+       "value": -2.054794520547945
+      },
+      "dJ": {
+       "ci95": [
+        0.684931506849324,
+        8.156028368794324
+       ],
+       "excludes_zero": true,
+       "value": 4.452054794520556
+      },
+      "dTPR": {
+       "ci95": [
+        -1.0869565217391255,
+        5.985915492957744
+       ],
+       "excludes_zero": false,
+       "value": 2.3972602739726057
+      },
+      "ddprime": {
+       "ci95": [
+        0.06473417053085129,
+        0.6446505944059153
+       ],
+       "excludes_zero": true,
+       "value": 0.30989487637345814
+      },
+      "n_cells": 292,
+      "n_clusters": 21
+     }
+    },
+    "localized": {
+     "E1_combined": {
+      "L": {
+       "BA": 64.8671096345515,
+       "FPR": 5.48172757475083,
+       "J": 29.73421926910299,
+       "TPR": 35.21594684385382,
+       "dprime": null
+      },
+      "V": {
+       "BA": 64.61794019933555,
+       "FPR": 3.322259136212625,
+       "J": 29.2358803986711,
+       "TPR": 32.55813953488372,
+       "dprime": null
+      },
+      "dBA": {
+       "ci95": [
+        -1.6380655226208987,
+        1.1245674740484475
+       ],
+       "excludes_zero": false,
+       "value": -0.24916943521594703
+      },
+      "dFPR": {
+       "ci95": [
+        -3.5294117647058822,
+        -0.6802721088435373
+       ],
+       "excludes_zero": true,
+       "value": -2.1594684385382052
+      },
+      "dJ": {
+       "ci95": [
+        -3.276131045241815,
+        2.2491349480968914
+       ],
+       "excludes_zero": false,
+       "value": -0.4983388704318905
+      },
+      "dTPR": {
+       "ci95": [
+        -4.612546125461257,
+        -0.6230529595015568
+       ],
+       "excludes_zero": true,
+       "value": -2.6578073089700993
+      },
+      "ddprime": null,
+      "n_cells": 602,
+      "n_clusters": 21,
+      "note": "each cell contributes the mean of its two executions; the two executions are never counted as independent relations"
+     },
+     "difference_pp": -6.32025667865107,
+     "expF": {
+      "L": {
+       "BA": 65.06849315068493,
+       "FPR": 5.821917808219178,
+       "J": 30.136986301369863,
+       "TPR": 35.95890410958904,
+       "dprime": 1.1987934102760325
+      },
+      "V": {
+       "BA": 67.97945205479452,
+       "FPR": 3.0821917808219177,
+       "J": 35.95890410958904,
+       "TPR": 39.04109589041096,
+       "dprime": 1.569041762342613
+      },
+      "dBA": {
+       "ci95": [
+        0.5208333333333286,
+        5.245901639344268
+       ],
+       "excludes_zero": true,
+       "value": 2.9109589041095916
+      },
+      "dFPR": {
+       "ci95": [
+        -5.633802816901408,
+        0.0
+       ],
+       "excludes_zero": false,
+       "value": -2.73972602739726
+      },
+      "dJ": {
+       "ci95": [
+        1.0416666666666679,
+        10.491803278688518
+       ],
+       "excludes_zero": true,
+       "value": 5.82191780821918
+      },
+      "dTPR": {
+       "ci95": [
+        -0.9615384615384599,
+        7.017543859649123
+       ],
+       "excludes_zero": false,
+       "value": 3.0821917808219155
+      },
+      "ddprime": {
+       "ci95": [
+        0.04749804184861195,
+        0.7913958884318983
+       ],
+       "excludes_zero": true,
+       "value": 0.37024835206658047
+      },
+      "n_cells": 292,
+      "n_clusters": 21
+     }
+    }
+   },
+   "frozen_instrument": "F-v1.0",
+   "interpretation_guard": "A non-significant result is not evidence of no effect. Per E1 Amendment 2, this design is adequately powered only against effects of roughly 5 pp or larger; a null is consistent with a true effect up to about that size.",
+   "specification_dependence": {
+    "alleged/combined": {
+     "excludes_zero_by_scoring": {
+      "as_allegation": false,
+      "dropped": false,
+      "primary": false
+     },
+     "point_by_scoring": {
+      "as_allegation": 1.328903654485039,
+      "dropped": -1.2012012012011937,
+      "primary": -0.332225913621258
+     },
+     "status": "CONFIRMATORY-ELIGIBLE"
+    },
+    "alleged/exec1": {
+     "excludes_zero_by_scoring": {
+      "as_allegation": false,
+      "dropped": false,
+      "primary": false
+     },
+     "point_by_scoring": {
+      "as_allegation": 1.328903654485039,
+      "dropped": -1.2012012012011937,
+      "primary": -0.332225913621258
+     },
+     "status": "CONFIRMATORY-ELIGIBLE"
+    },
+    "grounded/combined": {
+     "excludes_zero_by_scoring": {
+      "as_allegation": false,
+      "dropped": false,
+      "primary": false
+     },
+     "point_by_scoring": {
+      "as_allegation": -0.664451827242523,
+      "dropped": 0.0,
+      "primary": -0.664451827242523
+     },
+     "status": "CONFIRMATORY-ELIGIBLE"
+    },
+    "grounded/exec1": {
+     "excludes_zero_by_scoring": {
+      "as_allegation": false,
+      "dropped": false,
+      "primary": false
+     },
+     "point_by_scoring": {
+      "as_allegation": -0.664451827242523,
+      "dropped": 0.0,
+      "primary": -0.664451827242523
+     },
+     "status": "CONFIRMATORY-ELIGIBLE"
+    },
+    "localized/combined": {
+     "excludes_zero_by_scoring": {
+      "as_allegation": false,
+      "dropped": false,
+      "primary": false
+     },
+     "point_by_scoring": {
+      "as_allegation": -0.4983388704318905,
+      "dropped": -0.6006006006006004,
+      "primary": -0.4983388704318905
+     },
+     "status": "CONFIRMATORY-ELIGIBLE"
+    },
+    "localized/exec1": {
+     "excludes_zero_by_scoring": {
+      "as_allegation": false,
+      "dropped": false,
+      "primary": false
+     },
+     "point_by_scoring": {
+      "as_allegation": -0.4983388704318905,
+      "dropped": -0.6006006006006004,
+      "primary": -0.4983388704318905
+     },
+     "status": "CONFIRMATORY-ELIGIBLE"
+    }
+   },
+   "status": "REPLICATION",
+   "title": "Experiment E1, previously unused relations"
+  },
+  "experiment_F": {
+   "checkpoints": {
+    "gemma4_12": "google/gemma-4-12B-it",
+    "granite42_30": "ibm-granite/granite-4.2-30b",
+    "qwen36_27": "QuantTrio/Qwen3.6-27B-AWQ",
+    "qwen38_27": "cyankiwi/Qwen3.8-27B-AWQ-INT4",
+    "qwen3_8": "Qwen/Qwen3-8B"
+   },
+   "classification": "established",
+   "decisions": {
+    "L/E0/ISSUE_PRESENT": 117,
+    "L/E0/NO_ISSUE": 91,
+    "L/E0/UNRESOLVED": 91,
+    "L/E1/ISSUE_PRESENT": 21,
+    "L/E1/NO_ISSUE": 197,
+    "L/E1/UNRESOLVED": 81,
+    "V/E0/ISSUE_PRESENT": 123,
+    "V/E0/NO_ISSUE": 88,
+    "V/E0/UNRESOLVED": 87,
+    "V/E1/ISSUE_PRESENT": 10,
+    "V/E1/NO_ISSUE": 203,
+    "V/E1/UNRESOLVED": 83
+   },
+   "endpoints": {
+    "alleged": {
+     "dBA": 2.397260273972601,
+     "dBA_ci": [
+      0.0,
+      4.770318021201414
+     ],
+     "dFPR": -2.73972602739726,
+     "dFPR_ci": [
+      -5.633802816901408,
+      0.0
+     ],
+     "dFPR_excludes_zero": false,
+     "dJ": 4.794520547945208,
+     "dJ_ci": [
+      -5.551115123125783e-15,
+      9.540636042402822
+     ],
+     "dJ_excludes_zero": false,
+     "dTPR": 2.054794520547948,
+     "dTPR_ci": [
+      -1.9047619047619035,
+      6.071428571428572
+     ],
+     "dTPR_excludes_zero": false,
+     "n": 292
+    },
+    "localized": {
+     "dBA": 2.568493150684925,
+     "dBA_ci": [
+      0.17543859649122862,
+      4.950495049504955
+     ],
+     "dFPR": -2.73972602739726,
+     "dFPR_ci": [
+      -5.633802816901408,
+      0.0
+     ],
+     "dFPR_excludes_zero": false,
+     "dJ": 5.136986301369861,
+     "dJ_ci": [
+      0.35087719298245723,
+      9.9009900990099
+     ],
+     "dJ_excludes_zero": true,
+     "dTPR": 2.397260273972601,
+     "dTPR_ci": [
+      -1.6181229773462813,
+      6.440677966101699
+     ],
+     "dTPR_excludes_zero": false,
+     "n": 292
+    }
+   },
+   "missingness": {
+    "endpoints": {
+     "alleged": {
+      "best_case_bound": 6.6666666666666705,
+      "complete_case_dJ": 4.794520547945208,
+      "n_complete": 292,
+      "sign_robust": true,
+      "worst_case_bound": 3.9999999999999982
+     },
+     "localized": {
+      "best_case_bound": 7.000000000000006,
+      "complete_case_dJ": 5.136986301369861,
+      "n_complete": 292,
+      "sign_robust": true,
+      "worst_case_bound": 4.333333333333328
+     }
+    },
+    "n_complete": 292,
+    "n_missing_cells": 8,
+    "n_relations": 300,
+    "note": "The identities of incomplete cells are restricted; only counts are published."
+   },
+   "n_clusters": 21,
+   "n_eligible": 292,
+   "n_responses": 1200,
+   "protocol_version": "F-v1.0",
+   "response_accounting": {
+    "mappable": 1192,
+    "truncated_at_max_tokens": 8
+   },
+   "status": "PRIMARY",
+   "title": "Corrected Experiment F",
+   "what_was_corrected": "Both arms receive byte-identical payloads, so the arm contrast isolates response format."
+  },
+  "fixed_configuration_repeatability": {
+   "CORRECT_READING": "Two executions under ONE fixed configuration produced zero observed decision changes across 2480 paired positions. That is an observed repeatability result on the tested configuration. It is NOT universal determinism, NOT zero execution variance, and says nothing about other hardware, servers, batch sizes or sampling settings.",
+   "classification": "established",
+   "decision_agreement": {
+    "all_positions": {
+     "n": 2480,
+     "of": 2480,
+     "pct": 100.0
+    },
+    "valid_in_both": {
+     "n": 2461,
+     "of": 2461,
+     "pct": 100.0
+    }
+   },
+   "exact_response_identity": {
+    "n": 2477,
+    "of": 2480,
+    "pct": 99.87903225806451
+   },
+   "flip_rates": {
+    "defect_family": {
+     "arithmetic": {
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "flips": 0,
+      "n": 97,
+      "pct": 0.0
+     },
+     "claim_evidence": {
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "flips": 0,
+      "n": 218,
+      "pct": 0.0
+     },
+     "cross_reference": {
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "flips": 0,
+      "n": 854,
+      "pct": 0.0
+     },
+     "method_result": {
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "flips": 0,
+      "n": 300,
+      "pct": 0.0
+     },
+     "numerical": {
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "flips": 0,
+      "n": 896,
+      "pct": 0.0
+     },
+     "statistical": {
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "flips": 0,
+      "n": 96,
+      "pct": 0.0
+     }
+    },
+    "evidence_state": {
+     "E0": {
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "flips": 0,
+      "n": 1226,
+      "pct": 0.0
+     },
+     "E1": {
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "flips": 0,
+      "n": 1235,
+      "pct": 0.0
+     }
+    },
+    "interface_arm": {
+     "L": {
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "flips": 0,
+      "n": 1232,
+      "pct": 0.0
+     },
+     "V": {
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "flips": 0,
+      "n": 1229,
+      "pct": 0.0
+     }
+    },
+    "model": {
+     "gemma4_12": {
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "flips": 0,
+      "n": 492,
+      "pct": 0.0
+     },
+     "granite42_30": {
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "flips": 0,
+      "n": 489,
+      "pct": 0.0
+     },
+     "qwen36_27": {
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "flips": 0,
+      "n": 495,
+      "pct": 0.0
+     },
+     "qwen38_27": {
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "flips": 0,
+      "n": 490,
+      "pct": 0.0
+     },
+     "qwen3_8": {
+      "ci95": [
+       0.0,
+       0.0
+      ],
+      "flips": 0,
+      "n": 495,
+      "pct": 0.0
+     }
+    },
+    "overall": {
+     "ci95": [
+      0.0,
+      0.0
+     ],
+     "flips": 0,
+     "n": 2461,
+     "pct": 0.0
+    }
+   },
+   "n_paired_positions": 2480,
+   "request_hash_identical": 2480,
+   "request_hash_identical_pct": 100.0,
+   "status": "ESTABLISHED_NARROW",
+   "title": "Fixed-configuration execution repeatability"
+  },
+  "frontier_ai_evaluation": {
+   "classification": "established",
+   "developer_disjoint": true,
+   "finding": "Both frontier judges produced schema-valid output on every corpus unit, abstained non-trivially, and disagreed with the deterministic scorer in both directions.",
+   "instrument": "CORR-v1.0 + Amendment 1",
+   "n_judges": 2,
+   "status": "COMPLETE",
+   "title": "Frontier API AI judge evaluation"
+  },
+  "grounded_endpoint": {
+   "LIMITATIONS": [
+    "Surfacing the checker's operands is necessary for an evidence-grounded detection but not sufficient: a system can quote both numbers and draw the wrong conclusion about them. GROUNDED is an upper bound on grounded detection, not a semantic-correctness measure.",
+    "String matching on numbers can credit a value the response copied for an unrelated reason, especially where the operands also appear elsewhere in the cited lines.",
+    "Operand extraction uses the frozen checker's own regexes, so a case whose extraction fails contributes no operands and can never be GROUNDED; those cases are counted in operand_extraction.extraction_failed.",
+    "This endpoint is POST HOC. It was defined after the Experiment F outcome was known and is exploratory; it is not a replacement primary endpoint."
+   ],
+   "POST_HOC_WARNING": "The grounded endpoint was defined AFTER the Experiment F outcome was known. Under the frozen protocol's own rule it is exploratory regardless of its interval, and the protocol's specification-dependence test is applied to it here on exactly the same terms as to the pre-specified endpoints.",
+   "abstention_scoring_sensitivity": {
+    "alleged": {
+     "agrees_across_all_three": false,
+     "ci_by_scoring": {
+      "as_allegation": [
+       -2.3973,
+       8.6957
+      ],
+      "dropped": [
+       1.1561,
+       13.6095
+      ],
+      "primary": [
+       -0.0,
+       9.5406
+      ]
+     },
+     "dJ_by_scoring": {
+      "as_allegation": 2.7397,
+      "dropped": 7.3171,
+      "primary": 4.7945
+     },
+     "excludes_zero_by_scoring": {
+      "as_allegation": false,
+      "dropped": true,
+      "primary": false
+     },
+     "protocol_status": "SPECIFICATION-DEPENDENT - descriptive only, no significance claim",
+     "sign_stable": true
+    },
+    "grounded": {
+     "agrees_across_all_three": true,
+     "ci_by_scoring": {
+      "as_allegation": [
+       0.6849,
+       8.156
+      ],
+      "dropped": [
+       1.8072,
+       11.4865
+      ],
+      "primary": [
+       0.6849,
+       8.156
+      ]
+     },
+     "dJ_by_scoring": {
+      "as_allegation": 4.4521,
+      "dropped": 6.7073,
+      "primary": 4.4521
+     },
+     "excludes_zero_by_scoring": {
+      "as_allegation": true,
+      "dropped": true,
+      "primary": true
+     },
+     "protocol_status": "CONFIRMATORY-ELIGIBLE",
+     "sign_stable": true
+    },
+    "localized": {
+     "agrees_across_all_three": true,
+     "ci_by_scoring": {
+      "as_allegation": [
+       1.0417,
+       10.4918
+      ],
+      "dropped": [
+       3.2258,
+       15.0
+      ],
+      "primary": [
+       1.0417,
+       10.4918
+      ]
+     },
+     "dJ_by_scoring": {
+      "as_allegation": 5.8219,
+      "dropped": 9.1463,
+      "primary": 5.8219
+     },
+     "excludes_zero_by_scoring": {
+      "as_allegation": true,
+      "dropped": true,
+      "primary": true
+     },
+     "protocol_status": "CONFIRMATORY-ELIGIBLE",
+     "sign_stable": true
+    }
+   },
+   "classification": "exploratory",
+   "endpoint_definitions": {
+    "alleged": "decision == ISSUE_PRESENT (the frozen Experiment F primary endpoint)",
+    "grounded": "localized AND the response states the checker's conflicting operands (>=2 for a numeric relation with >=2 operands, else the single operand)",
+    "localized": "alleged AND the response cites at least one target line (frozen secondary)"
+   },
+   "funnel_E0": {
+    "alleged": 240,
+    "grounded_given_localized": 0.947136563876652,
+    "grounded_overall": 0.3601340033500838,
+    "localized_given_alleged": 0.9458333333333333,
+    "n_valid_E0": 597
+   },
+   "n_records": 1200,
+   "n_valid": 1192,
+   "per_model_E0": {
+    "gemma4_12": {
+     "alleged": {
+      "E0": 0.4406779661016949,
+      "E1": 0.09322033898305085
+     },
+     "grounded": {
+      "E0": 0.3728813559322034,
+      "E1": 0.06779661016949153
+     },
+     "localized": {
+      "E0": 0.423728813559322,
+      "E1": 0.09322033898305085
+     }
+    },
+    "granite42_30": {
+     "alleged": {
+      "E0": 0.2916666666666667,
+      "E1": 0.016666666666666666
+     },
+     "grounded": {
+      "E0": 0.20833333333333334,
+      "E1": 0.008333333333333333
+     },
+     "localized": {
+      "E0": 0.20833333333333334,
+      "E1": 0.016666666666666666
+     }
+    },
+    "qwen36_27": {
+     "alleged": {
+      "E0": 0.5583333333333333,
+      "E1": 0.075
+     },
+     "grounded": {
+      "E0": 0.5416666666666666,
+      "E1": 0.075
+     },
+     "localized": {
+      "E0": 0.5583333333333333,
+      "E1": 0.075
+     }
+    },
+    "qwen38_27": {
+     "alleged": {
+      "E0": 0.675,
+      "E1": 0.05128205128205128
+     },
+     "grounded": {
+      "E0": 0.65,
+      "E1": 0.05128205128205128
+     },
+     "localized": {
+      "E0": 0.675,
+      "E1": 0.05128205128205128
+     }
+    },
+    "qwen3_8": {
+     "alleged": {
+      "E0": 0.04201680672268908,
+      "E1": 0.025
+     },
+     "grounded": {
+      "E0": 0.025210084033613446,
+      "E1": 0.016666666666666666
+     },
+     "localized": {
+      "E0": 0.03361344537815126,
+      "E1": 0.025
+     }
+    }
+   },
+   "status": "POST_HOC",
+   "title": "Deterministic lexical and checker-grounded scoring"
+  },
+  "local_ai_evaluation": {
+   "classification": "established",
+   "finding": "All three local judges fail the fabricated-citation control outright and never abstain where abstention is the only correct reply. Their keyed accuracy sits at or barely above a constant uninformative answer.",
+   "instrument": "CORR-v1.0 + Amendment 1",
+   "n_judges": 3,
+   "status": "COMPLETE",
+   "title": "Local open-weight AI judge evaluation"
+  },
+  "original_disclosure": {
+   "classification": "exploratory",
+   "status": "SUPERSEDED",
+   "title": "Original disclosure and response-format experiments",
+   "what_it_was": "The first format comparisons, run before the payload confound was identified.",
+   "why_superseded": "Its format contrast is confounded in the same way Experiment A is. Corrected Experiment F replaces it."
+  }
+ },
+ "ordering_note": "Listed in the order they were run. Later entries supersede earlier ones where they measure the same thing."
+}

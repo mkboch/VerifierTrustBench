@@ -1,0 +1,196 @@
+{
+ "files": {
+  "MANIFEST.json": {
+   "required": [
+    "schema_version",
+    "generated_by",
+    "outputs",
+    "sources_restricted",
+    "privacy"
+   ],
+   "types": {
+    "outputs": "dict"
+   }
+  },
+  "benchmark.json": {
+   "required": [
+    "research_question",
+    "n_relations",
+    "n_manuscripts",
+    "n_defect_families",
+    "defect_families",
+    "evidence_states",
+    "response_arms",
+    "scoring_endpoints",
+    "defects_are_synthetic",
+    "privacy"
+   ],
+   "types": {
+    "defect_families": "dict",
+    "evidence_states": "dict",
+    "n_defect_families": "int",
+    "n_manuscripts": "int",
+    "n_relations": "int"
+   }
+  },
+  "calibration.json": {
+   "required": [
+    "per_judge",
+    "reference_strategies",
+    "control_classes",
+    "unscorable",
+    "qualification_is_not_correctness"
+   ],
+   "types": {
+    "per_judge": "dict",
+    "reference_strategies": "dict"
+   }
+  },
+  "claims.json": {
+   "required": [
+    "schema_version",
+    "status_vocabulary",
+    "claims",
+    "counts"
+   ],
+   "types": {
+    "claims": "list",
+    "status_vocabulary": "dict"
+   }
+  },
+  "experiments.json": {
+   "required": [
+    "experiments"
+   ],
+   "types": {
+    "experiments": "dict"
+   }
+  },
+  "formulas.json": {
+   "required": [
+    "what_this_is",
+    "levels",
+    "statistics",
+    "n_statistics",
+    "n_level1_public"
+   ],
+   "types": {
+    "levels": "dict",
+    "n_level1_public": "int",
+    "n_statistics": "int",
+    "statistics": "dict"
+   }
+  },
+  "independence.json": {
+   "required": [
+    "matrix",
+    "per_judge",
+    "what_independence_buys"
+   ],
+   "types": {
+    "matrix": "dict",
+    "per_judge": "dict"
+   }
+  },
+  "judges.json": {
+   "required": [
+    "per_judge",
+    "agreement",
+    "deterministic_baseline",
+    "spread_comparison",
+    "adjacent_contrasts",
+    "judges_are_instruments_not_ground_truth",
+    "not_human_validation"
+   ],
+   "types": {
+    "agreement": "dict",
+    "per_judge": "dict"
+   }
+  },
+  "models.json": {
+   "required": [
+    "what_this_is",
+    "generation",
+    "verifiers",
+    "judges",
+    "frontier_judge_configuration",
+    "config_sensitivity"
+   ],
+   "types": {
+    "frontier_judge_configuration": "dict",
+    "generation": "dict",
+    "judges": "dict",
+    "verifiers": "dict"
+   }
+  },
+  "reasoning.json": {
+   "required": [
+    "what_this_measures",
+    "subject_model",
+    "single_model_caveat",
+    "reasoning_off_baseline",
+    "reasoning_on_original_frame",
+    "reasoning_on_amended_frame",
+    "difference_in_differences",
+    "configuration_sensitivity",
+    "missingness",
+    "units"
+   ],
+   "types": {
+    "configuration_sensitivity": "dict",
+    "difference_in_differences": "dict",
+    "missingness": "dict"
+   }
+  },
+  "reproducibility.json": {
+   "required": [
+    "public_vs_restricted",
+    "fixed_configuration_repeatability",
+    "statistics",
+    "verification",
+    "frontier_request_accounting"
+   ],
+   "types": {
+    "statistics": "dict"
+   }
+  },
+  "sufficient.json": {
+   "required": [
+    "what_this_is",
+    "what_this_is_not",
+    "cluster_labels",
+    "n_clusters",
+    "cluster_ids",
+    "recompute",
+    "verifier_deterministic",
+    "judge_identification_E0",
+    "control_calibration"
+   ],
+   "types": {
+    "cluster_ids": "list",
+    "control_calibration": "dict",
+    "judge_identification_E0": "dict",
+    "n_clusters": "int",
+    "recompute": "dict",
+    "verifier_deterministic": "dict"
+   }
+  },
+  "verifiers.json": {
+   "required": [
+    "endpoint",
+    "per_model",
+    "ordering",
+    "adjacent_contrasts",
+    "n_adjacent_separated",
+    "n_adjacent_pairs"
+   ],
+   "types": {
+    "adjacent_contrasts": "list",
+    "n_adjacent_separated": "int",
+    "ordering": "list",
+    "per_model": "dict"
+   }
+  }
+ },
+ "note": "Minimal structural schema for the generated public layer. Deliberately dependency-free: validated by tests/test_schema.py, not by an external validator."
+}

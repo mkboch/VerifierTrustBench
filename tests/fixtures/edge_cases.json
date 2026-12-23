@@ -1,0 +1,40 @@
+{
+ "SYNTHETIC": true,
+ "degenerate_kappa": {
+  "interpretable": false,
+  "kappa": 0.0,
+  "raw_agreement": 0.919,
+  "status": "DEGENERATE_MARGINAL"
+ },
+ "empty_dict": {},
+ "empty_list": [],
+ "long_label": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
+ "note": "Edge cases the playground must survive without throwing.",
+ "null_rate": {
+  "ci95": [
+   null,
+   null
+  ],
+  "n": 0,
+  "n_clusters": 0,
+  "value": null
+ },
+ "unit_rate": {
+  "ci95": [
+   1.0,
+   1.0
+  ],
+  "n": 50,
+  "n_clusters": 21,
+  "value": 1.0
+ },
+ "zero_rate": {
+  "ci95": [
+   0.0,
+   0.0
+  ],
+  "n": 50,
+  "n_clusters": 21,
+  "value": 0.0
+ }
+}

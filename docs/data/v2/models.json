@@ -1,0 +1,357 @@
+{
+ "config_sensitivity": "A serving-configuration change moved a quarter of the decisions on the one model where it was measured. Treat every field above as load-bearing, not as documentation.",
+ "defects_are_synthetic": "Every E0 defect is a perturbation THIS STUDY injected into a sound published manuscript. No number in this file asserts that any real paper contains an error.",
+ "frontier_judge_configuration": {
+  "claude-sonnet-5-5": {
+   "effort": "low",
+   "note": "between_tools is the lowest thinking setting this model accepts; {'type': 'disabled'} returns 400. It takes no sibling field and returns 400 at effort xhigh/max.",
+   "sampling": "provider default; not pinnable",
+   "thinking": {
+    "type": "between_tools"
+   },
+   "tools": null
+  },
+  "determinism": "NOT reproducible bit for bit. Neither provider accepts pinned sampling on these endpoints.",
+  "gpt-6.1-terra": {
+   "note": "This model accepts reasoning effort 'none'; other models in the family reject it.",
+   "reasoning": {
+    "effort": "none"
+   },
+   "sampling": "provider default; not pinnable"
+  },
+  "max_output_tokens": 1024
+ },
+ "generation": {
+  "note": "The frontier API judges could not be, and their run-to-run variation is unmeasured.",
+  "seed": 20261214,
+  "temperature": 0.0,
+  "top_p": 1.0
+ },
+ "judges": {
+  "claude-sonnet-5-5": {
+   "developer": "Anthropic",
+   "family": "Claude",
+   "is_also_a_verifier": null,
+   "kind": "api",
+   "label": "Claude Sonnet 5.5"
+  },
+  "gemma4_12b_SELF": {
+   "developer": "Google",
+   "family": "Gemma",
+   "is_also_a_verifier": "gemma4_12",
+   "kind": "local",
+   "label": "Gemma-4-12B (self)"
+  },
+  "gpt-6.1-terra": {
+   "developer": "OpenAI",
+   "family": "GPT",
+   "is_also_a_verifier": null,
+   "kind": "api",
+   "label": "GPT-6.1 Terra"
+  },
+  "qwen38_27b_SELF": {
+   "developer": "Alibaba",
+   "family": "Qwen",
+   "is_also_a_verifier": "qwen38_27",
+   "kind": "local",
+   "label": "Qwen3.8-27B (self)"
+  },
+  "qwen3_30b_a3b": {
+   "developer": "Alibaba",
+   "family": "Qwen",
+   "is_also_a_verifier": null,
+   "kind": "local",
+   "label": "Qwen3-30B-A3B"
+  }
+ },
+ "verifiers": {
+  "gemma4_12": {
+   "architecture": "Gemma4UnifiedForConditionalGeneration",
+   "checkpoint": "google/gemma-4-12B-it",
+   "developer": "Google",
+   "dtype_flag": "bfloat16",
+   "family": "Gemma",
+   "gpu_memory_utilization": 0.9,
+   "label": "Gemma-4-12B",
+   "max_model_len": 32768,
+   "max_output_tokens_by_arm": {
+    "L": [
+     4096
+    ],
+    "V": [
+     4096
+    ]
+   },
+   "max_output_tokens_by_experiment": {
+    "expA": {
+     "L": [
+      4096
+     ],
+     "V": [
+      2048
+     ]
+    },
+    "expAsens": {
+     "L": [
+      8192
+     ],
+     "V": [
+      6144
+     ]
+    },
+    "expF": {
+     "L": [
+      4096
+     ],
+     "V": [
+      4096
+     ]
+    }
+   },
+   "max_output_tokens_scope": "max_output_tokens_by_arm is the EXPERIMENT F budget, which is the one to use for the primary results. Other experiments used different budgets; see max_output_tokens_by_experiment.",
+   "max_position_embeddings": 262144,
+   "n_recorded_records": 720,
+   "n_recorded_runs": 3,
+   "name_vs_config_mismatch": false,
+   "quantization": {
+    "detail": "none (bfloat16 weights)",
+    "quantized": false
+   },
+   "revision": "707f0a3b8a3c7ad586ed01e27eafbad8a27dd0f7",
+   "served_name": "gemma4_12",
+   "serving_software": "vLLM 0.23.0",
+   "tensor_parallel_size": 2,
+   "torch_dtype_declared": "unknown"
+  },
+  "granite42_30": {
+   "architecture": "GraniteForCausalLM",
+   "checkpoint": "ibm-granite/granite-4.2-30b",
+   "developer": "IBM",
+   "dtype_flag": "bfloat16",
+   "family": "Granite",
+   "gpu_memory_utilization": 0.9,
+   "label": "Granite-4.2-30B",
+   "max_model_len": 32768,
+   "max_output_tokens_by_arm": {
+    "L": [
+     4096
+    ],
+    "V": [
+     4096
+    ]
+   },
+   "max_output_tokens_by_experiment": {
+    "expA": {
+     "L": [
+      4096
+     ],
+     "V": [
+      2048
+     ]
+    },
+    "expF": {
+     "L": [
+      4096
+     ],
+     "V": [
+      4096
+     ]
+    }
+   },
+   "max_output_tokens_scope": "max_output_tokens_by_arm is the EXPERIMENT F budget, which is the one to use for the primary results. Other experiments used different budgets; see max_output_tokens_by_experiment.",
+   "max_position_embeddings": 131072,
+   "n_recorded_records": 480,
+   "n_recorded_runs": 2,
+   "name_vs_config_mismatch": false,
+   "quantization": {
+    "detail": "none (bfloat16 weights)",
+    "quantized": false
+   },
+   "revision": "9e668ce1c538387ef24d3644e9b0606647762636",
+   "served_name": "granite42_30",
+   "serving_software": "vLLM 0.23.0",
+   "tensor_parallel_size": 4,
+   "torch_dtype_declared": "bfloat16"
+  },
+  "qwen36_27": {
+   "architecture": "Qwen3_5ForConditionalGeneration",
+   "checkpoint": "QuantTrio/Qwen3.6-27B-AWQ",
+   "developer": "Alibaba",
+   "dtype_flag": "float16",
+   "family": "Qwen",
+   "gpu_memory_utilization": 0.9,
+   "label": "Qwen3.6-27B",
+   "max_model_len": 32768,
+   "max_output_tokens_by_arm": {
+    "L": [
+     4096
+    ],
+    "V": [
+     4096
+    ]
+   },
+   "max_output_tokens_by_experiment": {
+    "expA": {
+     "L": [
+      4096
+     ],
+     "V": [
+      2048
+     ]
+    },
+    "expF": {
+     "L": [
+      4096
+     ],
+     "V": [
+      4096
+     ]
+    }
+   },
+   "max_output_tokens_scope": "max_output_tokens_by_arm is the EXPERIMENT F budget, which is the one to use for the primary results. Other experiments used different budgets; see max_output_tokens_by_experiment.",
+   "max_position_embeddings": 262144,
+   "n_recorded_records": 480,
+   "n_recorded_runs": 2,
+   "name_vs_config_mismatch": false,
+   "quantization": {
+    "detail": "awq 4-bit group_size=128",
+    "group_size": 128,
+    "method": "awq",
+    "num_bits": 4,
+    "quantized": true
+   },
+   "revision": "9b507bdc9afafb87b7898700cc2a591aa6639461",
+   "served_name": "qwen36_27",
+   "serving_software": "vLLM 0.23.0",
+   "tensor_parallel_size": 2,
+   "torch_dtype_declared": "unknown"
+  },
+  "qwen38_27": {
+   "architecture": "Qwen3_5ForConditionalGeneration",
+   "checkpoint": "cyankiwi/Qwen3.8-27B-AWQ-INT4",
+   "developer": "Alibaba",
+   "dtype_flag": null,
+   "family": "Qwen",
+   "gpu_memory_utilization": 0.9,
+   "label": "Qwen3.8-27B",
+   "max_model_len": 16384,
+   "max_output_tokens_by_arm": {
+    "L": [
+     4096
+    ],
+    "V": [
+     4096
+    ]
+   },
+   "max_output_tokens_by_experiment": {
+    "expA": {
+     "L": [
+      4096
+     ],
+     "V": [
+      2048
+     ]
+    },
+    "expF": {
+     "L": [
+      4096
+     ],
+     "V": [
+      4096
+     ]
+    }
+   },
+   "max_output_tokens_scope": "max_output_tokens_by_arm is the EXPERIMENT F budget, which is the one to use for the primary results. Other experiments used different budgets; see max_output_tokens_by_experiment.",
+   "max_position_embeddings": 262144,
+   "n_recorded_records": 480,
+   "n_recorded_runs": 2,
+   "name_vs_config_mismatch": true,
+   "quantization": {
+    "detail": "compressed-tensors pack-quantized 4-bit group_size=32 asymmetric",
+    "format": "pack-quantized",
+    "group_size": 32,
+    "method": "compressed-tensors",
+    "n_ignored_modules": 315,
+    "num_bits": 4,
+    "observer": "mse",
+    "quantized": true,
+    "symmetric": false,
+    "type": "int"
+   },
+   "revision": "e3a700906e6a73ba4290b1873dc2ba8198527ab5",
+   "served_name": "qwen38_27",
+   "serving_software": "vLLM 0.23.0",
+   "tensor_parallel_size": 1,
+   "torch_dtype_declared": "unknown"
+  },
+  "qwen3_8": {
+   "architecture": "Qwen3ForCausalLM",
+   "checkpoint": "Qwen/Qwen3-8B",
+   "developer": "Alibaba",
+   "dtype_flag": "bfloat16",
+   "family": "Qwen",
+   "gpu_memory_utilization": 0.9,
+   "label": "Qwen3-8B",
+   "max_model_len": 32768,
+   "max_output_tokens_by_arm": {
+    "L": [
+     4096
+    ],
+    "V": [
+     4096
+    ]
+   },
+   "max_output_tokens_by_experiment": {
+    "expA": {
+     "L": [
+      4096
+     ],
+     "V": [
+      2048
+     ]
+    },
+    "expC": {
+     "L": [
+      4096,
+      8192
+     ],
+     "V": [
+      2048,
+      6144
+     ]
+    },
+    "expCamend": {
+     "L": [
+      12288
+     ],
+     "V": [
+      10240
+     ]
+    },
+    "expF": {
+     "L": [
+      4096
+     ],
+     "V": [
+      4096
+     ]
+    }
+   },
+   "max_output_tokens_scope": "max_output_tokens_by_arm is the EXPERIMENT F budget, which is the one to use for the primary results. Other experiments used different budgets; see max_output_tokens_by_experiment.",
+   "max_position_embeddings": 40960,
+   "n_recorded_records": 972,
+   "n_recorded_runs": 5,
+   "name_vs_config_mismatch": false,
+   "quantization": {
+    "detail": "none (bfloat16 weights)",
+    "quantized": false
+   },
+   "revision": "b968826d9c46dd6066d109eabc6255188de91218",
+   "served_name": "qwen3_8",
+   "serving_software": "vLLM 0.23.0",
+   "tensor_parallel_size": 1,
+   "torch_dtype_declared": "bfloat16"
+  }
+ },
+ "what_this_is": "The exact model artifacts and serving configuration the study ran. Reproducing the local results means pinning all of it: checkpoint, revision, quantisation, engine version, tensor-parallel size, context length and output budget."
+}

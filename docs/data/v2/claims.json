@@ -1,0 +1,259 @@
+{
+ "schema_version": 1,
+ "defects_are_synthetic": "Every E0 defect is a perturbation THIS STUDY injected into a sound published manuscript. No claim in this registry asserts that any real paper contains an error.",
+ "what_this_is": "The authoritative registry of scientific claims. Every sentence in the README, documentation and playground is audited against this file.",
+ "status_vocabulary": {
+  "established": "supported by the frozen records and independently reproduced",
+  "exploratory": "computed but confounded, post hoc or otherwise not confirmatory",
+  "inconclusive": "measured; the interval includes the null",
+  "withdrawn": "previously asserted, now retracted, retained for the record",
+  "limitation": "a known unresolved constraint on interpretation"
+ },
+ "counts": {
+  "established": 9,
+  "inconclusive": 2,
+  "exploratory": 2,
+  "withdrawn": 6,
+  "limitation": 11
+ },
+ "claims": [
+  {
+   "id": "C-001",
+   "status": "established",
+   "claim": "On the frozen deterministic checker-grounded endpoint, the five verifiers order Qwen3.8-27B > Qwen3.6-27B > Gemma-4-12B > Granite-4.2-30B > Qwen3-8B, and every adjacent pair is separated at 95% with manuscript-clustered paired bootstrap intervals.",
+   "evidence": "verifiers.json: ordering, adjacent_contrasts",
+   "assertion": {
+    "path": "verifiers.json:n_adjacent_separated",
+    "op": "==",
+    "value": 4
+   }
+  },
+  {
+   "id": "C-002",
+   "status": "established",
+   "claim": "Under the AI-judge endpoint, all five judges reproduce that same ordering as POINT ESTIMATES, but point-estimate agreement is not statistical separation: see C-003.",
+   "evidence": "judges.json: rankings_all_valid (D1_frozen_primary|exclude)",
+   "assertion": {
+    "path": "judges.json:rankings_all_valid.D1_frozen_primary|exclude.identical_across_judges",
+    "op": "==",
+    "value": true
+   }
+  },
+  {
+   "id": "C-003",
+   "status": "established",
+   "claim": "Under the AI-judge endpoint the top pair (Qwen3.8-27B vs Qwen3.6-27B) is NOT statistically separated for four of the five judges; only GPT-6.1 Terra separates it. The three lower adjacent contrasts separate for every judge.",
+   "evidence": "judges.json: adjacent_contrasts",
+   "assertion": {
+    "path": "judges.json:adjacent_contrasts.gpt-6.1-terra.n_adjacent_pairs_separated",
+    "op": "==",
+    "value": 4
+   }
+  },
+  {
+   "id": "C-004",
+   "status": "established",
+   "claim": "Both frontier judges returned schema-valid output on every one of the 1,192 corpus units; the three local judges did not.",
+   "evidence": "judges.json: per_judge[*].schema_validity",
+   "assertion": {
+    "path": "judges.json:per_judge.claude-sonnet-5-5.schema_validity",
+    "op": "==",
+    "value": 1.0
+   }
+  },
+  {
+   "id": "C-005",
+   "status": "established",
+   "claim": "All three local judges score 0.000 on the fabricated-citation control class R5, and never abstain on the deliberately undecidable class R6.",
+   "evidence": "calibration.json: per_judge[*].per_class.R5",
+   "assertion": {
+    "path": "calibration.json:per_judge.gemma4_12b_SELF.per_class.R5.accuracy_on_decided",
+    "op": "==",
+    "value": 0.0
+   }
+  },
+  {
+   "id": "C-006",
+   "status": "established",
+   "claim": "A CONSTANT uninformative reply scores 0.444 on the keyed controls. 1 of the 3 local judges falls at or below that, and 1 more clears it by under two points, so keyed accuracy at that level is not evidence of comprehension.",
+   "evidence": "calibration.json: reference_strategies.best_constant_accuracy",
+   "assertion": {
+    "path": "calibration.json:reference_strategies.best_constant_accuracy",
+    "op": "~=",
+    "value": 0.4444444444444444
+   }
+  },
+  {
+   "id": "C-007",
+   "status": "established",
+   "claim": "Under one fixed configuration, two executions produced zero observed decision changes across 2,480 paired positions.",
+   "evidence": "reproducibility.json: fixed_configuration_repeatability",
+   "assertion": {
+    "path": "reproducibility.json:fixed_configuration_repeatability.decision_changes_observed",
+    "op": "==",
+    "value": 0
+   },
+   "note": "Scope-limited: see C-103."
+  },
+  {
+   "id": "C-008",
+   "status": "established",
+   "claim": "The two frontier judges are developer-disjoint from all five verifiers; two of the three local judges score their own or a sibling model.",
+   "evidence": "independence.json: per_judge[*].fully_developer_disjoint",
+   "assertion": {
+    "path": "independence.json:per_judge.gpt-6.1-terra.fully_developer_disjoint",
+    "op": "==",
+    "value": true
+   }
+  },
+  {
+   "id": "C-009",
+   "status": "established",
+   "claim": "Corrected Experiment F delivers byte-identical payloads to both response arms, so its arm contrast isolates response format; Experiment A does not.",
+   "evidence": "experiments.json: experiment_F.what_was_corrected, experiment_A.CONFOUND"
+  },
+  {
+   "id": "C-101",
+   "status": "inconclusive",
+   "claim": "Corrected Experiment F finds no established discrimination advantage for either response interface. The primary alleged-endpoint dTPR interval includes zero.",
+   "evidence": "experiments.json: experiment_F.endpoints.alleged.dTPR_ci",
+   "assertion": {
+    "path": "experiments.json:experiments.experiment_F.endpoints.alleged.dTPR_excludes_zero",
+    "op": "==",
+    "value": false
+   }
+  },
+  {
+   "id": "C-102",
+   "status": "inconclusive",
+   "claim": "Experiment E1 replicates on previously unused relations and does not establish a format effect either. A non-significant result is not evidence of no effect.",
+   "evidence": "experiments.json: experiment_E1.interpretation_guard"
+  },
+  {
+   "id": "C-201",
+   "status": "exploratory",
+   "claim": "Experiment A reports a positive dJ whose interval excludes zero, but the two arms did not receive byte-identical payloads. The contrast mixes response format with payload differences and does not isolate format.",
+   "evidence": "experiments.json: experiment_A.CONFOUND",
+   "assertion": {
+    "path": "experiments.json:experiments.experiment_A.status",
+    "op": "==",
+    "value": "EXPLORATORY_AND_CONFOUNDED"
+   }
+  },
+  {
+   "id": "C-202",
+   "status": "exploratory",
+   "claim": "The checker-grounded 'grounded' endpoint was defined after Experiment F outcomes were known. It is post hoc and not confirmatory.",
+   "evidence": "experiments.json: grounded_endpoint.POST_HOC_WARNING"
+  },
+  {
+   "id": "C-301",
+   "status": "withdrawn",
+   "claim": "WITHDRAWN: 'the keyed-control chance floor is approximately 0.25.' 0.25 is the expected score of one uninformative strategy, not a floor; a constant reply scores 0.444.",
+   "evidence": "calibration.json: reference_strategies",
+   "supersedes": "C-006"
+  },
+  {
+   "id": "C-302",
+   "status": "withdrawn",
+   "claim": "WITHDRAWN: 'kappa of exactly 0.000 is undefined there.' It is exactly 0 and well defined; it is UNINFORMATIVE because one rater is constant. Raw agreement on those pairs ranges 0.535 to 0.919.",
+   "evidence": "judges.json: agreement[*].support.status == DEGENERATE_MARGINAL"
+  },
+  {
+   "id": "C-303",
+   "status": "withdrawn",
+   "claim": "WITHDRAWN: 'judge choice moves the measured level more than the systems differ.' On a common scale between-system spread (0.495) exceeds between-judge spread (0.455).",
+   "evidence": "judges.json: spread_comparison",
+   "assertion": {
+    "path": "judges.json:spread_comparison.between_judge_exceeds_between_system",
+    "op": "==",
+    "value": false
+   }
+  },
+  {
+   "id": "C-304",
+   "status": "withdrawn",
+   "claim": "WITHDRAWN: 'all five judges recover the identical ranking' stated without qualification. True for point estimates in 12 of 15 robustness cells, but the top pair is unseparated under four of five judges and reverses under the exploratory localization endpoint.",
+   "evidence": "judges.json: rankings_all_valid, adjacent_contrasts",
+   "supersedes": "C-002"
+  },
+  {
+   "id": "C-305",
+   "status": "withdrawn",
+   "claim": "WITHDRAWN: the gold-label scorer screens were once described as six human reviewers. They were six language-model chat sessions and are exploratory. A separate, later six-person volunteer exercise is distinct from them.",
+   "evidence": "legacy research_results.json: scorer_correction_scenarios.PROVENANCE_CORRECTION_2026_11_16"
+  },
+  {
+   "id": "C-306",
+   "status": "withdrawn",
+   "claim": "WITHDRAWN: released pseudonyms were presented as privacy-protecting while being generated with a published placeholder salt, and were invertible to real manuscript identifiers. The public layer now publishes no pseudonyms at all.",
+   "evidence": "MANIFEST.json: privacy"
+  },
+  {
+   "id": "C-101L",
+   "status": "limitation",
+   "claim": "No human adjudication was performed anywhere in this programme. No AI judge, local or frontier, is human ground truth or a substitute for expert review.",
+   "evidence": "SCIENTIFIC_LIMITATIONS.md"
+  },
+  {
+   "id": "C-102L",
+   "status": "limitation",
+   "claim": "Experiment E1 draws previously unused relations from the SAME manuscript corpus. It is not generalization to unseen manuscripts, authors, venues or fields.",
+   "evidence": "SCIENTIFIC_LIMITATIONS.md"
+  },
+  {
+   "id": "C-103",
+   "status": "limitation",
+   "claim": "The repeatability result covers ONE fixed configuration and two executions. It is not universal determinism and not a claim of zero execution variance under other settings.",
+   "evidence": "SCIENTIFIC_LIMITATIONS.md"
+  },
+  {
+   "id": "C-104",
+   "status": "limitation",
+   "claim": "Allegation propensity, localization and semantic correctness are three different things. A model that alleges often scores high on allegation rate while being wrong; localization requires citing the target line; neither establishes that the alleged problem is the real one.",
+   "evidence": "SCIENTIFIC_LIMITATIONS.md"
+  },
+  {
+   "id": "C-105",
+   "status": "limitation",
+   "claim": "Evidence consistent with no injected defect is NOT certified scientific correctness. E1 means 'as published', not 'verified sound'.",
+   "evidence": "SCIENTIFIC_LIMITATIONS.md"
+  },
+  {
+   "id": "C-106",
+   "status": "limitation",
+   "claim": "Developer independence removes one confound (a judge scoring its own or a sibling's output). It does not establish absence of judge bias: shared training data, annotation conventions and prompt priors were not measured.",
+   "evidence": "SCIENTIFIC_LIMITATIONS.md"
+  },
+  {
+   "id": "C-107",
+   "status": "limitation",
+   "claim": "Absolute rates are judge-dependent and must always be reported with the judge that produced them.",
+   "evidence": "SCIENTIFIC_LIMITATIONS.md"
+  },
+  {
+   "id": "C-108",
+   "status": "limitation",
+   "claim": "Keyed-control accuracy and coverage are confounded across judges that abstain at different rates.",
+   "evidence": "SCIENTIFIC_LIMITATIONS.md"
+  },
+  {
+   "id": "C-109",
+   "status": "limitation",
+   "claim": "This repository publishes aggregates only. It does not enable complete raw-record reproduction.",
+   "evidence": "SCIENTIFIC_LIMITATIONS.md"
+  },
+  {
+   "id": "C-110",
+   "status": "limitation",
+   "claim": "Failed calibrations, refusals, abstentions and negative findings are retained and published, not filtered out.",
+   "evidence": "SCIENTIFIC_LIMITATIONS.md"
+  },
+  {
+   "id": "C-111",
+   "status": "limitation",
+   "claim": "The benchmark's defects are synthetic perturbations injected by this study. No figure asserts an error in any real publication.",
+   "evidence": "SCIENTIFIC_LIMITATIONS.md"
+  }
+ ]
+}

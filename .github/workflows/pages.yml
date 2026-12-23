@@ -1,0 +1,100 @@
+name: pages
+
+# Every push to main runs this workflow. Path filtering used to skip it when a commit
+# touched only README or tests, which advanced main while the deployment pointer stayed
+# behind -- the served bytes were right but the recorded revision was stale and nothing
+# signalled it. The verify gate below is unchanged, so an unverified tree still cannot
+# deploy; the only change is that the deployed revision now always tracks main.
+# workflow_dispatch is kept as a manual recovery path.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# One deployment at a time; never cancel a run that is already publishing.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install pytest quickjs
+      - name: The playground must ship no result before interaction
+        run: pytest tests/test_playground.py -v
+
+      - name: The shipped fixture must declare itself synthetic
+        run: pytest tests/test_synthetic_fixture.py -v
+
+      - name: The analysis must reproduce identically in both languages
+        run: pytest tests/test_fair_scoring.py tests/test_release_manifest.py -v
+
+      - name: No experimental result may reach the public site
+        run: pytest tests/test_no_forbidden_content.py -v
+      - name: Nothing prohibited may reach the public site
+        run: python scripts/audit_public_release.py
+
+      # Added 2026-12-22. The site previously served four relation identifiers
+      # that reconstruct their source manuscript. These gates block a recurrence
+      # and block any drift between the published data, the claim registry and
+      # the prose that describes them.
+      - name: Privacy regression, including reconstruction attacks
+        run: python3 -I tests/test_privacy_regression.py
+      - name: Public data schema
+        run: python3 -I tests/test_schema.py
+      - name: Cross-file consistency and checksums
+        run: python3 -I tests/test_cross_file.py
+      - name: Scientific claim registry
+        run: python3 -I tests/test_claims.py
+      - name: Prose audited against the claim registry
+        run: python3 -I tests/test_prose_claims.py
+
+      # Added for the 1.0.0 release. The site now recomputes its own figures in
+      # the reader's browser, so a deployment must not go out unless that
+      # recomputation actually lands on the published values.
+      - uses: actions/setup-node@v4
+        with: { node-version: "20" }
+      - name: The published results must be rederivable from the released counts
+        run: python3 -I tests/test_sufficient_recompute.py
+      - name: The browser engine must reproduce every published value exactly
+        run: node tests/test_browser_recompute.js
+      - name: Generated documentation must match the data
+        run: python3 -I tests/test_generated_docs.py
+      - name: The reproduction scripts must refuse to spend without a cap
+        run: python3 -I tests/test_reproduction_scripts.py
+
+  build:
+    needs: verify
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/configure-pages@v5
+      - name: Stamp the deployed revision so it can be checked from the served site
+        run: |
+          printf '{\n "commit": "%s",\n "ref": "%s",\n "built_at": "%s",\n "workflow_run": "%s"\n}\n' \
+            "$GITHUB_SHA" "$GITHUB_REF_NAME" "$(date -u +%Y-%m-%dT%H:%M:%SZ)" "$GITHUB_RUN_ID" \
+            > docs/deployed_revision.json
+          cat docs/deployed_revision.json
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: docs
+
+  deploy:
+    needs: build
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - id: deployment
+        uses: actions/deploy-pages@v4
