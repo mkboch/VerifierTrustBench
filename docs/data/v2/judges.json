@@ -1,4 +1,248 @@
 {
+ "adjacent_contrast_summary": {
+  "NOTE": "Counted over every judge x adjacent-pair cell. A statement about a set of contrasts must be checked against all of them: checking one judge's contrasts cannot detect a pair that fails under another judge.",
+  "by_pair": [
+   {
+    "higher": "qwen38_27",
+    "index": 0,
+    "judges_not_separating": [
+     "claude-sonnet-5-5",
+     "gemma4_12b_SELF",
+     "qwen38_27b_SELF",
+     "qwen3_30b_a3b"
+    ],
+    "judges_separating": [
+     "gpt-6.1-terra"
+    ],
+    "lower": "qwen36_27",
+    "n_judges": 5,
+    "n_judges_separating": 1,
+    "per_judge": {
+     "claude-sonnet-5-5": {
+      "ci95": [
+       -0.0017408832691955256,
+       0.18227290916366545
+      ],
+      "diff": 0.08389894419306188,
+      "separated_at_95": false
+     },
+     "gemma4_12b_SELF": {
+      "ci95": [
+       -0.08356632494563532,
+       0.13491693836360813
+      ],
+      "diff": 0.024145299145299115,
+      "separated_at_95": false
+     },
+     "gpt-6.1-terra": {
+      "ci95": [
+       0.017391304347826098,
+       0.18349465954606137
+      ],
+      "diff": 0.09849942285494429,
+      "separated_at_95": true
+     },
+     "qwen38_27b_SELF": {
+      "ci95": [
+       -0.03305785123966942,
+       0.19192477876106195
+      ],
+      "diff": 0.08016504568228705,
+      "separated_at_95": false
+     },
+     "qwen3_30b_a3b": {
+      "ci95": [
+       -0.008928571428571508,
+       0.10772833723653397
+      ],
+      "diff": 0.04852941176470582,
+      "separated_at_95": false
+     }
+    },
+    "separates_under_every_judge": false
+   },
+   {
+    "higher": "qwen36_27",
+    "index": 1,
+    "judges_not_separating": [
+     "qwen38_27b_SELF"
+    ],
+    "judges_separating": [
+     "claude-sonnet-5-5",
+     "gemma4_12b_SELF",
+     "gpt-6.1-terra",
+     "qwen3_30b_a3b"
+    ],
+    "lower": "gemma4_12",
+    "n_judges": 5,
+    "n_judges_separating": 4,
+    "per_judge": {
+     "claude-sonnet-5-5": {
+      "ci95": [
+       0.1079629239519696,
+       0.30830204422194407
+      ],
+      "diff": 0.2073483599047095,
+      "separated_at_95": true
+     },
+     "gemma4_12b_SELF": {
+      "ci95": [
+       0.01327643432906589,
+       0.15482695810564664
+      ],
+      "diff": 0.08369565217391306,
+      "separated_at_95": true
+     },
+     "gpt-6.1-terra": {
+      "ci95": [
+       0.07670011148272021,
+       0.28520143597925807
+      ],
+      "diff": 0.1859070464767616,
+      "separated_at_95": true
+     },
+     "qwen38_27b_SELF": {
+      "ci95": [
+       -0.07180598834846227,
+       0.12109777015437392
+      ],
+      "diff": 0.027958858467333036,
+      "separated_at_95": false
+     },
+     "qwen3_30b_a3b": {
+      "ci95": [
+       0.0038434661076169885,
+       0.16050110537951356
+      ],
+      "diff": 0.08269230769230773,
+      "separated_at_95": true
+     }
+    },
+    "separates_under_every_judge": false
+   },
+   {
+    "higher": "gemma4_12",
+    "index": 2,
+    "judges_not_separating": [],
+    "judges_separating": [
+     "claude-sonnet-5-5",
+     "gemma4_12b_SELF",
+     "gpt-6.1-terra",
+     "qwen38_27b_SELF",
+     "qwen3_30b_a3b"
+    ],
+    "lower": "granite42_30",
+    "n_judges": 5,
+    "n_judges_separating": 5,
+    "per_judge": {
+     "claude-sonnet-5-5": {
+      "ci95": [
+       0.04895746455379485,
+       0.2875816993464052
+      ],
+      "diff": 0.16777061972597768,
+      "separated_at_95": true
+     },
+     "gemma4_12b_SELF": {
+      "ci95": [
+       0.03079710144927536,
+       0.20945775535939468
+      ],
+      "diff": 0.11630434782608697,
+      "separated_at_95": true
+     },
+     "gpt-6.1-terra": {
+      "ci95": [
+       0.00899042004421513,
+       0.23503578399479502
+      ],
+      "diff": 0.12459336369551072,
+      "separated_at_95": true
+     },
+     "qwen38_27b_SELF": {
+      "ci95": [
+       0.09539473684210525,
+       0.2831168831168831
+      ],
+      "diff": 0.1864406779661017,
+      "separated_at_95": true
+     },
+     "qwen3_30b_a3b": {
+      "ci95": [
+       0.07485050057112141,
+       0.28140232470941134
+      ],
+      "diff": 0.1797026502908856,
+      "separated_at_95": true
+     }
+    },
+    "separates_under_every_judge": true
+   },
+   {
+    "higher": "granite42_30",
+    "index": 3,
+    "judges_not_separating": [],
+    "judges_separating": [
+     "claude-sonnet-5-5",
+     "gemma4_12b_SELF",
+     "gpt-6.1-terra",
+     "qwen38_27b_SELF",
+     "qwen3_30b_a3b"
+    ],
+    "lower": "qwen3_8",
+    "n_judges": 5,
+    "n_judges_separating": 5,
+    "per_judge": {
+     "claude-sonnet-5-5": {
+      "ci95": [
+       0.104676710608914,
+       0.335419734904271
+      ],
+      "diff": 0.2166813768755516,
+      "separated_at_95": true
+     },
+     "gemma4_12b_SELF": {
+      "ci95": [
+       0.01694915254237288,
+       0.12307692307692308
+      ],
+      "diff": 0.06652542372881355,
+      "separated_at_95": true
+     },
+     "gpt-6.1-terra": {
+      "ci95": [
+       0.12037037037037036,
+       0.3384512683578104
+      ],
+      "diff": 0.22693920335429768,
+      "separated_at_95": true
+     },
+     "qwen38_27b_SELF": {
+      "ci95": [
+       0.031007751937984496,
+       0.12903225806451613
+      ],
+      "diff": 0.07627118644067796,
+      "separated_at_95": true
+     },
+     "qwen3_30b_a3b": {
+      "ci95": [
+       0.06349206349206349,
+       0.33620689655172414
+      ],
+      "diff": 0.19327731092436973,
+      "separated_at_95": true
+     }
+    },
+    "separates_under_every_judge": true
+   }
+  ],
+  "n_adjacent_pairs": 4,
+  "n_judge_pair_contrasts": 20,
+  "n_judges": 5,
+  "n_pairs_separating_under_every_judge": 2,
+  "n_separated_over_all_judge_pair_contrasts": 15
+ },
  "adjacent_contrasts": {
   "claude-sonnet-5-5": {
    "adjacent_pairs": [

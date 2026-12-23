@@ -128,16 +128,18 @@ def reproduction_levels():
              "budget, plus the restricted materials for the study's numbers | the "
              "two frontier judge runs |\n")
 
-    o.append(f"\n## Level 1 in detail\n\n{F['n_level1_public']} of "
-             f"{F['n_statistics']} reported statistics are recomputable from this "
-             f"repository alone.\n\n```bash\npython3 -I tests/run_all.py\n"
+    o.append("\n## Level 1 in detail\n\n"
+             + R["public_vs_restricted"]["COVERAGE"]["STATEMENT"]
+             + "\n\n```bash\npython3 -I tests/run_all.py\n"
              f"python3 -I tests/test_sufficient_recompute.py\n"
              f"node tests/test_browser_recompute.js\n```\n")
-    o.append(f"\nThe recomputation is exact, not approximate: "
+    o.append(f"\nFor the statistics it covers the recomputation is exact, not "
+             f"approximate: "
              f"{S['recompute']['estimator']}, {S['recompute']['resamples']} "
              f"resamples, seed {S['recompute']['seed']}, "
              f"{S['n_clusters']} clusters. {S['recompute']['generator']}.\n")
     o.append(f"\n> {S['cluster_labels']}\n")
+    o.append(f"\n> **{S['cluster_labels_are_NOT_guaranteed_unlinkable']}**\n")
 
     o.append("\n### Reproducible from this repository\n\n")
     for x in R["public_vs_restricted"]["reproducible_from_this_repository"]:
@@ -246,14 +248,21 @@ def readme():
                  f"{m['detection_E0']['value']:.3f} | "
                  f"{m['false_alarm_E1']['value']:.3f} | "
                  f"{m['youden_j']['value']:.3f} |\n")
-    topsep = sum(1 for j in J["adjacent_contrasts"]
-                 if J["adjacent_contrasts"][j]["adjacent_pairs"][0]["separated_at_95"])
-    njudge = len(J["adjacent_contrasts"])
+    sm = J["adjacent_contrast_summary"]
+    lbl = lambda k: V["per_model"].get(k, {}).get("label", k)
     o.append(f"\nAll {V['n_adjacent_separated']} of {V['n_adjacent_pairs']} adjacent "
              f"contrasts exclude zero **on this endpoint**. Under the AI-judge "
-             f"endpoint the top pair is separated for only {topsep} of {njudge} "
-             f"judges. Point-estimate ordering agreement is not the same thing as "
-             f"a statistically established difference — see "
+             f"endpoint the picture is weaker: "
+             f"{sm['n_separated_over_all_judge_pair_contrasts']} of the "
+             f"{sm['n_judge_pair_contrasts']} judge x adjacent-pair contrasts "
+             f"separate, and only {sm['n_pairs_separating_under_every_judge']} of "
+             f"the {sm['n_adjacent_pairs']} pairs separate under every judge.\n\n")
+    o.append("| Adjacent pair | Separates under |\n|---|---|\n")
+    for pr in sm["by_pair"]:
+        o.append(f"| {lbl(pr['higher'])} vs {lbl(pr['lower'])} | "
+                 f"{pr['n_judges_separating']} of {pr['n_judges']} judges |\n")
+    o.append(f"\nPoint-estimate ordering agreement is not the same thing as a "
+             f"statistically established difference — see "
              f"[`SCIENTIFIC_LIMITATIONS.md`](docs/science/SCIENTIFIC_LIMITATIONS.md).\n")
 
     o.append("\n### AI judges\n\n")
@@ -304,12 +313,13 @@ def readme():
              "[`reproducibility/local/`](reproducibility/local/) |\n")
     o.append("| **3 — frontier API reproduction** | your own API account and budget | "
              "[`reproducibility/frontier/`](reproducibility/frontier/) |\n")
-    o.append(f"\n{F['n_level1_public']} of {F['n_statistics']} reported statistics "
-             f"are recomputable from this repository alone. The recomputation is "
-             f"exact: the browser and the offline gates reproduce every published "
-             f"point estimate **and both bootstrap interval endpoints** from "
-             f"counts over {S['n_clusters']} manuscript clusters, using the same generator and "
-             f"the same cluster order as the build.\n")
+    _cov = R["public_vs_restricted"]["COVERAGE"]
+    o.append(f"\n{_cov['STATEMENT']}\n")
+    o.append(f"\nFor those {_cov['n_recomputable_from_public_data']}, the browser "
+             f"and the offline gates reproduce the point estimate **and both "
+             f"bootstrap interval endpoints** from counts over "
+             f"{S['n_clusters']} manuscript clusters, using the same generator "
+             f"and the same cluster order as the build.\n")
     o.append("\n```bash\n"
              "python3 -I tests/run_all.py --with-node --with-browser   # every gate\n"
              "python3 -I tests/test_sufficient_recompute.py            # rederive the results\n"

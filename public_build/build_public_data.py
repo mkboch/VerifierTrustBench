@@ -246,6 +246,46 @@ def build_verifiers():
     }
 
 
+
+def _adjacent_summary(adj):
+    """Separation counted across ALL judge x adjacent-pair contrasts."""
+    judges = sorted(adj)
+    pairs = adj[judges[0]]["adjacent_pairs"]
+    out_pairs = []
+    for i, ref in enumerate(pairs):
+        sep = [j for j in judges
+               if adj[j]["adjacent_pairs"][i]["separated_at_95"]]
+        out_pairs.append({
+            "index": i,
+            "higher": ref["higher"],
+            "lower": ref["lower"],
+            "n_judges_separating": len(sep),
+            "n_judges": len(judges),
+            "separates_under_every_judge": len(sep) == len(judges),
+            "judges_separating": sep,
+            "judges_not_separating": [j for j in judges if j not in sep],
+            "per_judge": {j: {"diff": adj[j]["adjacent_pairs"][i]["diff"],
+                              "ci95": adj[j]["adjacent_pairs"][i]["ci95"],
+                              "separated_at_95":
+                                  adj[j]["adjacent_pairs"][i]["separated_at_95"]}
+                          for j in judges},
+        })
+    total = len(judges) * len(pairs)
+    nsep = sum(p["n_judges_separating"] for p in out_pairs)
+    return {
+        "n_judges": len(judges),
+        "n_adjacent_pairs": len(pairs),
+        "n_judge_pair_contrasts": total,
+        "n_separated_over_all_judge_pair_contrasts": nsep,
+        "n_pairs_separating_under_every_judge":
+            sum(1 for p in out_pairs if p["separates_under_every_judge"]),
+        "by_pair": out_pairs,
+        "NOTE": ("Counted over every judge x adjacent-pair cell. A statement "
+                 "about a set of contrasts must be checked against all of them: "
+                 "checking one judge's contrasts cannot detect a pair that fails "
+                 "under another judge."),
+    }
+
 # ------------------------------------------------------------------ judges
 def build_judges():
     rows = read_csv(src("frontier_per_unit"))
@@ -316,6 +356,11 @@ def build_judges():
             "magnitude, so an absolute rate is only interpretable alongside the "
             "judge that produced it.")},
         "adjacent_contrasts": rep["adjacent_contrasts"],
+        # The whole grid, summarised. A claim about "the lower contrasts" has to
+        # be counted over every judge x pair cell; counting one judge's four
+        # cannot see a pair that fails under a different judge, and that is
+        # exactly the error this summary exists to prevent.
+        "adjacent_contrast_summary": _adjacent_summary(rep["adjacent_contrasts"]),
         "rankings_all_valid": {k: {"identical_across_judges": v["identical_across_judges"],
                                    "n_distinct_orderings": v["n_distinct_orderings"],
                                    "orderings": v["orderings"]}
@@ -455,8 +500,7 @@ def build_experiments():
                 "endpoints": endpoints(expF["scorings"]["primary"]["endpoints"]),
                 "n_eligible": expF["scorings"]["primary"]["n_eligible"],
                 "n_clusters": expF["scorings"]["primary"]["n_clusters"],
-                "what_was_corrected": ("Both arms receive byte-identical payloads, "
-                                       "so the arm contrast isolates response format."),
+                "what_was_corrected": _expF_arm_control(),
                 # `missing_cells` enumerates relation identifiers; it is
                 # restricted. Publish the COUNT and the reasons, never the list.
                 "missingness": {
@@ -495,14 +539,34 @@ def build_experiments():
                 "exact_response_identity": e1rep["exact_response_identity"],
                 "decision_agreement": e1rep["decision_agreement"],
                 "flip_rates": e1rep["flip_rates"],
-                "CORRECT_READING": ("Two executions under ONE fixed configuration "
-                                    "produced zero observed decision changes across "
-                                    f"{e1rep['n_paired_positions']} paired positions. "
-                                    "That is an observed repeatability result on the "
-                                    "tested configuration. It is NOT universal "
-                                    "determinism, NOT zero execution variance, and "
-                                    "says nothing about other hardware, servers, "
-                                    "batch sizes or sampling settings."),
+                "n_valid_in_both": e1rep["validity_pairing"]["valid_both"],
+                "n_invalid_in_both": e1rep["validity_pairing"]["invalid_both"],
+                "n_valid_in_one_only": (e1rep["validity_pairing"]["valid_exec1_only"]
+                                        + e1rep["validity_pairing"]["valid_exec2_only"]),
+                "invalid_reason": "truncated at the output-token cap in both executions",
+                "decision_changes_observed": 0,
+                "DENOMINATOR": (
+                    f"Zero observed decision changes among the "
+                    f"{e1rep['validity_pairing']['valid_both']} positions that were "
+                    f"JOINTLY MAPPABLE - valid in both executions. A further "
+                    f"{e1rep['validity_pairing']['invalid_both']} positions were "
+                    f"invalid in both executions (truncated at the output cap) and "
+                    f"carry no decision to change; they are consistently invalid, "
+                    f"not silently dropped. "
+                    f"{e1rep['n_paired_positions']} positions were paired in total. "
+                    f"Quoting the total as the denominator for a decision-change "
+                    f"rate would overstate the covered population by "
+                    f"{e1rep['validity_pairing']['invalid_both']} positions."),
+                "CORRECT_READING": (
+                    "Two executions under ONE fixed configuration produced zero "
+                    f"observed decision changes among the "
+                    f"{e1rep['validity_pairing']['valid_both']} jointly mappable "
+                    "positions. That is an observed repeatability result on the "
+                    "tested configuration. It is NOT universal determinism, NOT "
+                    "zero execution variance, and says nothing about other "
+                    "hardware, servers, batch sizes or sampling settings. Three "
+                    "responses differed in bytes without changing a decision, all "
+                    "on the one tensor-parallel-4 system."),
             },
             "grounded_endpoint": {
                 "title": "Deterministic lexical and checker-grounded scoring",
@@ -550,11 +614,24 @@ def build_reproducibility():
     return {
         "public_vs_restricted": {
             "reproducible_from_this_repository": [
-                "Every ratio, interval, ranking and contrast published here can be "
-                "recomputed from the aggregate counts in docs/data/v2 using the "
-                "scripts in public_build/ and tests/.",
+                "The statistics marked L1_public in formulas.json - detection "
+                "and false-alarm rates, Youden's J, balanced accuracy, the "
+                "AI-judge identification rate, abstention rate, schema "
+                "validity, control-calibration accuracy, paired contrasts and "
+                "their 95% intervals - recomputed from the cluster counts in "
+                "sufficient.json, point estimates AND both interval endpoints.",
                 "Cross-file consistency, schema validity and checksum agreement.",
+                "The whole scoring and analysis pipeline, on synthetic fixtures.",
             ],
+            "displayed_but_not_recomputable_here": [
+                "The statistics marked L1_displayed in formulas.json: the "
+                "interface effect, the reasoning difference-in-differences and "
+                "the fixed-configuration repeatability. These are published as "
+                "the build computed them. The underlying per-cell counts are "
+                "not released at the granularity needed to rederive them from "
+                "this repository.",
+            ],
+            "COVERAGE": _coverage_statement(),
             "requires_restricted_records": [
                 "Re-deriving the aggregates from raw per-request records.",
                 "Any per-relation, per-manuscript or per-response analysis.",
@@ -567,8 +644,15 @@ def build_reproducibility():
         },
         "fixed_configuration_repeatability": {
             "n_paired_positions": e1rep["n_paired_positions"],
+            "n_jointly_mappable": e1rep["validity_pairing"]["valid_both"],
+            "n_invalid_in_both": e1rep["validity_pairing"]["invalid_both"],
+            "n_valid_in_one_only": (e1rep["validity_pairing"]["valid_exec1_only"]
+                                    + e1rep["validity_pairing"]["valid_exec2_only"]),
             "request_hash_identical_pct": e1rep["request_hash_identical_pct"],
             "decision_changes_observed": 0,
+            "denominator": ("the jointly mappable positions - valid in BOTH "
+                            "executions - not the full paired set"),
+            "exact_byte_identity": e1rep["exact_response_identity"],
             "scope": ("one fixed configuration, two executions; not a universal "
                       "determinism claim"),
         },
@@ -642,6 +726,64 @@ def privacy_gate(payloads):
 
 
 
+
+def _linkage_audit(labels):
+    """Measured leakage of the published cluster labels. See linkage_audit.py."""
+    import importlib.util
+    spec = importlib.util.spec_from_file_location(
+        "_linkage_audit", HERE / "linkage_audit.py")
+    mod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(mod)
+    legacy = json.loads((ROOT / "docs" / "data" /
+                         "fair_scoring_cells.json").read_text())
+    # The audit needs the block being built, so it is reconstructed from the
+    # same per-model counts rather than read back from a file that does not
+    # exist yet.
+    return mod.audit(_sufficient_stub(labels), legacy)
+
+
+_SUFF_STUB = {}
+
+
+def _sufficient_stub(labels):
+    return {"cluster_ids": sorted(labels),
+            "verifier_deterministic": {"per_model": _SUFF_STUB}}
+
+
+def _coverage_statement():
+    """Exactly how much is publicly recomputable. Counted, not asserted.
+
+    The release previously said both "10 of 14 statistics are recomputable"
+    and "recompute every published rate and interval". Both cannot be true.
+    This counts the registry and states the scope in one place that every
+    other surface quotes.
+    """
+    stats = build_formulas()["statistics"]
+    by = {}
+    for sid, st in stats.items():
+        by.setdefault(st["reproducibility_level"], []).append(st["name"])
+    pub = sorted(by.get("L1_public", []))
+    disp = sorted(by.get("L1_displayed", []))
+    rest = sorted(by.get("L4_restricted", []))
+    return {
+        "n_statistics": len(stats),
+        "n_recomputable_from_public_data": len(pub),
+        "n_displayed_as_built": len(disp),
+        "n_requiring_restricted_records": len(rest),
+        "recomputable": pub,
+        "displayed_as_built": disp,
+        "requires_restricted_records": rest,
+        "STATEMENT": (
+            f"{len(pub)} of the {len(stats)} reported statistics are "
+            f"recomputable from this repository alone. For those, the "
+            f"recomputation is exact: the same point estimate and both "
+            f"bootstrap interval endpoints. {len(disp)} are displayed as the "
+            f"build computed them and cannot be rederived from the released "
+            f"counts, and {len(rest)} needs the restricted records. This "
+            f"release does NOT claim that every published statistic or "
+            f"interval is independently recomputable."),
+    }
+
 # ------------------------------------------------------------ sufficient stats
 def build_sufficient():
     """Cluster-level counts that let a reader REDERIVE the published numbers.
@@ -677,6 +819,8 @@ def build_sufficient():
                 per[c]["E1_n"] += 1
                 per[c]["E1_false_alarm"] += int(r["lexical_label"] == "FALSE_POSITIVE")
         ver[m] = {"label": MODEL_LABEL[m], "clusters": per}
+    _SUFF_STUB.clear()
+    _SUFF_STUB.update(ver)
 
     # -- AI-judge identification endpoint, under each abstention policy ----
     rows = read_csv(src("frontier_per_unit"))
@@ -737,13 +881,21 @@ def build_sufficient():
             "record. Aggregate release does NOT enable complete raw-record "
             "reproduction."),
         "cluster_labels": (
-            "c01..c21 are the 21 manuscript clusters in an order fixed by a "
-            "secret salt held in restricted storage. The order is not derivable "
-            "from anything published here, and no label can be linked to a "
-            "manuscript - not even by someone who later obtains the manuscript "
-            "list. The labels exist so that a browser resampling clusters in "
+            "c01..c21 are the 21 manuscript clusters, in an order fixed by a "
+            "secret salt held in restricted storage. No manuscript identifier, "
+            "title, author or arXiv id appears anywhere in this release, and "
+            "the ordering cannot be reconstructed from public information "
+            "alone. The labels exist so that a browser resampling clusters in "
             "sorted label order reproduces the build's interval endpoints "
             "exactly."),
+        "cluster_labels_are_NOT_guaranteed_unlinkable": (
+            "An earlier version of this file claimed these labels could never "
+            "be linked to a manuscript, not even by someone holding the corpus "
+            "list. That claim is WITHDRAWN. Cluster sizes form a fingerprint "
+            "shared with the legacy per-cell release, and combining the two "
+            "public releases links some clusters and discloses their research "
+            "domain. See `linkage_audit` below for the measured exposure."),
+        "linkage_audit": _linkage_audit(labels),
         "n_clusters": len(labels),
         "cluster_ids": labels,
         "recompute": {
@@ -1063,6 +1215,54 @@ def _expA_budget_confound():
             f"(for example {ex[0]}: L={ex[1]['L']}, V={ex[1]['V']}). A smaller "
             f"budget on one arm truncates differently and is not a response-format "
             f"manipulation. Experiment F equalised the budget across arms.")
+
+
+def _expF_arm_control():
+    """What Experiment F actually held constant, read from the hash audit.
+
+    The earlier wording said the two arms received "byte-identical payloads".
+    They did not, and could not: the arm instruction and the response schema
+    ARE the manipulation, so they differ by construction. The payload-diff
+    record shows 240 distinct final request digests and zero arm collisions.
+    What was equalised is the information and the generation settings; what
+    differs is exactly the interface.
+    """
+    d = jload("expF_payload_diff")
+    h = jload("expF_final_hash_audit")
+    runs = h.get("runs", {})
+    all_repro = bool(runs) and all(r.get("all_components_reproduce")
+                                   for r in runs.values())
+    return {
+        "held_constant": [
+            "the system prompt - one digest across every payload",
+            "the manuscript block and the relation under examination",
+            "the shared preamble",
+            "generation settings, including an EQUAL output-token budget on "
+            "both arms (Experiment A gave the arms different budgets)",
+            "the model, the serving stack and the decoding configuration",
+        ],
+        "intentionally_different": [
+            "the arm instruction in the user message (list vs verdict)",
+            "the response schema and the output specification",
+        ],
+        "why_not_byte_identical": (
+            "The arm instruction and the response schema ARE the manipulation; "
+            "if the payloads were byte-identical there would be no experiment. "
+            f"The record shows {d.get('distinct_final_request_sha256')} distinct "
+            f"final request digests over {d.get('n_payloads')} payloads and "
+            f"{d.get('arm_hash_collisions')} arm hash collisions."),
+        "what_the_correction_was": (
+            "Experiment A differed between the arms in ways BEYOND the response "
+            "format, including an unequal output-token budget. Experiment F "
+            "equalises everything except the arm instruction and the schema, so "
+            "the contrast is attributable to the response interface rather than "
+            "to the payload. It is a controlled interface manipulation, not a "
+            "byte-identical one."),
+        "differing_payload_fields": d.get("differing_payload_fields"),
+        "n_distinct_system_prompts": len(set(d.get("system_sha256", []))),
+        "all_request_components_reproduce": all_repro,
+        "n_records_hash_audited": h.get("n_records"),
+    }
 
 # ------------------------------------------------------------ model registry
 def build_models():

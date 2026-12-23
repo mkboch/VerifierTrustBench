@@ -46,7 +46,16 @@ Judges are **instruments, not ground truth**. None is human validation, none is 
 | Granite-4.2-30B | IBM | 0.208 | 0.008 | 0.200 |
 | Qwen3-8B | Alibaba | 0.008 | 0.000 | 0.008 |
 
-All 4 of 4 adjacent contrasts exclude zero **on this endpoint**. Under the AI-judge endpoint the top pair is separated for only 1 of 5 judges. Point-estimate ordering agreement is not the same thing as a statistically established difference — see [`SCIENTIFIC_LIMITATIONS.md`](docs/science/SCIENTIFIC_LIMITATIONS.md).
+All 4 of 4 adjacent contrasts exclude zero **on this endpoint**. Under the AI-judge endpoint the picture is weaker: 15 of the 20 judge x adjacent-pair contrasts separate, and only 2 of the 4 pairs separate under every judge.
+
+| Adjacent pair | Separates under |
+|---|---|
+| Qwen3.8-27B vs Qwen3.6-27B | 1 of 5 judges |
+| Qwen3.6-27B vs Gemma-4-12B | 4 of 5 judges |
+| Gemma-4-12B vs Granite-4.2-30B | 5 of 5 judges |
+| Granite-4.2-30B vs Qwen3-8B | 5 of 5 judges |
+
+Point-estimate ordering agreement is not the same thing as a statistically established difference — see [`SCIENTIFIC_LIMITATIONS.md`](docs/science/SCIENTIFIC_LIMITATIONS.md).
 
 ### AI judges
 
@@ -80,7 +89,9 @@ INCONCLUSIVE. Every difference-in-differences interval includes zero, in both fr
 | **2 — local model reproduction** | your own GPUs | [`reproducibility/local/`](reproducibility/local/) |
 | **3 — frontier API reproduction** | your own API account and budget | [`reproducibility/frontier/`](reproducibility/frontier/) |
 
-10 of 14 reported statistics are recomputable from this repository alone. The recomputation is exact: the browser and the offline gates reproduce every published point estimate **and both bootstrap interval endpoints** from counts over 21 manuscript clusters, using the same generator and the same cluster order as the build.
+10 of the 14 reported statistics are recomputable from this repository alone. For those, the recomputation is exact: the same point estimate and both bootstrap interval endpoints. 3 are displayed as the build computed them and cannot be rederived from the released counts, and 1 needs the restricted records. This release does NOT claim that every published statistic or interval is independently recomputable.
+
+For those 10, the browser and the offline gates reproduce the point estimate **and both bootstrap interval endpoints** from counts over 21 manuscript clusters, using the same generator and the same cluster order as the build.
 
 ```bash
 python3 -I tests/run_all.py --with-node --with-browser   # every gate
@@ -95,7 +106,7 @@ python3 -I public_build/build_public_data.py             # needs restricted reco
 
 ## Scientific claims
 
-Every claim is registered, versioned and machine-checked in [`docs/data/v2/claims.json`](docs/data/v2/claims.json) (9 established, 2 exploratory, 2 inconclusive, 6 withdrawn, 11 limitations). Withdrawn claims are retained, not deleted. `tests/test_claims.py` evaluates each numeric assertion against the published data, and `tests/test_prose_claims.py` audits the prose against the registry.
+Every claim is registered, versioned and machine-checked in [`docs/data/v2/claims.json`](docs/data/v2/claims.json) (9 established, 2 exploratory, 2 inconclusive, 7 withdrawn, 12 limitations). Withdrawn claims are retained, not deleted. `tests/test_claims.py` evaluates each numeric assertion against the published data, and `tests/test_prose_claims.py` audits the prose against the registry.
 
 ## Provenance and participant protection
 

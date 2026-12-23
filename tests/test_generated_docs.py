@@ -93,8 +93,18 @@ R = json.loads((D / "reproducibility.json").read_text())
 ck("the aggregate-only caveat is carried verbatim",
    R["public_vs_restricted"]["EXPLICIT"] in lv)
 F = json.loads((D / "formulas.json").read_text())
-ck("the level-1 count matches the registry",
-   f"{F['n_level1_public']} of {F['n_statistics']}" in lv)
+# Tie to the ONE authoritative coverage statement rather than a phrasing.
+_cov = R["public_vs_restricted"]["COVERAGE"]
+ck("the levels doc quotes the coverage statement verbatim",
+   _cov["STATEMENT"] in lv, _cov["STATEMENT"][:70])
+ck("the coverage count matches the formula registry",
+   _cov["n_recomputable_from_public_data"]
+   == sum(1 for x in F["statistics"].values()
+          if x["reproducibility_level"] == "L1_public"))
+ck("the README quotes the same statement",
+   _cov["STATEMENT"] in (ROOT / "README.md").read_text())
+ck("no doc promises total recomputation",
+   "every published statistic" not in lv.replace(_cov["STATEMENT"], ""))
 for sid, s in F["statistics"].items():
     ck(f"{sid} appears in the levels table", s["name"] in lv)
 

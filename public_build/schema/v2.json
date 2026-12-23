@@ -100,9 +100,11 @@
     "spread_comparison",
     "adjacent_contrasts",
     "judges_are_instruments_not_ground_truth",
-    "not_human_validation"
+    "not_human_validation",
+    "adjacent_contrast_summary"
    ],
    "types": {
+    "adjacent_contrast_summary": "dict",
     "agreement": "dict",
     "per_judge": "dict"
    }
@@ -164,12 +166,15 @@
     "recompute",
     "verifier_deterministic",
     "judge_identification_E0",
-    "control_calibration"
+    "control_calibration",
+    "cluster_labels_are_NOT_guaranteed_unlinkable",
+    "linkage_audit"
    ],
    "types": {
     "cluster_ids": "list",
     "control_calibration": "dict",
     "judge_identification_E0": "dict",
+    "linkage_audit": "dict",
     "n_clusters": "int",
     "recompute": "dict",
     "verifier_deterministic": "dict"

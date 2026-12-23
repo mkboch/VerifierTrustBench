@@ -1741,10 +1741,34 @@
    },
    "status": "PRIMARY",
    "title": "Corrected Experiment F",
-   "what_was_corrected": "Both arms receive byte-identical payloads, so the arm contrast isolates response format."
+   "what_was_corrected": {
+    "all_request_components_reproduce": true,
+    "differing_payload_fields": [
+     [
+      "messages",
+      "response_format"
+     ]
+    ],
+    "held_constant": [
+     "the system prompt - one digest across every payload",
+     "the manuscript block and the relation under examination",
+     "the shared preamble",
+     "generation settings, including an EQUAL output-token budget on both arms (Experiment A gave the arms different budgets)",
+     "the model, the serving stack and the decoding configuration"
+    ],
+    "intentionally_different": [
+     "the arm instruction in the user message (list vs verdict)",
+     "the response schema and the output specification"
+    ],
+    "n_distinct_system_prompts": 1,
+    "n_records_hash_audited": 1200,
+    "what_the_correction_was": "Experiment A differed between the arms in ways BEYOND the response format, including an unequal output-token budget. Experiment F equalises everything except the arm instruction and the schema, so the contrast is attributable to the response interface rather than to the payload. It is a controlled interface manipulation, not a byte-identical one.",
+    "why_not_byte_identical": "The arm instruction and the response schema ARE the manipulation; if the payloads were byte-identical there would be no experiment. The record shows 240 distinct final request digests over 240 payloads and 0 arm hash collisions."
+   }
   },
   "fixed_configuration_repeatability": {
-   "CORRECT_READING": "Two executions under ONE fixed configuration produced zero observed decision changes across 2480 paired positions. That is an observed repeatability result on the tested configuration. It is NOT universal determinism, NOT zero execution variance, and says nothing about other hardware, servers, batch sizes or sampling settings.",
+   "CORRECT_READING": "Two executions under ONE fixed configuration produced zero observed decision changes among the 2461 jointly mappable positions. That is an observed repeatability result on the tested configuration. It is NOT universal determinism, NOT zero execution variance, and says nothing about other hardware, servers, batch sizes or sampling settings. Three responses differed in bytes without changing a decision, all on the one tensor-parallel-4 system.",
+   "DENOMINATOR": "Zero observed decision changes among the 2461 positions that were JOINTLY MAPPABLE - valid in both executions. A further 19 positions were invalid in both executions (truncated at the output cap) and carry no decision to change; they are consistently invalid, not silently dropped. 2480 positions were paired in total. Quoting the total as the denominator for a decision-change rate would overstate the covered population by 19 positions.",
    "classification": "established",
    "decision_agreement": {
     "all_positions": {
@@ -1758,6 +1782,7 @@
      "pct": 100.0
     }
    },
+   "decision_changes_observed": 0,
    "exact_response_identity": {
     "n": 2477,
     "of": 2480,
@@ -1917,7 +1942,11 @@
      "pct": 0.0
     }
    },
+   "invalid_reason": "truncated at the output-token cap in both executions",
+   "n_invalid_in_both": 19,
    "n_paired_positions": 2480,
+   "n_valid_in_both": 2461,
+   "n_valid_in_one_only": 0,
    "request_hash_identical": 2480,
    "request_hash_identical_pct": 100.0,
    "status": "ESTABLISHED_NARROW",

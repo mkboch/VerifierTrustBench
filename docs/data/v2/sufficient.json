@@ -22,7 +22,8 @@
   "c20",
   "c21"
  ],
- "cluster_labels": "c01..c21 are the 21 manuscript clusters in an order fixed by a secret salt held in restricted storage. The order is not derivable from anything published here, and no label can be linked to a manuscript - not even by someone who later obtains the manuscript list. The labels exist so that a browser resampling clusters in sorted label order reproduces the build's interval endpoints exactly.",
+ "cluster_labels": "c01..c21 are the 21 manuscript clusters, in an order fixed by a secret salt held in restricted storage. No manuscript identifier, title, author or arXiv id appears anywhere in this release, and the ordering cannot be reconstructed from public information alone. The labels exist so that a browser resampling clusters in sorted label order reproduces the build's interval endpoints exactly.",
+ "cluster_labels_are_NOT_guaranteed_unlinkable": "An earlier version of this file claimed these labels could never be linked to a manuscript, not even by someone holding the corpus list. That claim is WITHDRAWN. Cluster sizes form a fingerprint shared with the legacy per-cell release, and combining the two public releases links some clusters and discloses their research domain. See `linkage_audit` below for the measured exposure.",
  "control_calibration": {
   "keyed_classes": [
    "R1",
@@ -3538,6 +3539,51 @@
     "label": "Qwen3-30B-A3B"
    }
   }
+ },
+ "linkage_audit": {
+  "attack_1_size_fingerprint": {
+   "candidates_by_size_alone": {
+    "3": 3,
+    "6": 6,
+    "12": 12
+   },
+   "finding": "The size-class partition is SHARED between the two public releases. Each v2 cluster can be matched to the legacy clusters of the corresponding size; the classes here are not singletons, so size alone does not identify a cluster.",
+   "legacy_relation_count_classes": {
+    "2": 6,
+    "3": 12,
+    "4": 3
+   },
+   "v2_E0_count_classes": {
+    "4": 6,
+    "6": 12,
+    "8": 3
+   },
+   "v2_counts_are_exactly_twice_legacy": true
+  },
+  "attack_2_cross_release_linkage": {
+   "candidates_after_detection_ordering": {
+    "1": 6,
+    "2": 5,
+    "4": 6,
+    "12": 4
+   },
+   "finding": "6 of 21 v2 clusters link to a single legacy cluster, and 6 of 21 have their research DOMAIN narrowed to one value, because the legacy per-cell release publishes a domain per cluster. This is a real reduction in anonymity and was not disclosed before.",
+   "n_clusters": 21,
+   "n_clusters_linked_uniquely": 6,
+   "n_clusters_with_domain_narrowed_to_one": 6
+  },
+  "what_is_NOT_guaranteed": [
+   "Cluster labels are NOT guaranteed unlinkable. Cluster-size fingerprints are shared with the legacy per-cell release, and combining the two releases links some clusters and discloses their domain.",
+   "Anonymity is NOT guaranteed against an adversary who obtains the manuscript list. Relation counts and domains partition the corpus into small groups, and some clusters fall into a group of one.",
+   "This audit bounds what WAS tried. It is not a proof that no better attack exists."
+  ],
+  "what_is_actually_protected": [
+   "No manuscript identifier, title, author or arXiv id appears in any public file of this release.",
+   "The c01..c21 ordering is fixed by a secret salt held in restricted storage, so the labels do not carry an ordering an attacker can reconstruct from public information alone.",
+   "No per-response row, excerpt or model prose is published."
+  ],
+  "what_this_is": "A measurement of what the published cluster labels leak, run against the public files only. It replaces a withdrawn claim that they leak nothing.",
+  "withdrawn_claim": "WITHDRAWN: 'no label can be linked to a manuscript - not even by someone who later obtains the manuscript list.' It is false, and the measurements above show why."
  },
  "n_clusters": 21,
  "recompute": {

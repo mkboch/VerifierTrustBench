@@ -16,8 +16,8 @@
    "sha256": "700f086c7804c781bb74da3f5eb843be957bab74b3ba417c70b26a95f9173ae1"
   },
   "experiments.json": {
-   "bytes": 52884,
-   "sha256": "d8e9433b0920482ccbc0f1982998cb6b8edcb0966b8d64c760668d3254725e9c"
+   "bytes": 54972,
+   "sha256": "a9ec6f76386bf83a4dcb779e21e192af6ad03edbb9edd50928d28d0ab191bb26"
   },
   "formulas.json": {
    "bytes": 8602,
@@ -28,8 +28,8 @@
    "sha256": "fe196b6d53e2972f21512745fee41ae66f2bfe04e0c96d6cfc5f8bdd8de80e3d"
   },
   "judges.json": {
-   "bytes": 36332,
-   "sha256": "3557996289626312083d07f727ffaf7008636151bb45862fbaecc4a9fcbe56c2"
+   "bytes": 41878,
+   "sha256": "d8443d6f14e1293cf404f0697c5d48aa1401c1452dba9341b0fff00f5a494ad4"
   },
   "models.json": {
    "bytes": 9031,
@@ -40,12 +40,12 @@
    "sha256": "e1d5d127f1235e913229691764cfbf361a19857c5c279dc03d46bd565050412d"
   },
   "reproducibility.json": {
-   "bytes": 3895,
-   "sha256": "ae357661bb03cddccbc5d27e443fd0c2de75fa53582a6659a264c377c73de608"
+   "bytes": 5953,
+   "sha256": "6f44937eb7a9533d13083ae8afabfc17f09ff96da023bfc778fc5a339df2d697"
   },
   "sufficient.json": {
-   "bytes": 82311,
-   "sha256": "3d48412743e585191cc60886c570904df4ddd17e5e85b3704a35f16966da2f7a"
+   "bytes": 85099,
+   "sha256": "606f0a1c68159346e676bdab40077396c23e3d93646541ce3a721644b336b490"
   },
   "verifiers.json": {
    "bytes": 5036,
@@ -120,10 +120,20 @@
    "path": "analysis/expF_5sys.json",
    "sha256": "03a59122363b0b6f62f645dcb9d2c375214528f8a3ad0aa60843d472632ba67e"
   },
+  "expF_final_hash_audit": {
+   "bytes": 2359,
+   "path": "analysis/expF_final_hash_audit.json",
+   "sha256": "5d2181d265db80cbe69d268da9d1263b32eba221b4584fedee7a56a946cbee11"
+  },
   "expF_missingness": {
    "bytes": 931,
    "path": "analysis/expF_missingness.json",
    "sha256": "e480a3820a6c58cffd885e394a638fb4ef162bcfbc1b1da37d9316f4ca80a78f"
+  },
+  "expF_payload_diff": {
+   "bytes": 651,
+   "path": "analysis/expF_payload_diff.json",
+   "sha256": "623ba38063e66d2335995ecbc9e6cf042b9aedc133f6db68515976b5c37d2838"
   },
   "frontier_analysis": {
    "bytes": 72602,

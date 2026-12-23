@@ -12,7 +12,7 @@ Each level states what it needs. Nothing is folded into a single reproducibility
 
 ## Level 1 in detail
 
-10 of 14 reported statistics are recomputable from this repository alone.
+10 of the 14 reported statistics are recomputable from this repository alone. For those, the recomputation is exact: the same point estimate and both bootstrap interval endpoints. 3 are displayed as the build computed them and cannot be rederived from the released counts, and 1 needs the restricted records. This release does NOT claim that every published statistic or interval is independently recomputable.
 
 ```bash
 python3 -I tests/run_all.py
@@ -20,14 +20,17 @@ python3 -I tests/test_sufficient_recompute.py
 node tests/test_browser_recompute.js
 ```
 
-The recomputation is exact, not approximate: percentile bootstrap over manuscript clusters, 4000 resamples, seed 20261222, 21 clusters. CPython random.Random Mersenne Twister; docs/assets/mt19937.js reproduces it bit for bit.
+For the statistics it covers the recomputation is exact, not approximate: percentile bootstrap over manuscript clusters, 4000 resamples, seed 20261222, 21 clusters. CPython random.Random Mersenne Twister; docs/assets/mt19937.js reproduces it bit for bit.
 
-> c01..c21 are the 21 manuscript clusters in an order fixed by a secret salt held in restricted storage. The order is not derivable from anything published here, and no label can be linked to a manuscript - not even by someone who later obtains the manuscript list. The labels exist so that a browser resampling clusters in sorted label order reproduces the build's interval endpoints exactly.
+> c01..c21 are the 21 manuscript clusters, in an order fixed by a secret salt held in restricted storage. No manuscript identifier, title, author or arXiv id appears anywhere in this release, and the ordering cannot be reconstructed from public information alone. The labels exist so that a browser resampling clusters in sorted label order reproduces the build's interval endpoints exactly.
+
+> **An earlier version of this file claimed these labels could never be linked to a manuscript, not even by someone holding the corpus list. That claim is WITHDRAWN. Cluster sizes form a fingerprint shared with the legacy per-cell release, and combining the two public releases links some clusters and discloses their research domain. See `linkage_audit` below for the measured exposure.**
 
 ### Reproducible from this repository
 
-- Every ratio, interval, ranking and contrast published here can be recomputed from the aggregate counts in docs/data/v2 using the scripts in public_build/ and tests/.
+- The statistics marked L1_public in formulas.json - detection and false-alarm rates, Youden's J, balanced accuracy, the AI-judge identification rate, abstention rate, schema validity, control-calibration accuracy, paired contrasts and their 95% intervals - recomputed from the cluster counts in sufficient.json, point estimates AND both interval endpoints.
 - Cross-file consistency, schema validity and checksum agreement.
+- The whole scoring and analysis pipeline, on synthetic fixtures.
 
 ### Requires restricted records
 

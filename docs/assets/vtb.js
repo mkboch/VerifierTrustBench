@@ -131,6 +131,10 @@
   window.VTB.ui = { h, table, toCSV, downloadBtn, figure, legend, badge,
                     callout, ciTxt, C, fmt, pct };
 
+  // ONE definition of the subtraction direction, used by every interface
+  // contrast. A contrast whose direction is not stated is not interpretable.
+  const ARMDIR = "(list \u2212 verdict)";
+
   /* ---------------- sections ---------------- */
   const S = {};
 
@@ -138,6 +142,32 @@
     const b = DATA.benchmark, v = DATA.verifiers, j = DATA.judges, cl = DATA.claims;
     root.appendChild(h("h1", { text: "Can a language model check a number in a paper?" }));
     root.appendChild(h("p", { class: "lede", text: b.research_question }));
+    root.appendChild(callout("warn", "Status: research software and data, manuscript in preparation.",
+      "The accompanying manuscript is <strong>in preparation</strong>. It has " +
+      "not been submitted to any venue, and it has not been peer reviewed. " +
+      "There is no publication DOI and no ethics determination is claimed. " +
+      "Read everything here as a preprint-stage research artifact."));
+
+    root.appendChild(h("h2", { text: "Why this exists" }));
+    root.appendChild(h("p", { html:
+      "Language models are increasingly proposed as reviewers, and those " +
+      "proposals usually rest on one model scoring another. That makes two " +
+      "separate questions easy to confuse: <em>can the verifier tell a sound " +
+      "quantitative claim from a broken one</em>, and <em>how far can the " +
+      "judge measuring it be relied on</em>. A benchmark that answers only the " +
+      "first silently inherits whatever the second gets wrong." }));
+    root.appendChild(h("p", { html:
+      "VerifierTrustBench separates them. Every relation is certified by a " +
+      "deterministic checker, so there is a scoring route with no model in the " +
+      "loop at all. The same responses are then scored by five AI judges, " +
+      "chosen so that no frontier judge shares a developer with any verifier. " +
+      "Where the deterministic route and the judge route disagree, both are " +
+      "published." }));
+    root.appendChild(h("p", { html:
+      "The study also reports what it failed to establish. Several claims " +
+      "carried in earlier versions of this work were withdrawn after the " +
+      "corrected analyses, and they are kept in the registry as withdrawn " +
+      "rather than deleted." }));
     const est = cl.claims.filter(c => c.status === "established").length;
     root.appendChild(h("div", { class: "tiles" }, [
       ["" + b.n_relations, "checker-certified relations"],
@@ -180,9 +210,16 @@
         h("p", { class: "small muted", text: "Evidence: " + c.evidence })]));
     });
     root.appendChild(callout("bad", "What this study does not establish.",
-      "No human adjudication was performed. No AI judge is ground truth or a " +
-      "substitute for expert review. Absolute rates depend on which judge produced " +
-      "them. See the Reproducibility section and the full claim registry."));
+      "No human adjudication of <strong>model semantic output</strong> was " +
+      "performed: nobody read a verifier's response and ruled on whether its " +
+      "reasoning was correct, and no AI judge was validated against such a " +
+      "ruling. A separate six-volunteer exercise did collect blinded " +
+      "<strong>reference labels</strong> on 16 relations &mdash; judgements " +
+      "about the relations themselves, not about any model's output &mdash; " +
+      "and is reported as aggregate counts only. No AI judge is human ground " +
+      "truth or a substitute for expert review. Absolute rates depend on which " +
+      "judge produced them. See the Reproducibility section and the full claim " +
+      "registry."));
   };
 
   S.benchmark = function (root) {
@@ -326,14 +363,28 @@
       ariaLabel: "Adjacent model contrasts on the deterministic endpoint" }),
       "Paired differences between adjacent models, resampling manuscripts. " +
       "A filled interval crossing the dashed zero line is not separated.",
-      table(["Contrast", "Difference", "95% CI low", "95% CI high", "Separated"],
+      table(["Contrast (higher \u2212 lower)", "Difference", "95% CI low",
+             "95% CI high", "Separated"],
         v.adjacent_contrasts.map(a => [`${a.higher} − ${a.lower}`,
           { v: fmt(a.diff, 4), num: 1 }, { v: fmt(a.ci95[0], 4), num: 1 },
           { v: fmt(a.ci95[1], 4), num: 1 }, a.separated ? "yes" : "no"]))));
-    root.appendChild(callout("warn", "This is endpoint-specific.",
-      "All four adjacent pairs separate on the deterministic endpoint. Under the " +
-      "AI-judge endpoint the top pair does <strong>not</strong> separate for four of " +
-      "the five judges. See the AI evaluator section before quoting a ranking."));
+    root.appendChild(callout("warn", "This is endpoint-specific.", (() => {
+      // Counted over the whole judge x pair grid. Quoting one pair, or one
+      // judge's contrasts, hid a pair that fails under a different judge.
+      const sm = DATA.judges.adjacent_contrast_summary;
+      const weak = sm.by_pair.filter(p => !p.separates_under_every_judge)
+        .map(p => `${(v.per_model[p.higher] || {}).label || p.higher} vs ` +
+                  `${(v.per_model[p.lower] || {}).label || p.lower} ` +
+                  `(${p.n_judges_separating}/${p.n_judges})`);
+      return "All four adjacent pairs separate on the deterministic endpoint. " +
+        `Under the AI-judge endpoint only ` +
+        `<strong>${sm.n_separated_over_all_judge_pair_contrasts} of ` +
+        `${sm.n_judge_pair_contrasts}</strong> judge × pair contrasts ` +
+        `separate, and ${sm.n_pairs_separating_under_every_judge} of ` +
+        `${sm.n_adjacent_pairs} pairs separate under every judge. These do ` +
+        `not: ${weak.join("; ")}. See the Robustness section before quoting a ` +
+        `ranking.`;
+    })()));
   };
 
   S.interface = function (root) {
@@ -362,15 +413,34 @@
       if (e.what_it_was) card.appendChild(h("p", { text: e.what_it_was }));
       if (e.why_superseded) card.appendChild(callout("warn", "Superseded", e.why_superseded));
       if (e.CONFOUND) card.appendChild(callout("bad", "Confounded", e.CONFOUND));
-      if (e.what_was_corrected) card.appendChild(callout("good", "What was corrected",
-        e.what_was_corrected));
+      if (e.what_was_corrected) {
+        const w = e.what_was_corrected;
+        if (typeof w === "string") {
+          card.appendChild(callout("good", "What was corrected", w));
+        } else {
+          // Structured: what was equalised vs what differs BY DESIGN. The two
+          // must not be collapsed - the arm instruction and schema ARE the
+          // manipulation, so the payloads are not byte-identical.
+          card.appendChild(callout("good", "What was corrected",
+            w.what_the_correction_was));
+          card.appendChild(table(["Held constant across the arms",
+                                  "Intentionally different (the manipulation)"],
+            Array.from({ length: Math.max(w.held_constant.length,
+                                          w.intentionally_different.length) },
+              (_, i) => [w.held_constant[i] || "\u2014",
+                         w.intentionally_different[i] || "\u2014"])));
+          card.appendChild(callout("warn", "Not byte-identical, by design.",
+            w.why_not_byte_identical));
+        }
+      }
       if (e.NOT_GENERALIZATION) card.appendChild(callout("bad",
         "Not generalization", e.NOT_GENERALIZATION));
       if (e.interpretation_guard) card.appendChild(callout("warn",
         "How to read a null", e.interpretation_guard));
       if (e.endpoints) {
         const eps = Object.keys(e.endpoints);
-        const hdr = ["Endpoint", "ΔTPR", "ΔTPR 95% CI", "ΔFPR", "ΔJ", "ΔJ 95% CI",
+        const hdr = ["Endpoint", "\u0394TPR " + ARMDIR, "\u0394TPR 95% CI",
+                     "\u0394FPR " + ARMDIR, "\u0394J " + ARMDIR, "\u0394J 95% CI",
           "ΔJ excludes 0", "n"];
         const trows = eps.map(k => {
           const d = e.endpoints[k];
@@ -381,7 +451,8 @@
             d.dJ_excludes_zero ? "yes" : "no", { v: d.n, num: 1 }];
         });
         card.appendChild(table(hdr, trows,
-          "Arm contrast (list − verdict), percentage points."));
+          "Arm contrast " + ARMDIR + ", percentage points. A POSITIVE value " +
+          "means the list arm scored higher."));
         card.appendChild(downloadBtn(`vtb_${key}_endpoints.csv`, hdr, trows));
       }
       if (e.combined) {
@@ -398,7 +469,8 @@
               a === "L" ? "List" : "Verdict",
               { v: fmt(d[a].TPR, 2), num: 1 }, { v: fmt(d[a].FPR, 2), num: 1 },
               { v: fmt(d[a].J, 2), num: 1 }, { v: fmt(d[a].BA, 2), num: 1 }]);
-            const dh = ["Contrast (L − V)", "Value", "95% CI", "Excludes zero"];
+            const dh = ["Contrast " + ARMDIR, "Value", "95% CI",
+                        "Excludes zero"];
             const dr = ["dTPR", "dFPR", "dJ", "dBA"].filter(k => d[k]).map(k => [
               k, { v: fmt(d[k].value, 2), num: 1 },
               ciTxt2(d[k].ci95), d[k].excludes_zero ? "yes" : "no"]);
@@ -423,7 +495,8 @@
         "Unresolved responses can be dropped, counted as misses, or counted as " +
         "detections. The choice moves the numbers, so all of them are shown." }));
       const A = g.abstention_scoring_sensitivity;
-      const ahdr = ["Endpoint", "Scoring rule", "ΔJ", "95% CI", "Excludes zero"];
+      const ahdr = ["Endpoint", "Scoring rule", "\u0394J " + ARMDIR, "95% CI",
+                    "Excludes zero"];
       const arows = [];
       Object.keys(A).sort().forEach(ep => {
         const d = A[ep];
@@ -676,8 +749,9 @@
       ["l1", "Level 1 — free public verification",
        "No GPU, no API key, no restricted material, no account.",
        ["Run the full automated suite against the public data layer.",
-        "Recompute every published rate and bootstrap interval from the released " +
-        "cluster counts, offline or in the Verify-it-yourself section.",
+        "Recompute the statistics the released counts support - 10 of the 14 " +
+        "reported - from the cluster counts, offline or in the " +
+        "Verify-it-yourself section.",
         "Exercise the whole scoring and analysis pipeline on the synthetic fixtures.",
         "Check the schema, the cross-file consistency and the privacy regressions."],
        "python3 -I tests/run_all.py"],

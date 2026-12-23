@@ -174,10 +174,11 @@
 
     root.appendChild(h("h2", { text: "Difference-in-differences" }));
     root.appendChild(h("p", { text:
-      "The interface effect is the list arm's Youden's J minus the verdict arm's, " +
-      "in percentage points. The difference-in-differences asks whether enabling " +
-      "reasoning changed that effect. Both frames and both endpoints are shown; " +
-      "none is selected after the fact." }));
+      "The interface effect is \u0394J = (list arm's Youden's J) \u2212 " +
+      "(verdict arm's), in percentage points. The difference-in-differences is " +
+      "(\u0394J with reasoning on) \u2212 (\u0394J with reasoning off), and " +
+      "asks whether enabling reasoning changed that effect. Both frames and " +
+      "both endpoints are shown; none is selected after the fact." }));
 
     const frames = [["original_frame", "Original frame"],
                     ["amended_frame", "Amended frame"]];
@@ -192,9 +193,14 @@
     });
     root.appendChild(figure(C.contrasts({ rows,
       ariaLabel: "Reasoning difference-in-differences with 95% intervals" }),
-      "Every interval crosses zero. Enabling reasoning did not establish a change " +
-      "in the interface effect.",
-      table(["Frame · endpoint", "dJ reasoning off", "dJ reasoning on", "DiD",
+      "Difference-in-differences on \u0394J, where \u0394J is (list \u2212 " +
+      "verdict) and the DiD is (reasoning on \u2212 reasoning off). A POSITIVE " +
+      "value means enabling reasoning widened the list arm's advantage. Every " +
+      "interval crosses zero: enabling reasoning did not establish a change in " +
+      "the interface effect.",
+      table(["Frame \u00b7 endpoint", "\u0394J (list \u2212 verdict), reasoning off",
+             "\u0394J (list \u2212 verdict), reasoning on",
+             "DiD (on \u2212 off)",
              "95% CI low", "95% CI high", "n common", "Separated"],
         frames.flatMap(([fk, fl]) => {
           const blk = R.difference_in_differences[fk];
@@ -220,7 +226,8 @@
     root.appendChild(h("p", { text:
       `${ms.n_complete} of ${ms.n_relations} relations are complete; ` +
       `${ms.n_missing_cells} cells are missing. ${ms.note}` }));
-    const mhdr = ["Endpoint", "Complete-case dJ", "Worst-case bound",
+    const mhdr = ["Endpoint", "Complete-case \u0394J (list \u2212 verdict)",
+                  "Worst-case bound",
                   "Best-case bound", "Sign robust"];
     const mrows = Object.keys(ms.bounds).sort().map(ep => { const v = ms.bounds[ep];
       return [ep, { v: fmt(v.complete_case_dJ, 2), num: 1 },
@@ -242,6 +249,7 @@
       "localization definition and every abstention policy that was computed is " +
       "shown here, including the ones that disagree." }));
 
+    const nameOf = k => (D().verifiers.per_model[k] || {}).label || k;
     const SETS = [["rankings_all_valid", "All valid units",
                    "Each judge scores every unit it found valid. Denominators differ " +
                    "between judges."],
@@ -266,7 +274,8 @@
       const cells = Object.keys(blk).sort();
       const defs = Array.from(new Set(cells.map(c => c.split("|")[0]))).sort();
       const pols = Array.from(new Set(cells.map(c => c.split("|")[1]))).sort();
-      const nameOf = k => (D().verifiers.per_model[k] || {}).label || k;
+      // nameOf is defined at section scope below; kept here only as a local
+      // alias was previously. Use the section-scoped one.
       const hdr = ["Localization definition", ...pols];
       const rows = defs.map(d => [d, ...pols.map(p => {
         const c = blk[d + "|" + p];
@@ -311,14 +320,30 @@
       "Each cell: does the paired 95% interval exclude zero, and the point difference."));
     root.appendChild(downloadBtn("vtb_adjacent_by_judge.csv", chdr, crows));
 
-    const topSep = jk.filter(j =>
-      J.adjacent_contrasts[j].adjacent_pairs[0].separated_at_95).length;
-    root.appendChild(callout(topSep === jk.length ? "good" : "bad",
-      "The top pair is not robust.",
-      `The highest-ranked adjacent pair separates for <strong>${topSep} of ` +
-      `${jk.length}</strong> judges. On the deterministic endpoint all four ` +
-      `adjacent pairs separate. Both are true; neither licenses the claim that ` +
-      `every adjacent model pair is statistically separated.`));
+    // Summarised over the WHOLE grid. Quoting the top pair alone hid that a
+    // second pair also fails, under a different judge.
+    const sm = J.adjacent_contrast_summary;
+    const weak = sm.by_pair.filter(p => !p.separates_under_every_judge);
+    root.appendChild(h("h3", { text: "Separation across the whole grid" }));
+    const shdr = ["Adjacent pair", "Judges separating", "Judges NOT separating"];
+    const srows = sm.by_pair.map(p => [
+      `${nameOf(p.higher)} \u2212 ${nameOf(p.lower)}`,
+      { v: `${p.n_judges_separating} of ${p.n_judges}`, num: 1 },
+      p.judges_not_separating
+        .map(j => (J.per_judge[j] || {}).label || j).join(", ") || "none"]);
+    root.appendChild(table(shdr, srows,
+      `${sm.n_separated_over_all_judge_pair_contrasts} of ` +
+      `${sm.n_judge_pair_contrasts} judge \u00d7 pair contrasts separate at 95%.`));
+    root.appendChild(downloadBtn("vtb_contrast_grid_summary.csv", shdr, srows));
+    root.appendChild(callout("bad", "The ordering is not statistically established throughout.",
+      `Only <strong>${sm.n_pairs_separating_under_every_judge} of ` +
+      `${sm.n_adjacent_pairs}</strong> adjacent pairs separate under every ` +
+      `judge. These do not: ` +
+      weak.map(p => `${nameOf(p.higher)} \u2212 ${nameOf(p.lower)} ` +
+                    `(${p.n_judges_separating}/${p.n_judges})`).join("; ") +
+      `. On the deterministic endpoint all four pairs separate. Both are true; ` +
+      `neither licenses the claim that every adjacent model pair is ` +
+      `statistically separated.`));
 
     root.appendChild(h("h2", { text: "Does the judge matter more than the model?" }));
     const sp = J.spread_comparison;
@@ -365,10 +390,12 @@
     const VV = window.VTBVerify;
     root.appendChild(h("h1", { text: "Verify it yourself" }));
     root.appendChild(h("p", { class: "lede", text:
-      "This page can either assert its numbers or let you check them. Below, your " +
-      "browser recomputes the published estimates and their bootstrap intervals " +
-      "from the released cluster counts, and reports whether it lands on the same " +
-      "values. Nothing is fetched from anywhere and no model runs." }));
+      "This page can either assert its numbers or let you check them. Below, " +
+      "your browser recomputes the statistics that the released counts support " +
+      "- point estimates and both bootstrap interval endpoints - and reports " +
+      "whether it lands on the same values. Not every published statistic is " +
+      "recomputable here; the coverage is stated exactly below. Nothing is " +
+      "fetched from anywhere and no model runs." }));
 
     root.appendChild(h("div", { class: "cards" }, [
       ["1 · Displayed precomputed", "A number the build computed and this page " +
@@ -384,6 +411,19 @@
 
     root.appendChild(callout("warn", "Aggregates are not raw records.",
       S.what_this_is_not));
+    const COV = D().reproducibility.public_vs_restricted.COVERAGE;
+    root.appendChild(callout("warn", "How much of this is recomputable here.",
+      COV.STATEMENT));
+    const covRows = []
+      .concat(COV.recomputable.map(n => [n, "Recomputable from public data here"]))
+      .concat(COV.displayed_as_built.map(n => [n, "Displayed as the build computed it"]))
+      .concat(COV.requires_restricted_records.map(n => [n, "Needs restricted records"]));
+    root.appendChild(table(["Statistic", "Coverage"], covRows,
+      "Every reported statistic, and whether this page can rederive it."));
+    root.appendChild(downloadBtn("vtb_recomputation_coverage.csv",
+      ["Statistic", "Coverage"], covRows));
+    root.appendChild(callout("warn", "Cluster labels are pseudonymous, not anonymous.",
+      S.cluster_labels_are_NOT_guaranteed_unlinkable));
 
     root.appendChild(h("h2", { text: "The released sufficient statistics" }));
     root.appendChild(h("p", { text: S.cluster_labels }));

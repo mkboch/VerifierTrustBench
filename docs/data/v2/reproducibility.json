@@ -2,7 +2,16 @@
  "defects_are_synthetic": "Every E0 defect is a perturbation THIS STUDY injected into a sound published manuscript. No number in this file asserts that any real paper contains an error.",
  "fixed_configuration_repeatability": {
   "decision_changes_observed": 0,
+  "denominator": "the jointly mappable positions - valid in BOTH executions - not the full paired set",
+  "exact_byte_identity": {
+   "n": 2477,
+   "of": 2480,
+   "pct": 99.87903225806451
+  },
+  "n_invalid_in_both": 19,
+  "n_jointly_mappable": 2461,
   "n_paired_positions": 2480,
+  "n_valid_in_one_only": 0,
   "request_hash_identical_pct": 100.0,
   "scope": "one fixed configuration, two executions; not a universal determinism claim"
  },
@@ -97,10 +106,41 @@
   }
  },
  "public_vs_restricted": {
+  "COVERAGE": {
+   "STATEMENT": "10 of the 14 reported statistics are recomputable from this repository alone. For those, the recomputation is exact: the same point estimate and both bootstrap interval endpoints. 3 are displayed as the build computed them and cannot be rederived from the released counts, and 1 needs the restricted records. This release does NOT claim that every published statistic or interval is independently recomputable.",
+   "displayed_as_built": [
+    "Fixed-configuration repeatability",
+    "Interface effect (list minus verdict)",
+    "Reasoning difference-in-differences"
+   ],
+   "n_displayed_as_built": 3,
+   "n_recomputable_from_public_data": 10,
+   "n_requiring_restricted_records": 1,
+   "n_statistics": 14,
+   "recomputable": [
+    "95% confidence interval",
+    "AI-judge identification rate (E0)",
+    "Abstention rate",
+    "Balanced accuracy",
+    "Control calibration accuracy",
+    "Detection rate (E0)",
+    "False-alarm rate (E1)",
+    "Paired contrast between two models",
+    "Schema validity",
+    "Youden's J"
+   ],
+   "requires_restricted_records": [
+    "Cohen's kappa between two judges"
+   ]
+  },
   "EXPLICIT": "This repository publishes AGGREGATES ONLY. Aggregate release does NOT enable complete raw-record reproduction, and nothing here should be read as claiming that it does.",
+  "displayed_but_not_recomputable_here": [
+   "The statistics marked L1_displayed in formulas.json: the interface effect, the reasoning difference-in-differences and the fixed-configuration repeatability. These are published as the build computed them. The underlying per-cell counts are not released at the granularity needed to rederive them from this repository."
+  ],
   "reproducible_from_this_repository": [
-   "Every ratio, interval, ranking and contrast published here can be recomputed from the aggregate counts in docs/data/v2 using the scripts in public_build/ and tests/.",
-   "Cross-file consistency, schema validity and checksum agreement."
+   "The statistics marked L1_public in formulas.json - detection and false-alarm rates, Youden's J, balanced accuracy, the AI-judge identification rate, abstention rate, schema validity, control-calibration accuracy, paired contrasts and their 95% intervals - recomputed from the cluster counts in sufficient.json, point estimates AND both interval endpoints.",
+   "Cross-file consistency, schema validity and checksum agreement.",
+   "The whole scoring and analysis pipeline, on synthetic fixtures."
   ],
   "requires_restricted_records": [
    "Re-deriving the aggregates from raw per-request records.",

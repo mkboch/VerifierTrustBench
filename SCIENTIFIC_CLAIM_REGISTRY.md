@@ -13,8 +13,8 @@ The authoritative registry of scientific claims. Every sentence in the README, d
 | `established` | supported by the frozen records and independently reproduced | 9 |
 | `exploratory` | computed but confounded, post hoc or otherwise not confirmatory | 2 |
 | `inconclusive` | measured; the interval includes the null | 2 |
-| `withdrawn` | previously asserted, now retracted, retained for the record | 6 |
-| `limitation` | a known unresolved constraint on interpretation | 11 |
+| `withdrawn` | previously asserted, now retracted, retained for the record | 7 |
+| `limitation` | a known unresolved constraint on interpretation | 12 |
 
 ## Established (9)
 
@@ -36,11 +36,11 @@ Under the AI-judge endpoint, all five judges reproduce that same ordering as POI
 
 ### `C-003`
 
-Under the AI-judge endpoint the top pair (Qwen3.8-27B vs Qwen3.6-27B) is NOT statistically separated for four of the five judges; only GPT-6.1 Terra separates it. The three lower adjacent contrasts separate for every judge.
+Under the AI-judge endpoint, 15 of the 20 judge x adjacent-pair contrasts separate at 95%. 2 of the 4 adjacent pairs separate under every judge (Gemma-4-12B vs Granite-4.2-30B; Granite-4.2-30B vs Qwen3-8B). The remaining 2 do not: Qwen3.8-27B vs Qwen3.6-27B separates for 1 of 5; Qwen3.6-27B vs Gemma-4-12B separates for 4 of 5. No adjacent pair is separated under every judge except those named, and the ordering of the models is therefore not statistically established throughout.
 
-*Evidence:* judges.json: adjacent_contrasts
+*Evidence:* judges.json: adjacent_contrasts, over all 20 judge x pair contrasts
 
-*Checked in CI:* `judges.json:adjacent_contrasts.gpt-6.1-terra.n_adjacent_pairs_separated == 4`
+*Checked in CI:* `judges.json:adjacent_contrast_summary.n_separated_over_all_judge_pair_contrasts == 15`
 
 ### `C-004`
 
@@ -68,7 +68,7 @@ A CONSTANT uninformative reply scores 0.444 on the keyed controls. 1 of the 3 lo
 
 ### `C-007`
 
-Under one fixed configuration, two executions produced zero observed decision changes across 2,480 paired positions.
+Under one fixed configuration, two executions produced zero observed decision changes among the 2,461 JOINTLY MAPPABLE positions - those valid in both executions. A further 19 positions were invalid in both executions (truncated at the output-token cap) and carry no decision to change; 2,480 positions were paired in total. This is an observed result on one tested configuration and is not universal determinism.
 
 *Evidence:* reproducibility.json: fixed_configuration_repeatability
 
@@ -110,11 +110,13 @@ The checker-grounded 'grounded' endpoint was defined after Experiment F outcomes
 
 ### `C-101`
 
-Corrected Experiment F finds no established discrimination advantage for either response interface. The primary alleged-endpoint dTPR interval includes zero.
+Corrected Experiment F finds no established discrimination advantage for either response interface on the PRIMARY endpoint. Discrimination is measured by Youden's J: the list-minus-verdict dJ is +4.79 pp with a 95% interval of [-0.00, +9.54] pp, which does not exclude zero - the lower bound sits numerically ON zero, so this is a boundary case and is reported as inconclusive rather than as a positive result. The component rates dTPR and dFPR, and the secondary localized endpoint, are reported separately and are not the basis of this conclusion.
 
-*Evidence:* experiments.json: experiment_F.endpoints.alleged.dTPR_ci
+*Evidence:* experiments.json: experiment_F.endpoints.alleged.dJ_ci
 
-*Checked in CI:* `experiments.json:experiments.experiment_F.endpoints.alleged.dTPR_excludes_zero == False`
+*Checked in CI:* `experiments.json:experiments.experiment_F.endpoints.alleged.dJ_excludes_zero == False`
+
+*Note:* The secondary localized endpoint DOES exclude zero (dJ +5.14 pp [+0.35, +9.90]). A secondary endpoint is not promoted to rescue an inconclusive primary one; both are published and the primary governs the conclusion.
 
 ### `C-102`
 
@@ -122,7 +124,7 @@ Experiment E1 replicates on previously unused relations and does not establish a
 
 *Evidence:* experiments.json: experiment_E1.interpretation_guard
 
-## Withdrawn (6)
+## Withdrawn (7)
 
 ### `C-301`
 
@@ -148,7 +150,7 @@ WITHDRAWN: 'judge choice moves the measured level more than the systems differ.'
 
 ### `C-304`
 
-WITHDRAWN: 'all five judges recover the identical ranking' stated without qualification. True for point estimates in 12 of 15 robustness cells, but the top pair is unseparated under four of five judges and reverses under the exploratory localization endpoint.
+WITHDRAWN: 'all five judges recover the identical ranking' stated without qualification. True for point estimates in 12 of 15 robustness cells, but only 15 of 20 judge x adjacent-pair contrasts separate, only 2 of 4 pairs separate under every judge, and the ordering reverses under the exploratory localization endpoint.
 
 *Evidence:* judges.json: rankings_all_valid, adjacent_contrasts
 
@@ -166,11 +168,19 @@ WITHDRAWN: released pseudonyms were presented as privacy-protecting while being 
 
 *Evidence:* MANIFEST.json: privacy
 
-## Limitation (11)
+### `C-307`
+
+WITHDRAWN: 'manuscript cluster labels can never be linked to a source manuscript, not even by someone who later obtains the corpus list.' Measured: cluster sizes form a fingerprint shared with the legacy per-cell release (v2 E0 counts are exactly twice the legacy relation counts), and combining the two public releases links 6 of 21 clusters uniquely, disclosing the research domain of 6 of them. The labels carry no identifier and no reconstructable ordering, but anonymity is not guaranteed and is no longer claimed.
+
+*Evidence:* sufficient.json: linkage_audit
+
+*Checked in CI:* `sufficient.json:linkage_audit.attack_1_size_fingerprint.v2_counts_are_exactly_twice_legacy == True`
+
+## Limitation (12)
 
 ### `C-101L`
 
-No human adjudication was performed anywhere in this programme. No AI judge, local or frontier, is human ground truth or a substitute for expert review.
+No human adjudication of MODEL SEMANTIC OUTPUT was performed: no person read a verifier's response and ruled on whether its reasoning was correct, and no AI judge, local or frontier, was validated against such a ruling. No AI judge is human ground truth or a substitute for expert review. A separate six-volunteer exercise DID take place: it collected blinded REFERENCE LABELS on 16 relations - judgements about the relations themselves, not adjudications of any model's output - and it is reported only as aggregate counts. Neither exercise supplies a human gold standard for the judge endpoints reported here.
 
 *Evidence:* SCIENTIFIC_LIMITATIONS.md
 
@@ -233,5 +243,11 @@ Failed calibrations, refusals, abstentions and negative findings are retained an
 The benchmark's defects are synthetic perturbations injected by this study. No figure asserts an error in any real publication.
 
 *Evidence:* SCIENTIFIC_LIMITATIONS.md
+
+### `C-112L`
+
+Cluster labels are pseudonymous, not anonymous. Cross-release linkage narrows some clusters to a single legacy cluster and reveals its domain; an adversary holding the manuscript list can narrow some clusters further using relation counts and domains. The published protections are the absence of identifiers and a secret label ordering, not a guarantee of unlinkability.
+
+*Evidence:* sufficient.json: linkage_audit.what_is_NOT_guaranteed
 
 Withdrawn claims are **retained, not deleted**. A claim that was once asserted and is now retracted is part of the record.

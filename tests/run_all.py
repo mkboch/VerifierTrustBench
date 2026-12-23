@@ -17,7 +17,8 @@ PY_GATES = ["tests/test_schema.py", "tests/test_cross_file.py",
             "tests/test_sufficient_recompute.py",
             "tests/test_reproduction_scripts.py",
             "tests/test_generated_docs.py",
-            "tests/test_corpus_identifier_leak.py"]
+            "tests/test_corpus_identifier_leak.py",
+            "tests/test_corrections.py"]
 
 
 def run(cmd, label):

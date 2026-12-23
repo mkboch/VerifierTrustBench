@@ -7,7 +7,7 @@ authoritative. This page is its readable form.
 
 ### C-101L
 
-No human adjudication was performed anywhere in this programme. No AI judge, local or frontier, is human ground truth or a substitute for expert review.
+No human adjudication of MODEL SEMANTIC OUTPUT was performed: no person read a verifier's response and ruled on whether its reasoning was correct, and no AI judge, local or frontier, was validated against such a ruling. No AI judge is human ground truth or a substitute for expert review. A separate six-volunteer exercise DID take place: it collected blinded REFERENCE LABELS on 16 relations - judgements about the relations themselves, not adjudications of any model's output - and it is reported only as aggregate counts. Neither exercise supplies a human gold standard for the judge endpoints reported here.
 
 ### C-102L
 

@@ -23,6 +23,7 @@ SCRIPT_GATES = [
     "test_reproduction_scripts.py",
     "test_generated_docs.py",
     "test_corpus_identifier_leak.py",
+    "test_corrections.py",
 ]
 
 collect_ignore = list(SCRIPT_GATES)
